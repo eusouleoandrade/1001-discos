@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1001 Discos para Ouvir Antes de Morrer — Coleção Interativa</title>
+  <style>
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f4ef;
+      --bg-grad-a: #fffcf7;
+      --bg-grad-b: #f1ede4;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --surface-hover: #f3efe7;
+      --border: #e5dfd4;
+      --border-strong: #d4cbbd;
+      --text: #18181b;
+      --text-secondary: #524d46;
+      --muted: #787166;
+      --accent: #d9383a;
+      --accent-hover: #bd2c2e;
+      --accent-soft: rgba(217, 56, 58, 0.1);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.11);
+      --gold: #d97706;
+      --header-bg: rgba(250, 248, 244, 0.86);
+      --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.05);
+      --shadow-md: 0 12px 28px rgba(24, 24, 27, 0.09);
+      --shadow-lg: 0 24px 64px rgba(24, 24, 27, 0.22);
+      --vinyl-bg: radial-gradient(circle at 30% 30%, #ebe5da, #d8d0c2 75%);
+      --badge-bg: rgba(24, 24, 27, 0.78);
+      --badge-text: #ffffff;
+      --modal-backdrop: rgba(20, 18, 16, 0.56);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c0e13;
+      --bg-grad-a: #141722;
+      --bg-grad-b: #0c0e13;
+      --surface: #151822;
+      --surface-soft: #1b1f2c;
+      --surface-hover: #212636;
+      --border: #262c3d;
+      --border-strong: #374059;
+      --text: #f3f4f6;
+      --text-secondary: #d1d5db;
+      --muted: #94a3b8;
+      --accent: #ff5552;
+      --accent-hover: #ff706d;
+      --accent-soft: rgba(255, 85, 82, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --gold: #f59e0b;
+      --header-bg: rgba(15, 18, 26, 0.84);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.65);
+      --vinyl-bg: radial-gradient(circle at 30% 30%, #2b3042, #11131b 75%);
+      --badge-bg: rgba(12, 14, 19, 0.84);
+      --badge-text: #f3f4f6;
+      --modal-backdrop: rgba(4, 6, 10, 0.72);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      transition: background-color 0.28s ease;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: linear-gradient(180deg, var(--bg-grad-a) 0%, var(--bg) 360px, var(--bg-grad-b) 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.28s ease, color 0.25s ease;
+      position: relative;
+      isolation: isolate;
+      overflow-x: hidden;
+    }
+
+    html[data-theme="dark"],
+    body[data-theme="dark"] {
+      background-color: #0c0e13;
+      background-image: linear-gradient(180deg, #141722 0%, #0c0e13 380px, #090b10 100%);
+      color: #f3f4f6;
+    }
+
+    /* Fundo ambiente suave e animado */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.38;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+    [data-theme="dark"] .orb { opacity: 0.22; }
+    .orb-1 {
+      width: 460px; height: 460px;
+      top: -120px; left: -100px;
+      background: radial-gradient(circle, rgba(217, 56, 58, 0.5), transparent 70%);
+    }
+    .orb-2 {
+      width: 520px; height: 520px;
+      top: 18%; right: -160px;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.42), transparent 70%);
+      animation-delay: -7s;
+      animation-duration: 28s;
+    }
+    .orb-3 {
+      width: 420px; height: 420px;
+      bottom: -140px; left: 28%;
+      background: radial-gradient(circle, rgba(21, 128, 61, 0.28), transparent 70%);
+      animation-delay: -13s;
+      animation-duration: 25s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(42px, 28px, 0) scale(1.08); }
+      100% { transform: translate3d(-28px, 46px, 0) scale(0.95); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 1.5rem 1rem;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .container { max-width: 1380px; margin: 0 auto; }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .brand:hover { transform: translateY(-1px); opacity: 0.92; }
+    .brand:active { transform: translateY(0); }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at center, var(--accent) 0 18%, #18181b 19% 26%, #2b2b31 27% 44%, #18181b 45% 66%, #2f2f36 67% 84%, #111 85% 100%);
+      box-shadow: var(--shadow-sm);
+      animation: slowSpin 14s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    h1 {
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.15rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .theme-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      width: 78px;
+      height: 40px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      flex-shrink: 0;
+      align-self: center;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .theme-switch:hover {
+      border-color: var(--border-strong);
+    }
+    .theme-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      z-index: 0;
+    }
+    [data-theme="dark"] .theme-switch-thumb {
+      transform: translateX(38px);
+    }
+    .theme-switch-icon {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+    .theme-switch-icon svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+    html[data-theme="light"] .theme-switch-icon.sun,
+    html[data-theme="dark"] .theme-switch-icon.moon {
+      color: #ffffff;
+    }
+
+    .progress-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.55rem 0.95rem;
+      height: 54px;
+      min-width: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 0.35rem;
+      color: var(--muted);
+    }
+
+    .progress-label strong { color: var(--text); }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-hover);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 0.4rem;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .controls .btn,
+    .controls input[type="search"],
+    .controls select {
+      height: 38px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      box-shadow: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 0 0.82rem;
+      line-height: 1;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+    }
+
+    .controls input[type="search"] {
+      flex: 1 1 220px;
+      min-width: 180px;
+      font-weight: 500;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .controls input[type="search"]::placeholder {
+      color: var(--muted);
+    }
+
+    .controls select {
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+      padding-right: 2rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23787166' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.68rem center;
+      background-size: 12px;
+    }
+
+    [data-theme="dark"] .controls select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    .controls input[type="search"]:hover,
+    .controls select:hover,
+    .controls .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: none;
+    }
+
+    .controls input[type="search"]:focus,
+    .controls select:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .controls .btn.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .controls .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 0 1rem;
+    }
+
+    .controls .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      box-shadow: 0 4px 12px var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.54rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0); }
+
+    .btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    main { padding: 1.4rem 1.5rem 2.75rem; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 1.15rem;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      animation: cardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card.listened {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green-soft), var(--shadow-sm);
+    }
+
+    .cover-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--vinyl-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .card:hover .cover-wrap img { transform: scale(1.075); }
+    .cover-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
+      transform: translateX(-120%) skewX(-18deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .card:hover .cover-wrap::after {
+      transform: translateX(130%) skewX(-18deg);
+    }
+    .card.is-playing-card {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-md);
+    }
+    .eq-badge {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.22rem 0.5rem;
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 22px;
+      box-shadow: 0 4px 12px rgba(217, 56, 58, 0.45);
+    }
+    .card.is-playing-card .eq-badge { display: inline-flex; }
+    .eq-bar {
+      width: 3px;
+      background: #fff;
+      border-radius: 99px;
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 13px; }
+    }
+
+    /* Faixa editorial de estatísticas e décadas */
+    .hero-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.35rem;
+      align-items: center;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .stat-num {
+      font-size: 1.05rem;
+      font-weight: 850;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .decade-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .pill-btn {
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    /* Botão flutuante Voltar ao topo */
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 45;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(16px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease, bottom 0.3s ease;
+    }
+    .scroll-top-btn.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .scroll-top-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px) scale(1.05);
+    }
+    body.has-player .scroll-top-btn {
+      bottom: 6.2rem;
+    }
+
+    .cover-hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.62) 100%);
+      opacity: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0.85rem;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .card:hover .cover-hover-overlay { opacity: 1; }
+
+    .cover-hover-pill {
+      background: rgba(255, 255, 255, 0.94);
+      color: #18181b;
+      font-size: 0.74rem;
+      font-weight: 750;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      transform: translateY(6px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .cover-hover-pill { transform: translateY(0); }
+
+    .vinyl-fallback {
+      width: 62%;
+      height: 62%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--accent) 0 12%, #111 13% 16%, #232634 17% 31%, #14161e 32% 49%, #252838 50% 68%, #111 69% 100%);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .badge-id {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.6rem;
+      background: var(--badge-bg);
+      backdrop-filter: blur(6px);
+      color: var(--badge-text);
+      font-size: 0.7rem;
+      font-weight: 750;
+      padding: 0.18rem 0.48rem;
+      border-radius: 999px;
+    }
+
+    .badge-year {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 0.6rem;
+      background: var(--badge-bg);
+      backdrop-filter: blur(6px);
+      color: var(--badge-text);
+      font-size: 0.72rem;
+      font-weight: 750;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .badge-br {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(21, 128, 61, 0.94);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.16rem 0.46rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .card-body {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.25rem;
+    }
+
+    .album-title {
+      font-size: 0.97rem;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.25;
+      cursor: pointer;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.15s ease;
+    }
+    .album-title:hover { color: var(--accent); }
+
+    .album-artist {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 1.15rem;
+      margin: 0.15rem 0 0.45rem;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: auto;
+      align-items: center;
+    }
+
+    .yt-link {
+      flex: 1;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.48rem 0.55rem;
+      border-radius: 9px;
+      text-align: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .yt-link:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .icon-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 0.46rem 0.58rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .like-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .like-btn.liked,
+    .card.liked .like-btn {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .check-btn:hover { border-color: var(--green); color: var(--green); }
+    .card.listened .check-btn {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Modal de detalhes */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+      position: relative;
+    }
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0.9rem;
+      float: right;
+      margin: 0.9rem 0.9rem 0 0;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .modal-close:hover { background: var(--surface-hover); transform: scale(1.06); }
+
+    .modal-hero {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.4rem;
+      padding: 1.5rem 1.6rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      clear: both;
+    }
+
+    .modal-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--vinyl-bg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .modal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .chip-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .chip-br {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .modal-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      font-weight: 850;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-artist {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 650;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      width: fit-content;
+      border-bottom: 1.5px dashed transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .modal-artist:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+
+    .modal-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .stream-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .stream-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 0.15rem;
+    }
+    .stream-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      text-decoration: none;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+    .stream-pill svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .stream-pill:hover {
+      transform: translateY(-2px) scale(1.06);
+      background: var(--surface);
+    }
+    .stream-pill.deezer { color: #a238ff; }
+    .stream-pill.deezer:hover { border-color: #a238ff; box-shadow: 0 4px 12px rgba(162, 56, 255, 0.25); }
+    .stream-pill.spotify { color: #1db954; }
+    .stream-pill.spotify:hover { border-color: #1db954; box-shadow: 0 4px 12px rgba(29, 185, 84, 0.25); }
+    .stream-pill.apple { color: #fa243c; }
+    .stream-pill.apple:hover { border-color: #fa243c; box-shadow: 0 4px 12px rgba(250, 36, 60, 0.25); }
+    .stream-pill.ytmusic { color: #ff0000; }
+    .stream-pill.ytmusic:hover { border-color: #ff0000; box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25); }
+
+    .modal-body {
+      padding: 1.35rem 1.6rem 1.6rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .detail-section {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+    }
+
+    .detail-section h3 {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    .fact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+    }
+    .fact-box .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .fact-box .value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.1rem;
+    }
+
+    .tracklist {
+      list-style: none;
+      display: grid;
+      gap: 0.3rem;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 0.35rem;
+    }
+
+    .track-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.42rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .track-item:hover { background: var(--surface-hover); }
+    .track-item.no-preview { opacity: 0.62; cursor: default; }
+    .track-item.playing {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .track-item.playing .track-name { color: var(--accent); }
+    .track-play-icon {
+      width: 1.4rem;
+      text-align: center;
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .track-item:hover .track-play-icon,
+    .track-item.playing .track-play-icon { color: var(--accent); }
+    .track-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .track-badge {
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.08rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    /* Mini-player fixo inferior */
+    body.has-player { padding-bottom: 92px; }
+    .mini-player {
+      position: fixed;
+      left: 50%;
+      bottom: 0.9rem;
+      transform: translate(-50%, 140%);
+      width: min(960px, calc(100% - 1.5rem));
+      z-index: 80;
+      background: var(--header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 0.7rem 1rem;
+      display: grid;
+      grid-template-columns: minmax(180px, 1.3fr) 1fr auto;
+      gap: 0.9rem;
+      align-items: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mini-player.open {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mp-info {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .mp-cover {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--vinyl-bg);
+    }
+    .mp-meta { min-width: 0; }
+    .mp-title {
+      font-size: 0.86rem;
+      font-weight: 750;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mp-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mp-center {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+    .mp-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .mp-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .mp-btn:hover { background: var(--surface-hover); transform: scale(1.06); }
+    .mp-btn-play {
+      background: var(--accent);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      font-size: 0.9rem;
+    }
+    .mp-btn-play:hover { background: var(--accent-hover); }
+    .mp-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .mp-seek {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 4px;
+    }
+    .mp-right {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .mp-stream {
+      width: 30px;
+      height: 30px;
+    }
+    .mp-stream svg {
+      width: 15px;
+      height: 15px;
+    }
+    @media (max-width: 720px) {
+      .mini-player {
+        grid-template-columns: 1fr auto;
+        gap: 0.55rem;
+      }
+      .mp-center { grid-column: 1 / -1; order: 3; }
+    }
+
+    .track-left {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+      min-width: 0;
+    }
+    .track-num {
+      color: var(--muted);
+      font-size: 0.76rem;
+      width: 1.4rem;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .track-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text);
+    }
+    .track-dur {
+      color: var(--muted);
+      font-size: 0.76rem;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 0.25rem;
+    }
+    .star-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.35rem;
+      cursor: pointer;
+      color: var(--border-strong);
+      transition: transform 0.15s ease, color 0.15s ease;
+      line-height: 1;
+    }
+    .star-btn:hover { transform: scale(1.18); }
+    .star-btn.filled { color: var(--gold); }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      outline: none;
+      margin-top: 0.45rem;
+    }
+    .note-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .note-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.6rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 2.2rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 3.5rem 1rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 1.75rem 1.5rem 2.25rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 760px) {
+      header { position: static; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 0.8rem; }
+      .modal-hero { grid-template-columns: 1fr; text-align: center; }
+      .modal-cover { max-width: 220px; margin: 0 auto; }
+      .modal-chips, .modal-facts, .modal-actions, .stream-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand" id="brandHome" role="button" tabindex="0" title="Voltar para a página inicial">
+          <div class="brand-icon" aria-hidden="true"></div>
+          <div>
+            <h1><span>1001 Discos</span> para Ouvir Antes de Morrer</h1>
+            <p class="subtitle">1.040 álbuns (1955–2010) com capas, ficha técnica, faixas, resumo pessoal e YouTube Music.</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="progress-box">
+            <div class="progress-label">
+              <span>Seu progresso</span>
+              <strong id="progressText">0 / 1040 ouvidos</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+          <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Alternar tema claro e escuro" title="Alternar tema claro / escuro">
+            <span class="theme-switch-thumb" aria-hidden="true"></span>
+            <span class="theme-switch-icon sun" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+            </span>
+            <span class="theme-switch-icon moon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="homeBtn" type="button" title="Limpar filtros e voltar para a página inicial">⌂ Início</button>
+        <input type="search" id="searchInput" placeholder="Buscar por álbum, artista, ano, #número ou anotação..." />
+        <select id="decadeSelect">
+          <option value="">Todas as décadas</option>
+          <option value="1950">Anos 1950</option>
+          <option value="1960">Anos 1960</option>
+          <option value="1970">Anos 1970</option>
+          <option value="1980">Anos 1980</option>
+          <option value="1990">Anos 1990</option>
+          <option value="2000">Anos 2000</option>
+          <option value="2010">2010+</option>
+        </select>
+        <select id="genreSelect" title="Filtrar por gênero (carregado via Deezer)">
+          <option value="">Todos os gêneros</option>
+        </select>
+        <select id="statusSelect">
+          <option value="">Todos</option>
+          <option value="pending">Não ouvidos</option>
+          <option value="listened">Já ouvidos</option>
+          <option value="noted">Com resumo/nota</option>
+          <option value="liked">Curtidos (♥)</option>
+          <option value="rated">Avaliados (★)</option>
+        </select>
+        <select id="sortSelect">
+          <option value="book">Ordem da lista</option>
+          <option value="year_asc">Mais antigos</option>
+          <option value="year_desc">Mais recentes</option>
+          <option value="artist">Artista (A–Z)</option>
+          <option value="album">Álbum (A–Z)</option>
+          <option value="rating_desc">Melhor avaliados</option>
+        </select>
+        <button class="btn" id="brToggle" type="button">BR</button>
+        <button class="btn btn-primary" id="randomBtn" type="button">Sortear disco</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip" id="heroStrip" aria-label="Resumo da coleção e atalhos por década">
+      <div class="stats-row">
+        <div class="stat-item"><span class="stat-num" id="statTotal">1040</span><span class="stat-lbl">Álbuns</span></div>
+        <div class="stat-item"><span class="stat-num" id="statDone">0</span><span class="stat-lbl">Ouvidos</span></div>
+        <div class="stat-item"><span class="stat-num" id="statLiked">0</span><span class="stat-lbl">Curtidos</span></div>
+        <div class="stat-item"><span class="stat-num" id="statRated">0</span><span class="stat-lbl">Avaliados</span></div>
+        <div class="stat-item"><span class="stat-num" id="statNoted">0</span><span class="stat-lbl">Com resumo</span></div>
+        <div class="stat-item"><span class="stat-num">12</span><span class="stat-lbl">Brasil</span></div>
+      </div>
+      <div class="decade-pills" id="decadePills">
+        <button class="pill-btn active" type="button" data-dec="">Todos</button>
+        <button class="pill-btn" type="button" data-dec="1950">50s</button>
+        <button class="pill-btn" type="button" data-dec="1960">60s</button>
+        <button class="pill-btn" type="button" data-dec="1970">70s</button>
+        <button class="pill-btn" type="button" data-dec="1980">80s</button>
+        <button class="pill-btn" type="button" data-dec="1990">90s</button>
+        <button class="pill-btn" type="button" data-dec="2000">00s</button>
+        <button class="pill-btn" type="button" data-dec="2010">10s</button>
+      </div>
+    </section>
+
+    <div class="meta-row">
+      <div class="meta-left">
+        <span id="countText">Exibindo 0 de 1040 discos</span>
+        <span class="status-pill" id="coverStatus">Capas: aguardando...</span>
+      </div>
+      <button class="btn" id="retryCoversBtn" type="button">↻ Recarregar capas</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyState" style="display:none;">Nenhum disco encontrado com esses filtros.</div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn btn-primary" id="loadMoreBtn" type="button">Carregar mais 48 discos</button>
+      <button class="btn" id="loadAllBtn" type="button">Mostrar todos filtrados</button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalCard">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Fechar detalhes">✕</button>
+      <div class="modal-hero">
+        <div class="modal-cover" id="modalCover"></div>
+        <div class="modal-info">
+          <div class="modal-chips" id="modalChips"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-artist" id="modalArtist" role="button" tabindex="0" title="Ver todos os discos deste artista na lista"></div>
+          <div class="modal-facts" id="modalFacts"></div>
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="modalPlayBtn" type="button">▶ Tocar prévias</button>
+            <button class="btn like-btn" id="modalLikeBtn" type="button">♡ Curtir</button>
+            <button class="btn" id="modalCheckBtn" type="button">○ Marcar como ouvido</button>
+          </div>
+          <div class="stream-row" aria-label="Abrir álbum completo em serviços de streaming">
+            <span class="stream-label">Abrir em:</span>
+            <a class="stream-pill deezer" id="modalDeezerLink" href="#" target="_blank" rel="noopener noreferrer" title="Ouvir no Deezer" aria-label="Ouvir no Deezer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="15" width="3.5" height="4" rx="1"/>
+                <rect x="7" y="12" width="3.5" height="7" rx="1"/>
+                <rect x="12" y="8" width="3.5" height="11" rx="1"/>
+                <rect x="17" y="5" width="3.5" height="14" rx="1"/>
+              </svg>
+            </a>
+            <a class="stream-pill spotify" id="modalSpotifyLink" href="#" target="_blank" rel="noopener noreferrer" title="Ouvir no Spotify" aria-label="Ouvir no Spotify">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" stroke-width="1.8"/>
+                <path d="M7.5 9.8c3.2-1 6.7-.8 9.4.8"/>
+                <path d="M8.3 13c2.6-.7 5.4-.5 7.6.7"/>
+                <path d="M9.1 16c2-.5 4-.3 5.7.6"/>
+              </svg>
+            </a>
+            <a class="stream-pill apple" id="modalAppleLink" href="#" target="_blank" rel="noopener noreferrer" title="Ouvir no Apple Music" aria-label="Ouvir no Apple Music">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.5 4.2a.8.8 0 0 0-.9-.7l-8.2 1.7a.8.8 0 0 0-.6.8v9.4a2.9 2.9 0 1 0 1.8 2.7V10.1l6.2-1.3v5a2.9 2.9 0 1 0 1.7 2.6V4.2z"/>
+              </svg>
+            </a>
+            <a class="stream-pill ytmusic" id="modalYtLink" href="#" target="_blank" rel="noopener noreferrer" title="Ouvir no YouTube Music" aria-label="Ouvir no YouTube Music">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"/>
+                <circle cx="12" cy="12" r="5.5"/>
+                <polygon points="10.5,9.4 15.2,12 10.5,14.6" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <section class="detail-section">
+          <h3><span>Ficha técnica</span><span id="modalDetailStatus"></span></h3>
+          <div class="summary-grid" id="modalFactGrid"></div>
+        </section>
+
+        <section class="detail-section" id="modalTracksSection" style="display:none;">
+          <h3><span>Faixas</span><span id="modalTrackCount"></span></h3>
+          <ul class="tracklist" id="modalTracklist"></ul>
+        </section>
+
+        <section class="detail-section">
+          <h3>
+            <span>Seu resumo, avaliação e anotações</span>
+            <div class="stars" id="modalStars" aria-label="Avaliação de 1 a 5 estrelas"></div>
+          </h3>
+          <textarea class="note-textarea" id="modalNote" placeholder="Escreva aqui o resumo do álbum, contexto histórico, faixa favorita ou suas impressões..."></textarea>
+          <div class="note-footer">
+            <span id="modalNoteStatus">Salvo automaticamente no navegador</span>
+            <button class="btn" id="modalSaveNoteBtn" type="button">Salvar resumo</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-nav">
+        <button class="btn" id="modalPrevBtn" type="button">← Anterior</button>
+        <button class="btn" id="modalNextBtn" type="button">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mini-player" id="miniPlayer" aria-label="Player de prévias">
+    <div class="mp-info">
+      <img class="mp-cover" id="mpCover" alt="" />
+      <div class="mp-meta">
+        <div class="mp-title" id="mpTitle">Nada tocando</div>
+        <div class="mp-sub" id="mpSub">Prévia de 30s • Deezer</div>
+      </div>
+    </div>
+    <div class="mp-center">
+      <div class="mp-controls">
+        <button class="mp-btn" id="mpPrevBtn" type="button" title="Faixa anterior">⏮</button>
+        <button class="mp-btn mp-btn-play" id="mpPlayBtn" type="button" title="Tocar / Pausar">▶</button>
+        <button class="mp-btn" id="mpNextBtn" type="button" title="Próxima faixa">⏭</button>
+      </div>
+      <div class="mp-progress-row">
+        <span id="mpCurTime">0:00</span>
+        <input class="mp-seek" id="mpSeek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Progresso da prévia" />
+        <span id="mpDurTime">0:30</span>
+      </div>
+    </div>
+    <div class="mp-right">
+      <a class="stream-pill mp-stream deezer" id="mpDeezerLink" href="#" target="_blank" rel="noopener noreferrer" title="Abrir no Deezer" aria-label="Abrir no Deezer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="15" width="3.5" height="4" rx="1"/>
+          <rect x="7" y="12" width="3.5" height="7" rx="1"/>
+          <rect x="12" y="8" width="3.5" height="11" rx="1"/>
+          <rect x="17" y="5" width="3.5" height="14" rx="1"/>
+        </svg>
+      </a>
+      <a class="stream-pill mp-stream spotify" id="mpSpotifyLink" href="#" target="_blank" rel="noopener noreferrer" title="Abrir no Spotify" aria-label="Abrir no Spotify">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke-width="1.8"/>
+          <path d="M7.5 9.8c3.2-1 6.7-.8 9.4.8"/>
+          <path d="M8.3 13c2.6-.7 5.4-.5 7.6.7"/>
+          <path d="M9.1 16c2-.5 4-.3 5.7.6"/>
+        </svg>
+      </a>
+      <a class="stream-pill mp-stream apple" id="mpAppleLink" href="#" target="_blank" rel="noopener noreferrer" title="Abrir no Apple Music" aria-label="Abrir no Apple Music">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.5 4.2a.8.8 0 0 0-.9-.7l-8.2 1.7a.8.8 0 0 0-.6.8v9.4a2.9 2.9 0 1 0 1.8 2.7V10.1l6.2-1.3v5a2.9 2.9 0 1 0 1.7 2.6V4.2z"/>
+        </svg>
+      </a>
+      <a class="stream-pill mp-stream ytmusic" id="mpYtLink" href="#" target="_blank" rel="noopener noreferrer" title="Abrir no YouTube Music" aria-label="Abrir no YouTube Music">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/>
+          <circle cx="12" cy="12" r="5.5"/>
+          <polygon points="10.5,9.4 15.2,12 10.5,14.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <button class="mp-btn" id="mpCloseBtn" type="button" title="Fechar player">✕</button>
+    </div>
+  </div>
+  <audio id="audioEl" preload="none"></audio>
+  <button class="scroll-top-btn" id="scrollTopBtn" type="button" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+
+  <footer>
+    Baseado no <code>data.json</code> enviado (1.040 registros, 1955–2010). Capas carregadas via Deezer (principal) e iTunes (fallback); ficha técnica e faixas via Deezer. Tema, progresso, avaliações e resumos ficam salvos localmente no seu navegador.
+  </footer>
+
+  <script>
+    const ALBUMS = [{"id":0,"artist":"Frank Sinatra","album":"In the Wee Small Hours","year":1955},{"id":1,"artist":"Elvis Presley","album":"Elvis Presley","year":1956},{"id":2,"artist":"The Louvin Brothers","album":"Tragic Songs of Life","year":1956},{"id":3,"artist":"Louis Prima","album":"The Wildest!","year":1956},{"id":4,"artist":"Fats Domino","album":"This Is Fats","year":1956},{"id":5,"artist":"Frank Sinatra","album":"Songs for Swingin' Lovers!","year":1956},{"id":6,"artist":"Duke Ellington","album":"Ellington at Newport '56","year":1956},{"id":7,"artist":"Count Basie","album":"The Atomic Mr Basie","year":1958},{"id":8,"artist":"Miles Davis","album":"Birth of the Cool","year":1957},{"id":9,"artist":"Sabu","album":"Palo Congo","year":1957},{"id":10,"artist":"Thelonious Monk","album":"Brilliant Corners","year":1957},{"id":11,"artist":"Machito","album":"Kenya","year":1958},{"id":12,"artist":"Little Richard","album":"Here's Little Richard","year":1957},{"id":13,"artist":"Buddy Holly & the Crickets","album":"The \"Chirping\" Crickets","year":1957},{"id":14,"artist":"Tito Puente","album":"Dance Mania","year":1958},{"id":15,"artist":"Billie Holiday","album":"Lady in Satin","year":1958},{"id":16,"artist":"Ramblin' Jack Elliott","album":"Jack Takes the Floor","year":1958},{"id":17,"artist":"Sarah Vaughan","album":"Sarah Vaughan at Mister Kelly's","year":1958},{"id":18,"artist":"Ella Fitzgerald","album":"Sings the George and Ira Gershwin Song Book","year":1959},{"id":19,"artist":"Miles Davis","album":"Kind of Blue","year":1959},{"id":20,"artist":"Ray Charles","album":"The Genius of Ray Charles","year":1959},{"id":21,"artist":"Marty Robbins","album":"Gunfighter Ballads and Trail Songs","year":1959},{"id":22,"artist":"The Dave Brubeck Quartet","album":"Time Out","year":1959},{"id":23,"artist":"Elvis Presley","album":"Elvis Is Back!","year":1960},{"id":24,"artist":"Joan Baez","album":"Joan Baez","year":1960},{"id":25,"artist":"Miriam Makeba","album":"Miriam Makeba","year":1960},{"id":26,"artist":"Bill Evans Trio","album":"Sunday at the Village Vanguard","year":1961},{"id":27,"artist":"Muddy Waters","album":"Muddy Waters at Newport 1960","year":1960},{"id":28,"artist":"The Everly Brothers","album":"A Date with The Everly Brothers","year":1960},{"id":29,"artist":"Stan Getz & Charlie Byrd","album":"Jazz Samba","year":1962},{"id":30,"artist":"Booker T. & the M.G.'s","album":"Green Onions","year":1962},{"id":31,"artist":"Ray Charles","album":"Modern Sounds in Country and Western Music","year":1962},{"id":32,"artist":"Jimmy Smith","album":"Back at the Chicken Shack","year":1963},{"id":33,"artist":"Ray Price","album":"Night Life","year":1963},{"id":34,"artist":"The Beatles","album":"With the Beatles","year":1963},{"id":35,"artist":"Various Artists (Phil Spector)","album":"A Christmas Gift for You from Phil Spector","year":1963},{"id":36,"artist":"Sam Cooke","album":"Live at the Harlem Square Club, 1963","year":1985},{"id":37,"artist":"Bob Dylan","album":"The Freewheelin' Bob Dylan","year":1963},{"id":38,"artist":"James Brown","album":"Live at the Apollo","year":1963},{"id":39,"artist":"Charles Mingus","album":"The Black Saint and the Sinner Lady","year":1963},{"id":40,"artist":"The Beatles","album":"A Hard Day's Night","year":1964},{"id":41,"artist":"Jacques Brel","album":"Olympia '64","year":1964},{"id":42,"artist":"Solomon Burke","album":"Rock 'n Soul","year":1964},{"id":43,"artist":"Stan Getz & João Gilberto","album":"Getz/Gilberto","year":1964,"br":true},{"id":44,"artist":"Dusty Springfield","album":"A Girl Called Dusty","year":1964},{"id":45,"artist":"The Rolling Stones","album":"The Rolling Stones","year":1964},{"id":46,"artist":"Buck Owens and His Buckaroos","album":"I've Got a Tiger by the Tail","year":1964},{"id":47,"artist":"Jerry Lee Lewis","album":"Live at the Star Club, Hamburg","year":1964},{"id":48,"artist":"The Sonics","album":"Here Are the Sonics","year":1965},{"id":49,"artist":"Bob Dylan","album":"Bringing It All Back Home","year":1965},{"id":50,"artist":"Otis Redding","album":"Otis Blue: Otis Redding Sings Soul","year":1965},{"id":51,"artist":"The Beach Boys","album":"The Beach Boys Today!","year":1965},{"id":52,"artist":"John Coltrane","album":"A Love Supreme","year":1965},{"id":53,"artist":"B.B. King","album":"Live at the Regal","year":1965},{"id":54,"artist":"The Beatles","album":"Rubber Soul","year":1965},{"id":55,"artist":"Bert Jansch","album":"Bert Jansch","year":1965},{"id":56,"artist":"The Byrds","album":"Mr. Tambourine Man","year":1965},{"id":57,"artist":"Bob Dylan","album":"Highway 61 Revisited","year":1965},{"id":58,"artist":"The Who","album":"My Generation","year":1965},{"id":59,"artist":"The Beatles","album":"Revolver","year":1966},{"id":60,"artist":"The Beach Boys","album":"Pet Sounds","year":1966},{"id":61,"artist":"Fred Neil","album":"Fred Neil","year":1966},{"id":62,"artist":"The Byrds","album":"Fifth Dimension","year":1966},{"id":63,"artist":"Bob Dylan","album":"Blonde on Blonde","year":1966},{"id":64,"artist":"The Monks","album":"Black Monk Time","year":1966},{"id":65,"artist":"The Kinks","album":"Face to Face","year":1966},{"id":66,"artist":"The Mamas & the Papas","album":"If You Can Believe Your Eyes and Ears","year":1966},{"id":67,"artist":"Paul Revere and the Raiders","album":"Midnight Ride","year":1966},{"id":68,"artist":"The Mothers of Invention","album":"Freak Out!","year":1966},{"id":69,"artist":"The Rolling Stones","album":"Aftermath","year":1966},{"id":70,"artist":"Simon & Garfunkel","album":"Parsley, Sage, Rosemary and Thyme","year":1966},{"id":71,"artist":"13th Floor Elevators","album":"The Psychedelic Sounds of the 13th Floor Elevators","year":1966},{"id":72,"artist":"John Mayall & the Bluesbreakers","album":"Blues Breakers with Eric Clapton","year":1966},{"id":73,"artist":"The Yardbirds","album":"Roger the Engineer","year":1966},{"id":74,"artist":"Nina Simone","album":"Wild Is the Wind","year":1966},{"id":75,"artist":"Astrud Gilberto","album":"Beach Samba","year":1967,"br":true},{"id":76,"artist":"Nico","album":"Chelsea Girl","year":1967},{"id":77,"artist":"The Beatles","album":"Sgt. Pepper's Lonely Hearts Club Band","year":1967},{"id":78,"artist":"Country Joe & the Fish","album":"Electric Music for the Mind and Body","year":1967},{"id":79,"artist":"Buffalo Springfield","album":"Buffalo Springfield Again","year":1967},{"id":80,"artist":"Captain Beefheart & His Magic Band","album":"Safe as Milk","year":1967},{"id":81,"artist":"Moby Grape","album":"Moby Grape","year":1967},{"id":82,"artist":"Love","album":"Da Capo","year":1967},{"id":83,"artist":"The Beau Brummels","album":"Triangle","year":1967},{"id":84,"artist":"The Monkees","album":"Headquarters","year":1967},{"id":85,"artist":"Tim Buckley","album":"Goodbye and Hello","year":1967},{"id":86,"artist":"Love","album":"Forever Changes","year":1967},{"id":87,"artist":"Cream","album":"Disraeli Gears","year":1967},{"id":88,"artist":"Pink Floyd","album":"The Piper at the Gates of Dawn","year":1967},{"id":89,"artist":"The Who","album":"The Who Sell Out","year":1967},{"id":90,"artist":"The Velvet Underground & Nico","album":"The Velvet Underground & Nico","year":1967},{"id":91,"artist":"Frank Sinatra & Antonio Carlos Jobim","album":"Francis Albert Sinatra & Antonio Carlos Jobim","year":1967,"br":true},{"id":92,"artist":"The Doors","album":"The Doors","year":1967},{"id":93,"artist":"The Byrds","album":"Younger Than Yesterday","year":1967},{"id":94,"artist":"The Young Rascals","album":"Groovin'","year":1967},{"id":95,"artist":"Jefferson Airplane","album":"Surrealistic Pillow","year":1967},{"id":96,"artist":"The Kinks","album":"Something Else by the Kinks","year":1967},{"id":97,"artist":"Donovan","album":"Sunshine Superman","year":1967},{"id":98,"artist":"Merle Haggard","album":"I'm a Lonesome Fugitive","year":1967},{"id":99,"artist":"The Jimi Hendrix Experience","album":"Are You Experienced?","year":1967},{"id":100,"artist":"The Electric Prunes","album":"The Electric Prunes","year":1967},{"id":101,"artist":"Loretta Lynn","album":"Don't Come Home a Drinkin' (With Lovin' on Your Mind)","year":1967},{"id":102,"artist":"Shivkumar Sharma","album":"Call of the Valley","year":1967},{"id":103,"artist":"The Velvet Underground","album":"White Light/White Heat","year":1968},{"id":104,"artist":"The Jimi Hendrix Experience","album":"Axis: Bold as Love","year":1967},{"id":105,"artist":"Aretha Franklin","album":"I Never Loved a Man the Way I Love You","year":1967},{"id":106,"artist":"The Rolling Stones","album":"Beggars Banquet","year":1968},{"id":107,"artist":"Traffic","album":"Traffic","year":1968},{"id":108,"artist":"The Incredible String Band","album":"The Hangman's Beautiful Daughter","year":1968},{"id":109,"artist":"The Kinks","album":"The Kinks Are the Village Green Preservation Society","year":1968},{"id":110,"artist":"Ravi Shankar","album":"The Sounds of India","year":1968},{"id":111,"artist":"Os Mutantes","album":"Os Mutantes","year":1968,"br":true},{"id":112,"artist":"The Jimi Hendrix Experience","album":"Electric Ladyland","year":1968},{"id":113,"artist":"Leonard Cohen","album":"Songs of Leonard Cohen","year":1967},{"id":114,"artist":"Johnny Cash","album":"At Folsom Prison","year":1968},{"id":115,"artist":"Laura Nyro","album":"Eli and the Thirteenth Confession","year":1968},{"id":116,"artist":"Aretha Franklin","album":"Lady Soul","year":1968},{"id":117,"artist":"Blue Cheer","album":"Vincebus Eruptum","year":1968},{"id":118,"artist":"The Byrds","album":"The Notorious Byrd Brothers","year":1968},{"id":119,"artist":"Big Brother and the Holding Company","album":"Cheap Thrills","year":1968},{"id":120,"artist":"United States of America","album":"The United States of America","year":1968},{"id":121,"artist":"Dr. John the Nighttripper","album":"Gris-Gris","year":1968},{"id":122,"artist":"Iron Butterfly","album":"In-A-Gadda-Da-Vida","year":1968},{"id":123,"artist":"The Pretty Things","album":"S.F. Sorrow","year":1968},{"id":124,"artist":"Simon & Garfunkel","album":"Bookends","year":1968},{"id":125,"artist":"Small Faces","album":"Ogdens' Nut Gone Flake","year":1968},{"id":126,"artist":"The Band","album":"Music from Big Pink","year":1968},{"id":127,"artist":"Jeff Beck","album":"Truth","year":1968},{"id":128,"artist":"Caetano Veloso","album":"Caetano Veloso","year":1968,"br":true},{"id":129,"artist":"Scott Walker","album":"Scott 2","year":1968},{"id":130,"artist":"The Zombies","album":"Odessey and Oracle","year":1968},{"id":131,"artist":"Van Morrison","album":"Astral Weeks","year":1968},{"id":132,"artist":"The Byrds","album":"Sweetheart of the Rodeo","year":1968},{"id":133,"artist":"The Beatles","album":"The Beatles (White Album)","year":1968},{"id":134,"artist":"Mothers of Invention","album":"We're Only in It for the Money","year":1968},{"id":135,"artist":"Neil Young","album":"Everybody Knows This Is Nowhere","year":1969},{"id":136,"artist":"Captain Beefheart & His Magic Band","album":"Trout Mask Replica","year":1969},{"id":137,"artist":"Creedence Clearwater Revival","album":"Bayou Country","year":1969},{"id":138,"artist":"Crosby, Stills & Nash","album":"Crosby, Stills & Nash","year":1969},{"id":139,"artist":"Blood, Sweat & Tears","album":"Blood, Sweat & Tears","year":1969},{"id":140,"artist":"The Flying Burrito Bros","album":"The Gilded Palace of Sin","year":1969},{"id":141,"artist":"Johnny Cash","album":"At San Quentin","year":1969},{"id":142,"artist":"Creedence Clearwater Revival","album":"Green River","year":1969},{"id":143,"artist":"The Beatles","album":"Abbey Road","year":1969},{"id":144,"artist":"The Who","album":"Tommy","year":1969},{"id":145,"artist":"Miles Davis","album":"In a Silent Way","year":1969},{"id":146,"artist":"Bee Gees","album":"Odessa","year":1969},{"id":147,"artist":"Pentangle","album":"Basket of Light","year":1969},{"id":148,"artist":"The Rolling Stones","album":"Let It Bleed","year":1969},{"id":149,"artist":"Nick Drake","album":"Five Leaves Left","year":1969},{"id":150,"artist":"Dusty Springfield","album":"Dusty in Memphis","year":1969},{"id":151,"artist":"Elvis Presley","album":"From Elvis in Memphis","year":1969},{"id":152,"artist":"The Velvet Underground","album":"The Velvet Underground","year":1969},{"id":153,"artist":"Quicksilver Messenger Service","album":"Happy Trails","year":1969},{"id":154,"artist":"Led Zeppelin","album":"Led Zeppelin","year":1969},{"id":155,"artist":"The Band","album":"The Band","year":1969},{"id":156,"artist":"Led Zeppelin","album":"Led Zeppelin II","year":1969},{"id":157,"artist":"MC5","album":"Kick Out the Jams","year":1969},{"id":158,"artist":"The Temptations","album":"Cloud Nine","year":1969},{"id":159,"artist":"Sly & the Family Stone","album":"Stand!","year":1969},{"id":160,"artist":"Tim Buckley","album":"Happy Sad","year":1969},{"id":161,"artist":"Chicago","album":"Chicago Transit Authority","year":1969},{"id":162,"artist":"Fairport Convention","album":"Unhalfbricking","year":1969},{"id":163,"artist":"The Youngbloods","album":"Elephant Mountain","year":1969},{"id":164,"artist":"Isaac Hayes","album":"Hot Buttered Soul","year":1969},{"id":165,"artist":"Grateful Dead","album":"Live/Dead","year":1969},{"id":166,"artist":"The Kinks","album":"Arthur or the Decline and Fall of the British Empire","year":1969},{"id":167,"artist":"King Crimson","album":"In the Court of the Crimson King","year":1969},{"id":168,"artist":"Leonard Cohen","album":"Songs from a Room","year":1969},{"id":169,"artist":"Fairport Convention","album":"Liege & Lief","year":1969},{"id":170,"artist":"Scott Walker","album":"Scott 4","year":1969},{"id":171,"artist":"The Stooges","album":"The Stooges","year":1969},{"id":172,"artist":"Alexander Spence","album":"Oar","year":1969},{"id":173,"artist":"Creedence Clearwater Revival","album":"Cosmo's Factory","year":1970},{"id":174,"artist":"Frank Zappa","album":"Hot Rats","year":1969},{"id":175,"artist":"Derek and the Dominos","album":"Layla and Other Assorted Love Songs","year":1970},{"id":176,"artist":"Miles Davis","album":"Bitches Brew","year":1970},{"id":177,"artist":"Spirit","album":"Twelve Dreams of Dr. Sardonicus","year":1970},{"id":178,"artist":"Black Sabbath","album":"Black Sabbath","year":1970},{"id":179,"artist":"The Doors","album":"Morrison Hotel","year":1970},{"id":180,"artist":"Carpenters","album":"Close to You","year":1970},{"id":181,"artist":"Stephen Stills","album":"Stephen Stills","year":1970},{"id":182,"artist":"John Lennon","album":"John Lennon/Plastic Ono Band","year":1970},{"id":183,"artist":"Crosby, Stills, Nash & Young","album":"Déjà Vu","year":1970},{"id":184,"artist":"Black Sabbath","album":"Paranoid","year":1970},{"id":185,"artist":"Neil Young","album":"After the Gold Rush","year":1970},{"id":186,"artist":"Led Zeppelin","album":"Led Zeppelin III","year":1970},{"id":187,"artist":"Deep Purple","album":"Deep Purple in Rock","year":1970},{"id":188,"artist":"Van Morrison","album":"Moondance","year":1970},{"id":189,"artist":"Grateful Dead","album":"American Beauty","year":1970},{"id":190,"artist":"Nick Drake","album":"Bryter Layter","year":1970},{"id":191,"artist":"The Who","album":"Live at Leeds","year":1970},{"id":192,"artist":"Ananda Shankar","album":"Ananda Shankar","year":1970},{"id":193,"artist":"Soft Machine","album":"Third","year":1970},{"id":194,"artist":"Rod Stewart","album":"Gasoline Alley","year":1970},{"id":195,"artist":"George Harrison","album":"All Things Must Pass","year":1970},{"id":196,"artist":"Simon & Garfunkel","album":"Bridge Over Troubled Water","year":1970},{"id":197,"artist":"Cat Stevens","album":"Tea for the Tillerman","year":1970},{"id":198,"artist":"Traffic","album":"John Barleycorn Must Die","year":1970},{"id":199,"artist":"The Stooges","album":"Fun House","year":1970},{"id":200,"artist":"James Taylor","album":"Sweet Baby James","year":1970},{"id":201,"artist":"Paul McCartney","album":"McCartney","year":1970},{"id":202,"artist":"Santana","album":"Abraxas","year":1970},{"id":203,"artist":"Syd Barrett","album":"The Madcap Laughs","year":1970},{"id":204,"artist":"Jethro Tull","album":"Aqualung","year":1971},{"id":205,"artist":"David Crosby","album":"If I Could Only Remember My Name","year":1971},{"id":206,"artist":"Sly & the Family Stone","album":"There's a Riot Goin' On","year":1971},{"id":207,"artist":"Marvin Gaye","album":"What's Going On","year":1971},{"id":208,"artist":"Bee Gees","album":"Trafalgar","year":1971},{"id":209,"artist":"Yes","album":"The Yes Album","year":1971},{"id":210,"artist":"The Who","album":"Who's Next","year":1971},{"id":211,"artist":"Carole King","album":"Tapestry","year":1971},{"id":212,"artist":"Isaac Hayes","album":"Shaft","year":1971},{"id":213,"artist":"The Allman Brothers Band","album":"At Fillmore East","year":1971},{"id":214,"artist":"The Rolling Stones","album":"Sticky Fingers","year":1971},{"id":215,"artist":"John Lennon","album":"Imagine","year":1971},{"id":216,"artist":"The Beach Boys","album":"Surf's Up","year":1971},{"id":217,"artist":"Yes","album":"Fragile","year":1971},{"id":218,"artist":"The Doors","album":"L.A. Woman","year":1971},{"id":219,"artist":"Can","album":"Tago Mago","year":1971},{"id":220,"artist":"Elton John","album":"Madman Across the Water","year":1971},{"id":221,"artist":"Dolly Parton","album":"Coat of Many Colors","year":1971},{"id":222,"artist":"Don McLean","album":"American Pie","year":1971},{"id":223,"artist":"Emerson, Lake & Palmer","album":"Tarkus","year":1971},{"id":224,"artist":"Led Zeppelin","album":"Led Zeppelin IV","year":1971},{"id":225,"artist":"Serge Gainsbourg","album":"Histoire de Melody Nelson","year":1971},{"id":226,"artist":"Rod Stewart","album":"Every Picture Tells a Story","year":1971},{"id":227,"artist":"Emerson, Lake & Palmer","album":"Pictures at an Exhibition","year":1971},{"id":228,"artist":"Leonard Cohen","album":"Songs of Love and Hate","year":1971},{"id":229,"artist":"Joni Mitchell","album":"Blue","year":1971},{"id":230,"artist":"Janis Joplin","album":"Pearl","year":1971},{"id":231,"artist":"Funkadelic","album":"Maggot Brain","year":1971},{"id":232,"artist":"Fela Ransome-Kuti & the Africa 70 with Ginger Baker","album":"Live!","year":1971},{"id":233,"artist":"Faces","album":"A Nod Is as Good as a Wink... to a Blind Horse","year":1971},{"id":234,"artist":"Flamin' Groovies","album":"Teenage Head","year":1971},{"id":235,"artist":"Gene Clark","album":"White Light","year":1971},{"id":236,"artist":"John Prine","album":"John Prine","year":1971},{"id":237,"artist":"Harry Nilsson","album":"Nilsson Schmilsson","year":1971},{"id":238,"artist":"T. Rex","album":"Electric Warrior","year":1971},{"id":239,"artist":"David Bowie","album":"Hunky Dory","year":1971},{"id":240,"artist":"Randy Newman","album":"Sail Away","year":1972},{"id":241,"artist":"Deep Purple","album":"Machine Head","year":1972},{"id":242,"artist":"Big Star","album":"#1 Record","year":1972},{"id":243,"artist":"Black Sabbath","album":"Black Sabbath, Vol. 4","year":1972},{"id":244,"artist":"Steely Dan","album":"Can't Buy a Thrill","year":1972},{"id":245,"artist":"Neil Young","album":"Harvest","year":1972},{"id":246,"artist":"Curtis Mayfield","album":"Superfly","year":1972},{"id":247,"artist":"Slade","album":"Slayed?","year":1972},{"id":248,"artist":"Deep Purple","album":"Made in Japan","year":1972},{"id":249,"artist":"Lou Reed","album":"Transformer","year":1972},{"id":250,"artist":"Yes","album":"Close to the Edge","year":1972},{"id":251,"artist":"Milton Nascimento & Lô Borges","album":"Clube da Esquina","year":1972,"br":true},{"id":252,"artist":"Hugh Masekela","album":"Home Is Where the Music Is","year":1972},{"id":253,"artist":"Todd Rundgren","album":"Something/Anything?","year":1972},{"id":254,"artist":"Nitty Gritty Dirt Band","album":"Will the Circle Be Unbroken","year":1972},{"id":255,"artist":"Stevie Wonder","album":"Talking Book","year":1972},{"id":256,"artist":"Manassas","album":"Manassas","year":1972},{"id":257,"artist":"T. Rex","album":"The Slider","year":1972},{"id":258,"artist":"David Ackles","album":"American Gothic","year":1972},{"id":259,"artist":"Tim Buckley","album":"Greetings from L.A.","year":1972},{"id":260,"artist":"Nick Drake","album":"Pink Moon","year":1972},{"id":261,"artist":"Eagles","album":"Eagles","year":1972},{"id":262,"artist":"Paul Simon","album":"Paul Simon","year":1972},{"id":263,"artist":"Roxy Music","album":"Roxy Music","year":1972},{"id":264,"artist":"Alice Cooper","album":"School's Out","year":1972},{"id":265,"artist":"The Temptations","album":"All Directions","year":1972},{"id":266,"artist":"David Bowie","album":"The Rise and Fall of Ziggy Stardust and the Spiders from Mars","year":1972},{"id":267,"artist":"War","album":"The World Is a Ghetto","year":1972},{"id":268,"artist":"Al Green","album":"Let's Stay Together","year":1972},{"id":269,"artist":"The Rolling Stones","album":"Exile on Main St.","year":1972},{"id":270,"artist":"Lynyrd Skynyrd","album":"(Pronounced 'Lĕh-'Nérd 'Skin-'Nérd)","year":1973},{"id":271,"artist":"The Incredible Bongo Band","album":"Bongo Rock","year":1973},{"id":272,"artist":"David Bowie","album":"Aladdin Sane","year":1973},{"id":273,"artist":"King Crimson","album":"Larks' Tongues in Aspic","year":1973},{"id":274,"artist":"Bob Marley and the Wailers","album":"Catch a Fire","year":1973},{"id":275,"artist":"Hawkwind","album":"Space Ritual","year":1973},{"id":276,"artist":"John Cale","album":"Paris 1919","year":1973},{"id":277,"artist":"Can","album":"Future Days","year":1973},{"id":278,"artist":"Lou Reed","album":"Berlin","year":1973},{"id":279,"artist":"Genesis","album":"Selling England by the Pound","year":1973},{"id":280,"artist":"Marvin Gaye","album":"Let's Get It On","year":1973},{"id":281,"artist":"John Martyn","album":"Solid Air","year":1973},{"id":282,"artist":"Roxy Music","album":"For Your Pleasure","year":1973},{"id":283,"artist":"Faust","album":"Faust IV","year":1973},{"id":284,"artist":"Herbie Hancock","album":"Head Hunters","year":1973},{"id":285,"artist":"Mott the Hoople","album":"Mott","year":1973},{"id":286,"artist":"Mike Oldfield","album":"Tubular Bells","year":1973},{"id":287,"artist":"Todd Rundgren","album":"A Wizard, a True Star","year":1973},{"id":288,"artist":"Elton John","album":"Goodbye Yellow Brick Road","year":1973},{"id":289,"artist":"Steely Dan","album":"Countdown to Ecstasy","year":1973},{"id":290,"artist":"Waylon Jennings","album":"Honky Tonk Heroes","year":1973},{"id":291,"artist":"Pink Floyd","album":"The Dark Side of the Moon","year":1973},{"id":292,"artist":"Stevie Wonder","album":"Innervisions","year":1973},{"id":293,"artist":"ZZ Top","album":"Tres Hombres","year":1973},{"id":294,"artist":"Paul McCartney and Wings","album":"Band on the Run","year":1973},{"id":295,"artist":"The Sensational Alex Harvey Band","album":"Next","year":1973},{"id":296,"artist":"Alice Cooper","album":"Billion Dollar Babies","year":1973},{"id":297,"artist":"Iggy and the Stooges","album":"Raw Power","year":1973},{"id":298,"artist":"The Isley Brothers","album":"3 + 3","year":1973},{"id":299,"artist":"New York Dolls","album":"New York Dolls","year":1973},{"id":300,"artist":"Bad Company","album":"Bad Company","year":1974},{"id":301,"artist":"Brian Eno","album":"Here Come the Warm Jets","year":1974},{"id":302,"artist":"Genesis","album":"The Lamb Lies Down on Broadway","year":1974},{"id":303,"artist":"Shuggie Otis","album":"Inspiration Information","year":1974},{"id":304,"artist":"Stevie Wonder","album":"Fulfillingness' First Finale","year":1974},{"id":305,"artist":"Eric Clapton","album":"461 Ocean Boulevard","year":1974},{"id":306,"artist":"Kraftwerk","album":"Autobahn","year":1974},{"id":307,"artist":"Van Morrison","album":"It's Too Late to Stop Now","year":1974},{"id":308,"artist":"Joni Mitchell","album":"Court and Spark","year":1974},{"id":309,"artist":"Queen","album":"Queen II","year":1974},{"id":310,"artist":"Roxy Music","album":"Country Life","year":1974},{"id":311,"artist":"Tangerine Dream","album":"Phaedra","year":1974},{"id":312,"artist":"Sparks","album":"Kimono My House","year":1974},{"id":313,"artist":"Supertramp","album":"Crime of the Century","year":1974},{"id":314,"artist":"Richard & Linda Thompson","album":"I Want to See the Bright Lights Tonight","year":1974},{"id":315,"artist":"Gil Scott-Heron","album":"Winter in America","year":1974},{"id":316,"artist":"Queen","album":"Sheer Heart Attack","year":1974},{"id":317,"artist":"10cc","album":"Sheet Music","year":1974},{"id":318,"artist":"Neil Young","album":"On the Beach","year":1974},{"id":319,"artist":"George Jones","album":"The Grand Tour","year":1974},{"id":320,"artist":"Gene Clark","album":"No Other","year":1974},{"id":321,"artist":"Steely Dan","album":"Pretzel Logic","year":1974},{"id":322,"artist":"Randy Newman","album":"Good Old Boys","year":1974},{"id":323,"artist":"Bob Marley and the Wailers","album":"Natty Dread","year":1974},{"id":324,"artist":"Robert Wyatt","album":"Rock Bottom","year":1974},{"id":325,"artist":"Gram Parsons","album":"Grievous Angel","year":1974},{"id":326,"artist":"The Dictators","album":"Go Girl Crazy!","year":1975},{"id":327,"artist":"Brian Eno","album":"Another Green World","year":1975},{"id":328,"artist":"Neu!","album":"Neu! '75","year":1975},{"id":329,"artist":"Led Zeppelin","album":"Physical Graffiti","year":1975},{"id":330,"artist":"Keith Jarrett","album":"The Köln Concert","year":1975},{"id":331,"artist":"Aerosmith","album":"Toys in the Attic","year":1975},{"id":332,"artist":"David Bowie","album":"Young Americans","year":1975},{"id":333,"artist":"Burning Spear","album":"Marcus Garvey","year":1975},{"id":334,"artist":"Bruce Springsteen","album":"Born to Run","year":1975},{"id":335,"artist":"Emmylou Harris","album":"Pieces of the Sky","year":1975},{"id":336,"artist":"Dion","album":"Born to Be with You","year":1975},{"id":337,"artist":"Joni Mitchell","album":"The Hissing of Summer Lawns","year":1975},{"id":338,"artist":"Tom Waits","album":"Nighthawks at the Diner","year":1975},{"id":339,"artist":"Rahul Dev Burman","album":"Shalimar","year":1978},{"id":340,"artist":"Neil Young","album":"Tonight's the Night","year":1975},{"id":341,"artist":"Bob Dylan","album":"Blood on the Tracks","year":1975},{"id":342,"artist":"Pink Floyd","album":"Wish You Were Here","year":1975},{"id":343,"artist":"Patti Smith","album":"Horses","year":1975},{"id":344,"artist":"Queen","album":"A Night at the Opera","year":1975},{"id":345,"artist":"Willie Nelson","album":"Red Headed Stranger","year":1975},{"id":346,"artist":"Earth, Wind & Fire","album":"That's the Way of the World","year":1975},{"id":347,"artist":"Curtis Mayfield","album":"There's No Place Like America Today","year":1975},{"id":348,"artist":"Tom Petty and the Heartbreakers","album":"Tom Petty and the Heartbreakers","year":1976},{"id":349,"artist":"The Modern Lovers","album":"The Modern Lovers","year":1976},{"id":350,"artist":"David Bowie","album":"Station to Station","year":1976},{"id":351,"artist":"Joni Mitchell","album":"Hejira","year":1976},{"id":352,"artist":"Boston","album":"Boston","year":1976},{"id":353,"artist":"Eagles","album":"Hotel California","year":1976},{"id":354,"artist":"ABBA","album":"Arrival","year":1976},{"id":355,"artist":"Kiss","album":"Destroyer","year":1976},{"id":356,"artist":"Rush","album":"2112","year":1976},{"id":357,"artist":"Jorge Ben","album":"África Brasil","year":1976,"br":true},{"id":358,"artist":"Joan Armatrading","album":"Joan Armatrading","year":1976},{"id":359,"artist":"Aerosmith","album":"Rocks","year":1976},{"id":360,"artist":"Parliament","album":"Mothership Connection","year":1975},{"id":361,"artist":"Penguin Cafe Orchestra","album":"Music from the Penguin Cafe","year":1976},{"id":362,"artist":"Jean-Michel Jarre","album":"Oxygène","year":1976},{"id":363,"artist":"Ramones","album":"Ramones","year":1976},{"id":364,"artist":"Peter Tosh","album":"Legalize It","year":1976},{"id":365,"artist":"Fela Kuti & Afrika 70","album":"Zombie","year":1976},{"id":366,"artist":"Stevie Wonder","album":"Songs in the Key of Life","year":1976},{"id":367,"artist":"Peter Frampton","album":"Frampton Comes Alive!","year":1976},{"id":368,"artist":"Brian Eno","album":"Before and After Science","year":1977},{"id":369,"artist":"Kraftwerk","album":"Trans-Europe Express","year":1977},{"id":370,"artist":"Billy Joel","album":"The Stranger","year":1977},{"id":371,"artist":"Bob Marley and the Wailers","album":"Exodus","year":1977},{"id":372,"artist":"Electric Light Orchestra","album":"Out of the Blue","year":1977},{"id":373,"artist":"Weather Report","album":"Heavy Weather","year":1977},{"id":374,"artist":"Muddy Waters","album":"Hard Again","year":1977},{"id":375,"artist":"The Stranglers","album":"Rattus Norvegicus","year":1977},{"id":376,"artist":"The Clash","album":"The Clash","year":1977},{"id":377,"artist":"David Bowie","album":"Low","year":1977},{"id":378,"artist":"Steely Dan","album":"Aja","year":1977},{"id":379,"artist":"Wire","album":"Pink Flag","year":1977},{"id":380,"artist":"John Martyn","album":"One World","year":1977},{"id":381,"artist":"Talking Heads","album":"Talking Heads: 77","year":1977},{"id":382,"artist":"Fleetwood Mac","album":"Rumours","year":1977},{"id":383,"artist":"David Bowie","album":"\"Heroes\"","year":1977},{"id":384,"artist":"Dennis Wilson","album":"Pacific Ocean Blue","year":1977},{"id":385,"artist":"Suicide","album":"Suicide","year":1977},{"id":386,"artist":"Iggy Pop","album":"The Idiot","year":1977},{"id":387,"artist":"Peter Gabriel","album":"Peter Gabriel","year":1977},{"id":388,"artist":"Meat Loaf","album":"Bat Out of Hell","year":1977},{"id":389,"artist":"Television","album":"Marquee Moon","year":1977},{"id":390,"artist":"Elvis Costello","album":"My Aim Is True","year":1977},{"id":391,"artist":"Iggy Pop","album":"Lust for Life","year":1977},{"id":392,"artist":"Ian Dury","album":"New Boots and Panties!!","year":1977},{"id":393,"artist":"Sex Pistols","album":"Never Mind the Bollocks, Here's the Sex Pistols","year":1977},{"id":394,"artist":"Pere Ubu","album":"The Modern Dance","year":1978},{"id":395,"artist":"Kraftwerk","album":"The Man-Machine","year":1978},{"id":396,"artist":"Blondie","album":"Parallel Lines","year":1978},{"id":397,"artist":"Elis Regina","album":"Vento de Maio","year":1985,"br":true},{"id":398,"artist":"Pere Ubu","album":"Dub Housing","year":1978},{"id":399,"artist":"The Only Ones","album":"The Only Ones","year":1978},{"id":400,"artist":"Elvis Costello","album":"This Year's Model","year":1978},{"id":401,"artist":"The Jam","album":"All Mod Cons","year":1978},{"id":402,"artist":"Joe Ely","album":"Honky Tonk Masquerade","year":1978},{"id":403,"artist":"The Adverts","album":"Crossing the Red Sea with the Adverts","year":1978},{"id":404,"artist":"Big Star","album":"Third/Sister Lovers","year":1978},{"id":405,"artist":"The Residents","album":"Duck Stab/Buster & Glen","year":1978},{"id":406,"artist":"Public Image Ltd.","album":"Public Image: First Issue","year":1978},{"id":407,"artist":"Magazine","album":"Real Life","year":1978},{"id":408,"artist":"Bruce Springsteen","album":"Darkness on the Edge of Town","year":1978},{"id":409,"artist":"Funkadelic","album":"One Nation Under a Groove","year":1978},{"id":410,"artist":"Throbbing Gristle","album":"D.O.A: The Third and Final Report","year":1978},{"id":411,"artist":"Thin Lizzy","album":"Live and Dangerous","year":1978},{"id":412,"artist":"Talking Heads","album":"More Songs About Buildings and Food","year":1978},{"id":413,"artist":"Buzzcocks","album":"Another Music in a Different Kitchen","year":1978},{"id":414,"artist":"Van Halen","album":"Van Halen","year":1978},{"id":415,"artist":"Willie Colón & Rubén Blades","album":"Siembra","year":1978},{"id":416,"artist":"The Cars","album":"The Cars","year":1978},{"id":417,"artist":"Devo","album":"Q: Are We Not Men? A: We Are Devo!","year":1978},{"id":418,"artist":"Dire Straits","album":"Dire Straits","year":1978},{"id":419,"artist":"The Saints","album":"Eternally Yours","year":1978},{"id":420,"artist":"Marvin Gaye","album":"Here, My Dear","year":1978},{"id":421,"artist":"Willie Nelson","album":"Stardust","year":1978},{"id":422,"artist":"Chic","album":"C'est Chic","year":1978},{"id":423,"artist":"X-Ray Spex","album":"Germfree Adolescents","year":1978},{"id":424,"artist":"Brian Eno","album":"Ambient 1: Music for Airports","year":1978},{"id":425,"artist":"Siouxsie & the Banshees","album":"The Scream","year":1978},{"id":426,"artist":"AC/DC","album":"Highway to Hell","year":1979},{"id":427,"artist":"Sister Sledge","album":"We Are Family","year":1979},{"id":428,"artist":"The Crusaders","album":"Street Life","year":1979},{"id":429,"artist":"Germs","album":"(GI)","year":1979},{"id":430,"artist":"The B-52's","album":"The B-52's","year":1979},{"id":431,"artist":"Holger Czukay","album":"Movies","year":1979},{"id":432,"artist":"The Fall","album":"Live at the Witch Trials","year":1979},{"id":433,"artist":"The Police","album":"Reggatta de Blanc","year":1979},{"id":434,"artist":"Talking Heads","album":"Fear of Music","year":1979},{"id":435,"artist":"Joy Division","album":"Unknown Pleasures","year":1979},{"id":436,"artist":"Chic","album":"Risqué","year":1979},{"id":437,"artist":"The Undertones","album":"The Undertones","year":1979},{"id":438,"artist":"The Clash","album":"London Calling","year":1979},{"id":439,"artist":"Japan","album":"Quiet Life","year":1979},{"id":440,"artist":"Marianne Faithfull","album":"Broken English","year":1979},{"id":441,"artist":"The Slits","album":"Cut","year":1979},{"id":442,"artist":"Elvis Costello & the Attractions","album":"Armed Forces","year":1979},{"id":443,"artist":"Neil Young & Crazy Horse","album":"Rust Never Sleeps","year":1979},{"id":444,"artist":"Gang of Four","album":"Entertainment!","year":1979},{"id":445,"artist":"Cheap Trick","album":"Cheap Trick at Budokan","year":1979},{"id":446,"artist":"Fleetwood Mac","album":"Tusk","year":1979},{"id":447,"artist":"Pink Floyd","album":"The Wall","year":1979},{"id":448,"artist":"Public Image Ltd.","album":"Metal Box","year":1979},{"id":449,"artist":"The Damned","album":"Machine Gun Etiquette","year":1979},{"id":450,"artist":"Michael Jackson","album":"Off the Wall","year":1979},{"id":451,"artist":"Gary Numan","album":"The Pleasure Principle","year":1979},{"id":452,"artist":"The Specials","album":"The Specials","year":1979},{"id":453,"artist":"Adam and the Ants","album":"Kings of the Wild Frontier","year":1980},{"id":454,"artist":"Dexys Midnight Runners","album":"Searching for the Young Soul Rebels","year":1980},{"id":455,"artist":"AC/DC","album":"Back in Black","year":1980},{"id":456,"artist":"The Cramps","album":"Songs the Lord Taught Us","year":1980},{"id":457,"artist":"Dead Kennedys","album":"Fresh Fruit for Rotting Vegetables","year":1980},{"id":458,"artist":"Peter Gabriel","album":"Peter Gabriel (Melt)","year":1980},{"id":459,"artist":"The Soft Boys","album":"Underwater Moonlight","year":1980},{"id":460,"artist":"The Cure","album":"Seventeen Seconds","year":1980},{"id":461,"artist":"Echo & the Bunnymen","album":"Crocodiles","year":1980},{"id":462,"artist":"Motörhead","album":"Ace of Spades","year":1980},{"id":463,"artist":"Killing Joke","album":"Killing Joke","year":1980},{"id":464,"artist":"Judas Priest","album":"British Steel","year":1980},{"id":465,"artist":"Circle Jerks","album":"Group Sex","year":1980},{"id":466,"artist":"Joy Division","album":"Closer","year":1980},{"id":467,"artist":"Talking Heads","album":"Remain in Light","year":1980},{"id":468,"artist":"Iron Maiden","album":"Iron Maiden","year":1980},{"id":469,"artist":"The Undertones","album":"Hypnotised","year":1980},{"id":470,"artist":"The Jam","album":"Sound Affects","year":1980},{"id":471,"artist":"Tom Waits","album":"Heartattack and Vine","year":1980},{"id":472,"artist":"UB40","album":"Signing Off","year":1980},{"id":473,"artist":"The Teardrop Explodes","album":"Kilimanjaro","year":1980},{"id":474,"artist":"The Specials","album":"More Specials","year":1980},{"id":475,"artist":"Steve Winwood","album":"Arc of a Diver","year":1980},{"id":476,"artist":"Pretenders","album":"Pretenders","year":1980},{"id":477,"artist":"Einstürzende Neubauten","album":"Kollaps","year":1981},{"id":478,"artist":"Siouxsie and the Banshees","album":"Juju","year":1981},{"id":479,"artist":"Heaven 17","album":"Penthouse and Pavement","year":1981},{"id":480,"artist":"The Go-Go's","album":"Beauty and the Beat","year":1981},{"id":481,"artist":"Motörhead","album":"No Sleep 'til Hammersmith","year":1981},{"id":482,"artist":"Soft Cell","album":"Non-Stop Erotic Cabaret","year":1981},{"id":483,"artist":"Orchestral Manoeuvres in the Dark","album":"Architecture & Morality","year":1981},{"id":484,"artist":"Brian Eno & David Byrne","album":"My Life in the Bush of Ghosts","year":1981},{"id":485,"artist":"Black Flag","album":"Damaged","year":1981},{"id":486,"artist":"X","album":"Wild Gift","year":1981},{"id":487,"artist":"The Psychedelic Furs","album":"Talk Talk Talk","year":1981},{"id":488,"artist":"The Human League","album":"Dare","year":1981},{"id":489,"artist":"Gun Club","album":"Fire of Love","year":1981},{"id":490,"artist":"Bauhaus","album":"Mask","year":1981},{"id":491,"artist":"Bobby Womack","album":"The Poet","year":1981},{"id":492,"artist":"Tom Tom Club","album":"Tom Tom Club","year":1981},{"id":493,"artist":"Rush","album":"Moving Pictures","year":1981},{"id":494,"artist":"ABBA","album":"The Visitors","year":1981},{"id":495,"artist":"ABC","album":"The Lexicon of Love","year":1982},{"id":496,"artist":"Prince","album":"1999","year":1982},{"id":497,"artist":"Elvis Costello & the Attractions","album":"Imperial Bedroom","year":1982},{"id":498,"artist":"Grandmaster Flash & the Furious Five","album":"The Message","year":1982},{"id":499,"artist":"The Cure","album":"Pornography","year":1982},{"id":500,"artist":"Dexys Midnight Runners","album":"Too-Rye-Ay","year":1982},{"id":501,"artist":"Simple Minds","album":"New Gold Dream (81/82/83/84)","year":1982},{"id":502,"artist":"Madness","album":"The Rise & Fall","year":1982},{"id":503,"artist":"Donald Fagen","album":"The Nightfly","year":1982},{"id":504,"artist":"Haircut One Hundred","album":"Pelican West","year":1982},{"id":505,"artist":"Kate Bush","album":"The Dreaming","year":1982},{"id":506,"artist":"Orange Juice","album":"Rip It Up","year":1982},{"id":507,"artist":"Michael Jackson","album":"Thriller","year":1982},{"id":508,"artist":"The Birthday Party","album":"Junkyard","year":1982},{"id":509,"artist":"Venom","album":"Black Metal","year":1982},{"id":510,"artist":"Bruce Springsteen","album":"Nebraska","year":1982},{"id":511,"artist":"The Associates","album":"Sulk","year":1982},{"id":512,"artist":"Iron Maiden","album":"The Number of the Beast","year":1982},{"id":513,"artist":"Duran Duran","album":"Rio","year":1982},{"id":514,"artist":"Violent Femmes","album":"Violent Femmes","year":1983},{"id":515,"artist":"Malcolm McLaren","album":"Duck Rock","year":1983},{"id":516,"artist":"Def Leppard","album":"Pyromania","year":1983},{"id":517,"artist":"R.E.M.","album":"Murmur","year":1983},{"id":518,"artist":"The The","album":"Soul Mining","year":1983},{"id":519,"artist":"Tom Waits","album":"Swordfishtrombones","year":1983},{"id":520,"artist":"The Blue Nile","album":"A Walk Across the Rooftops","year":1984},{"id":521,"artist":"Hanoi Rocks","album":"Back to Mystery City","year":1983},{"id":522,"artist":"Cyndi Lauper","album":"She's So Unusual","year":1983},{"id":523,"artist":"Paul Simon","album":"Hearts and Bones","year":1983},{"id":524,"artist":"Echo & the Bunnymen","album":"Porcupine","year":1983},{"id":525,"artist":"ZZ Top","album":"Eliminator","year":1983},{"id":526,"artist":"Eurythmics","album":"Sweet Dreams (Are Made of This)","year":1983},{"id":527,"artist":"U2","album":"War","year":1983},{"id":528,"artist":"The Police","album":"Synchronicity","year":1983},{"id":529,"artist":"Meat Puppets","album":"Meat Puppets II","year":1984},{"id":530,"artist":"Culture Club","album":"Colour by Numbers","year":1983},{"id":531,"artist":"Frankie Goes to Hollywood","album":"Welcome to the Pleasuredome","year":1984},{"id":532,"artist":"Run-D.M.C.","album":"Run-D.M.C.","year":1984},{"id":533,"artist":"Sade","album":"Diamond Life","year":1984},{"id":534,"artist":"Cocteau Twins","album":"Treasure","year":1984},{"id":535,"artist":"Minor Threat","album":"Out of Step","year":1983},{"id":536,"artist":"Van Halen","album":"1984","year":1984},{"id":537,"artist":"Prince","album":"Purple Rain","year":1984},{"id":538,"artist":"The Replacements","album":"Let It Be","year":1984},{"id":539,"artist":"The Style Council","album":"Café Bleu","year":1984},{"id":540,"artist":"Tina Turner","album":"Private Dancer","year":1984},{"id":541,"artist":"Echo & the Bunnymen","album":"Ocean Rain","year":1984},{"id":542,"artist":"Minutemen","album":"Double Nickels on the Dime","year":1984},{"id":543,"artist":"Lloyd Cole and the Commotions","album":"Rattlesnakes","year":1984},{"id":544,"artist":"Youssou N'Dour","album":"Immigrés","year":1984},{"id":545,"artist":"Bruce Springsteen","album":"Born in the U.S.A.","year":1984},{"id":546,"artist":"The Fall","album":"This Nation's Saving Grace","year":1985},{"id":547,"artist":"Abdullah Ibrahim","album":"Water from an Ancient Well","year":1985},{"id":548,"artist":"a-ha","album":"Hunting High and Low","year":1985},{"id":549,"artist":"Tears for Fears","album":"Songs from the Big Chair","year":1985},{"id":550,"artist":"Dire Straits","album":"Brothers in Arms","year":1985},{"id":551,"artist":"Prefab Sprout","album":"Steve McQueen","year":1985},{"id":552,"artist":"The Mekons","album":"Fear and Whiskey","year":1985},{"id":553,"artist":"Big Black","album":"Atomizer","year":1986},{"id":554,"artist":"Suzanne Vega","album":"Suzanne Vega","year":1985},{"id":555,"artist":"The Pogues","album":"Rum Sodomy & the Lash","year":1985},{"id":556,"artist":"Kate Bush","album":"Hounds of Love","year":1985},{"id":557,"artist":"The Smiths","album":"Meat Is Murder","year":1985},{"id":558,"artist":"Tom Waits","album":"Rain Dogs","year":1985},{"id":559,"artist":"The Jesus and Mary Chain","album":"Psychocandy","year":1985},{"id":560,"artist":"New Order","album":"Low-Life","year":1985},{"id":561,"artist":"Simply Red","album":"Picture Book","year":1985},{"id":562,"artist":"Dexys Midnight Runners","album":"Don't Stand Me Down","year":1985},{"id":563,"artist":"Scritti Politti","album":"Cupid & Psyche 85","year":1985},{"id":564,"artist":"Elvis Costello","album":"Blood & Chocolate","year":1986},{"id":565,"artist":"Afrika Bambaataa & the Soul Sonic Force","album":"Planet Rock: The Album","year":1986},{"id":566,"artist":"Beastie Boys","album":"Licensed to Ill","year":1986},{"id":567,"artist":"Metallica","album":"Master of Puppets","year":1986},{"id":568,"artist":"The The","album":"Infected","year":1986},{"id":569,"artist":"Nanci Griffith","album":"The Last of the True Believers","year":1986},{"id":570,"artist":"Billy Bragg","album":"Talking with the Taxman About Poetry","year":1986},{"id":571,"artist":"Talk Talk","album":"The Colour of Spring","year":1986},{"id":572,"artist":"Megadeth","album":"Peace Sells... but Who's Buying?","year":1986},{"id":573,"artist":"Bon Jovi","album":"Slippery When Wet","year":1986},{"id":574,"artist":"Sonic Youth","album":"EVOL","year":1986},{"id":575,"artist":"Slayer","album":"Reign in Blood","year":1986},{"id":576,"artist":"Throwing Muses","album":"Throwing Muses","year":1986},{"id":577,"artist":"Paul Simon","album":"Graceland","year":1986},{"id":578,"artist":"Run-D.M.C.","album":"Raising Hell","year":1986},{"id":579,"artist":"XTC","album":"Skylarking","year":1986},{"id":580,"artist":"Steve Earle","album":"Guitar Town","year":1986},{"id":581,"artist":"Bad Brains","album":"I Against I","year":1986},{"id":582,"artist":"Anita Baker","album":"Rapture","year":1986},{"id":583,"artist":"The Smiths","album":"The Queen Is Dead","year":1986},{"id":584,"artist":"Peter Gabriel","album":"So","year":1986},{"id":585,"artist":"Anthrax","album":"Among the Living","year":1987},{"id":586,"artist":"Dinosaur Jr.","album":"You're Living All Over Me","year":1987},{"id":587,"artist":"Dolly Parton, Linda Ronstadt & Emmylou Harris","album":"Trio","year":1987},{"id":588,"artist":"Def Leppard","album":"Hysteria","year":1987},{"id":589,"artist":"R.E.M.","album":"Document","year":1987},{"id":590,"artist":"Prince","album":"Sign o' the Times","year":1987},{"id":591,"artist":"The Cult","album":"Electric","year":1987},{"id":592,"artist":"Depeche Mode","album":"Music for the Masses","year":1987},{"id":593,"artist":"The Sisters of Mercy","album":"Floodland","year":1987},{"id":594,"artist":"George Michael","album":"Faith","year":1987},{"id":595,"artist":"Hüsker Dü","album":"Warehouse: Songs and Stories","year":1987},{"id":596,"artist":"Butthole Surfers","album":"Locust Abortion Technician","year":1987},{"id":597,"artist":"Astor Piazzolla & Gary Burton","album":"The New Tango","year":1987},{"id":598,"artist":"The Smiths","album":"Strangeways, Here We Come","year":1987},{"id":599,"artist":"Guns N' Roses","album":"Appetite for Destruction","year":1987},{"id":600,"artist":"The Jesus and Mary Chain","album":"Darklands","year":1987},{"id":601,"artist":"Ladysmith Black Mambazo","album":"Shaka Zulu","year":1987},{"id":602,"artist":"Laibach","album":"Opus Dei","year":1987},{"id":603,"artist":"Napalm Death","album":"Scum","year":1987},{"id":604,"artist":"Sonic Youth","album":"Sister","year":1987},{"id":605,"artist":"The Triffids","album":"Calenture","year":1987},{"id":606,"artist":"Michael Jackson","album":"Bad","year":1987},{"id":607,"artist":"Pet Shop Boys","album":"Actually","year":1987},{"id":608,"artist":"U2","album":"The Joshua Tree","year":1987},{"id":609,"artist":"Terence Trent D'Arby","album":"Introducing the Hardline According to Terence Trent D'Arby","year":1987},{"id":610,"artist":"The Pogues","album":"If I Should Fall from Grace with God","year":1988},{"id":611,"artist":"Leonard Cohen","album":"I'm Your Man","year":1988},{"id":612,"artist":"The Waterboys","album":"Fisherman's Blues","year":1988},{"id":613,"artist":"Fishbone","album":"Truth and Soul","year":1988},{"id":614,"artist":"Everything but the Girl","album":"Idlewild","year":1988},{"id":615,"artist":"Living Colour","album":"Vivid","year":1988},{"id":616,"artist":"Mudhoney","album":"Superfuzz Bigmuff","year":1988},{"id":617,"artist":"R.E.M.","album":"Green","year":1988},{"id":618,"artist":"Happy Mondays","album":"Bummed","year":1988},{"id":619,"artist":"The Go-Betweens","album":"16 Lovers Lane","year":1988},{"id":620,"artist":"Cowboy Junkies","album":"The Trinity Session","year":1988},{"id":621,"artist":"Tracy Chapman","album":"Tracy Chapman","year":1988},{"id":622,"artist":"My Bloody Valentine","album":"Isn't Anything","year":1988},{"id":623,"artist":"Pixies","album":"Surfer Rosa","year":1988},{"id":624,"artist":"Metallica","album":"...And Justice for All","year":1988},{"id":625,"artist":"Dinosaur Jr.","album":"Bug","year":1988},{"id":626,"artist":"Dagmar Krause","album":"Tank Battles","year":1988},{"id":627,"artist":"k.d. lang","album":"Shadowland","year":1988},{"id":628,"artist":"American Music Club","album":"California","year":1988},{"id":629,"artist":"Morrissey","album":"Viva Hate","year":1988},{"id":630,"artist":"Sonic Youth","album":"Daydream Nation","year":1988},{"id":631,"artist":"The Sugarcubes","album":"Life's Too Good","year":1988},{"id":632,"artist":"Dwight Yoakam","album":"Buenas Noches from a Lonely Room","year":1988},{"id":633,"artist":"Public Enemy","album":"It Takes a Nation of Millions to Hold Us Back","year":1988},{"id":634,"artist":"Jane's Addiction","album":"Nothing's Shocking","year":1988},{"id":635,"artist":"Faith No More","album":"The Real Thing","year":1989},{"id":636,"artist":"Lenny Kravitz","album":"Let Love Rule","year":1989},{"id":637,"artist":"John Lee Hooker","album":"The Healer","year":1989},{"id":638,"artist":"New Order","album":"Technique","year":1989},{"id":639,"artist":"Madonna","album":"Like a Prayer","year":1989},{"id":640,"artist":"Queen Latifah","album":"All Hail the Queen","year":1989},{"id":641,"artist":"fIREHOSE","album":"Fromohio","year":1989},{"id":642,"artist":"Spacemen 3","album":"Playing with Fire","year":1989},{"id":643,"artist":"Beastie Boys","album":"Paul's Boutique","year":1989},{"id":644,"artist":"The Young Gods","album":"L'Eau Rouge","year":1989},{"id":645,"artist":"John Zorn","album":"Spy vs Spy","year":1989},{"id":646,"artist":"The Stone Roses","album":"The Stone Roses","year":1989},{"id":647,"artist":"Neneh Cherry","album":"Raw Like Sushi","year":1989},{"id":648,"artist":"Baaba Maal & Mansour Seck","album":"Djam Leelii","year":1989},{"id":649,"artist":"Kate Bush","album":"The Sensual World","year":1989},{"id":650,"artist":"808 State","album":"90","year":1989},{"id":651,"artist":"The Cure","album":"Disintegration","year":1989},{"id":652,"artist":"Coldcut","album":"What's That Noise?","year":1989},{"id":653,"artist":"Barry Adamson","album":"Moss Side Story","year":1989},{"id":654,"artist":"Aerosmith","album":"Pump","year":1989},{"id":655,"artist":"Pixies","album":"Doolittle","year":1989},{"id":656,"artist":"Bonnie Raitt","album":"Nick of Time","year":1989},{"id":657,"artist":"Fugazi","album":"Repeater","year":1990},{"id":658,"artist":"Soul II Soul","album":"Club Classics Vol. One","year":1989},{"id":659,"artist":"De La Soul","album":"3 Feet High and Rising","year":1989},{"id":660,"artist":"Janet Jackson","album":"Rhythm Nation 1814","year":1989},{"id":661,"artist":"Jungle Brothers","album":"Done by the Forces of Nature","year":1989},{"id":662,"artist":"N.W.A","album":"Straight Outta Compton","year":1988},{"id":663,"artist":"Cocteau Twins","album":"Heaven or Las Vegas","year":1990},{"id":664,"artist":"Deee-Lite","album":"World Clique","year":1990},{"id":665,"artist":"The La's","album":"The La's","year":1990},{"id":666,"artist":"The Shamen","album":"En-Tact","year":1990},{"id":667,"artist":"The Black Crowes","album":"Shake Your Money Maker","year":1990},{"id":668,"artist":"Depeche Mode","album":"Violator","year":1990},{"id":669,"artist":"Pixies","album":"Bossanova","year":1990},{"id":670,"artist":"Megadeth","album":"Rust in Peace","year":1990},{"id":671,"artist":"Digital Underground","album":"Sex Packets","year":1990},{"id":672,"artist":"Pet Shop Boys","album":"Behaviour","year":1990},{"id":673,"artist":"Happy Mondays","album":"Pills 'n' Thrills and Bellyaches","year":1990},{"id":674,"artist":"George Michael","album":"Listen Without Prejudice Vol. 1","year":1990},{"id":675,"artist":"Ice Cube","album":"AmeriKKKa's Most Wanted","year":1990},{"id":676,"artist":"Neil Young & Crazy Horse","album":"Ragged Glory","year":1990},{"id":677,"artist":"Jane's Addiction","album":"Ritual de lo Habitual","year":1990},{"id":678,"artist":"LL Cool J","album":"Mama Said Knock You Out","year":1990},{"id":679,"artist":"Public Enemy","album":"Fear of a Black Planet","year":1990},{"id":680,"artist":"Sinéad O'Connor","album":"I Do Not Want What I Haven't Got","year":1990},{"id":681,"artist":"A Tribe Called Quest","album":"People's Instinctive Travels and the Paths of Rhythm","year":1990},{"id":682,"artist":"Sonic Youth","album":"Goo","year":1990},{"id":683,"artist":"Ride","album":"Nowhere","year":1990},{"id":684,"artist":"My Bloody Valentine","album":"Loveless","year":1991},{"id":685,"artist":"Nirvana","album":"Nevermind","year":1991},{"id":686,"artist":"Crowded House","album":"Woodface","year":1991},{"id":687,"artist":"Cypress Hill","album":"Cypress Hill","year":1991},{"id":688,"artist":"Julian Cope","album":"Peggy Suicide","year":1991},{"id":689,"artist":"MC Solaar","album":"Qui Sème le Vent Récolte le Tempo","year":1991},{"id":690,"artist":"Gang Starr","album":"Step in the Arena","year":1991},{"id":691,"artist":"Jah Wobble","album":"Rising Above Bedlam","year":1991},{"id":692,"artist":"Red Hot Chili Peppers","album":"Blood Sugar Sex Magik","year":1991},{"id":693,"artist":"Ice-T","album":"O.G. Original Gangster","year":1991},{"id":694,"artist":"Mudhoney","album":"Every Good Boy Deserves Fudge","year":1991},{"id":695,"artist":"Public Enemy","album":"Apocalypse 91... The Enemy Strikes Black","year":1991},{"id":696,"artist":"A Tribe Called Quest","album":"The Low End Theory","year":1991},{"id":697,"artist":"Saint Etienne","album":"Foxbase Alpha","year":1991},{"id":698,"artist":"Pearl Jam","album":"Ten","year":1991},{"id":699,"artist":"Slint","album":"Spiderland","year":1991},{"id":700,"artist":"Sepultura","album":"Arise","year":1991,"br":true},{"id":701,"artist":"U2","album":"Achtung Baby","year":1991},{"id":702,"artist":"The KLF","album":"The White Room","year":1991},{"id":703,"artist":"Massive Attack","album":"Blue Lines","year":1991},{"id":704,"artist":"Primal Scream","album":"Screamadelica","year":1991},{"id":705,"artist":"Teenage Fanclub","album":"Bandwagonesque","year":1991},{"id":706,"artist":"Metallica","album":"Metallica","year":1991},{"id":707,"artist":"Pavement","album":"Slanted and Enchanted","year":1992},{"id":708,"artist":"Aphex Twin","album":"Selected Ambient Works 85-92","year":1992},{"id":709,"artist":"Arrested Development","album":"3 Years, 5 Months and 2 Days in the Life Of...","year":1992},{"id":710,"artist":"Koffi Olomidé","album":"Haut de Gamme / Koweït Rive Gauche","year":1992},{"id":711,"artist":"Morrissey","album":"Your Arsenal","year":1992},{"id":712,"artist":"Baaba Maal","album":"Lam Toro","year":1992},{"id":713,"artist":"The Lemonheads","album":"It's a Shame About Ray","year":1992},{"id":714,"artist":"Rage Against the Machine","album":"Rage Against the Machine","year":1992},{"id":715,"artist":"Disposable Heroes of Hiphoprisy","album":"Hypocrisy Is the Greatest Luxury","year":1992},{"id":716,"artist":"k.d. lang","album":"Ingénue","year":1992},{"id":717,"artist":"Dr. Dre","album":"The Chronic","year":1992},{"id":718,"artist":"R.E.M.","album":"Automatic for the People","year":1992},{"id":719,"artist":"The Pharcyde","album":"Bizarre Ride II the Pharcyde","year":1992},{"id":720,"artist":"Spiritualized","album":"Lazer Guided Melodies","year":1992},{"id":721,"artist":"Sugar","album":"Copper Blue","year":1992},{"id":722,"artist":"Tom Waits","album":"Bone Machine","year":1992},{"id":723,"artist":"Sonic Youth","album":"Dirty","year":1992},{"id":724,"artist":"Stereo MC's","album":"Connected","year":1992},{"id":725,"artist":"Ministry","album":"Psalm 69","year":1992},{"id":726,"artist":"Tori Amos","album":"Little Earthquakes","year":1992},{"id":727,"artist":"Ice Cube","album":"The Predator","year":1992},{"id":728,"artist":"Pantera","album":"Vulgar Display of Power","year":1992},{"id":729,"artist":"Alice in Chains","album":"Dirt","year":1992},{"id":730,"artist":"Nick Cave and the Bad Seeds","album":"Henry's Dream","year":1992},{"id":731,"artist":"Nusrat Fateh Ali Khan","album":"Devotional Songs","year":1992},{"id":732,"artist":"PJ Harvey","album":"Dry","year":1992},{"id":733,"artist":"Suede","album":"Suede","year":1993},{"id":734,"artist":"Paul Weller","album":"Wild Wood","year":1993},{"id":735,"artist":"The Smashing Pumpkins","album":"Siamese Dream","year":1993},{"id":736,"artist":"The Auteurs","album":"New Wave","year":1993},{"id":737,"artist":"Liz Phair","album":"Exile in Guyville","year":1993},{"id":738,"artist":"The Afghan Whigs","album":"Gentlemen","year":1993},{"id":739,"artist":"Aimee Mann","album":"Whatever","year":1993},{"id":740,"artist":"Grant Lee Buffalo","album":"Fuzzy","year":1993},{"id":741,"artist":"Nirvana","album":"In Utero","year":1993},{"id":742,"artist":"Jamiroquai","album":"Emergency on Planet Earth","year":1993},{"id":743,"artist":"Pet Shop Boys","album":"Very","year":1993},{"id":744,"artist":"PJ Harvey","album":"Rid of Me","year":1993},{"id":745,"artist":"Blur","album":"Modern Life Is Rubbish","year":1993},{"id":746,"artist":"Sheryl Crow","album":"Tuesday Night Music Club","year":1993},{"id":747,"artist":"The Fall","album":"The Infotainment Scan","year":1993},{"id":748,"artist":"Wu-Tang Clan","album":"Enter the Wu-Tang (36 Chambers)","year":1993},{"id":749,"artist":"Björk","album":"Debut","year":1993},{"id":750,"artist":"Orbital","album":"Orbital 2 (Brown Album)","year":1993},{"id":751,"artist":"Snoop Doggy Dogg","album":"Doggystyle","year":1993},{"id":752,"artist":"Sebadoh","album":"Bubble and Scrape","year":1993},{"id":753,"artist":"The Boo Radleys","album":"Giant Steps","year":1993},{"id":754,"artist":"William Orbit","album":"Strange Cargo III","year":1993},{"id":755,"artist":"Method Man","album":"Tical","year":1994},{"id":756,"artist":"Frank Black","album":"Teenager of the Year","year":1994},{"id":757,"artist":"Girls Against Boys","album":"Venus Luxure No. 1 Baby","year":1993},{"id":758,"artist":"Jeru the Damaja","album":"The Sun Rises in the East","year":1994},{"id":759,"artist":"Pavement","album":"Crooked Rain, Crooked Rain","year":1994},{"id":760,"artist":"Portishead","album":"Dummy","year":1994},{"id":761,"artist":"The Sabres of Paradise","album":"Haunted Dancehall","year":1994},{"id":762,"artist":"Nas","album":"Illmatic","year":1994},{"id":763,"artist":"Beastie Boys","album":"Ill Communication","year":1994},{"id":764,"artist":"Elvis Costello","album":"Brutal Youth","year":1994},{"id":765,"artist":"Morrissey","album":"Vauxhall and I","year":1994},{"id":766,"artist":"TLC","album":"CrazySexyCool","year":1994},{"id":767,"artist":"Oasis","album":"Definitely Maybe","year":1994},{"id":768,"artist":"Soundgarden","album":"Superunknown","year":1994},{"id":769,"artist":"The Offspring","album":"Smash","year":1994},{"id":770,"artist":"Drive Like Jehu","album":"Yank Crime","year":1994},{"id":771,"artist":"Blur","album":"Parklife","year":1994},{"id":772,"artist":"G. Love & Special Sauce","album":"G. Love & Special Sauce","year":1994},{"id":773,"artist":"Ali Farka Touré & Ry Cooder","album":"Talking Timbuktu","year":1994},{"id":774,"artist":"Hole","album":"Live Through This","year":1994},{"id":775,"artist":"Massive Attack","album":"Protection","year":1994},{"id":776,"artist":"Manic Street Preachers","album":"The Holy Bible","year":1994},{"id":777,"artist":"Suede","album":"Dog Man Star","year":1994},{"id":778,"artist":"The Notorious B.I.G.","album":"Ready to Die","year":1994},{"id":779,"artist":"Jeff Buckley","album":"Grace","year":1994},{"id":780,"artist":"Orbital","album":"Snivilisation","year":1994},{"id":781,"artist":"Nirvana","album":"MTV Unplugged in New York","year":1994},{"id":782,"artist":"Nine Inch Nails","album":"The Downward Spiral","year":1994},{"id":783,"artist":"The Prodigy","album":"Music for the Jilted Generation","year":1994},{"id":784,"artist":"Green Day","album":"Dookie","year":1994},{"id":785,"artist":"Foo Fighters","album":"Foo Fighters","year":1995},{"id":786,"artist":"Garbage","album":"Garbage","year":1995},{"id":787,"artist":"Nightmares on Wax","album":"Smokers Delight","year":1995},{"id":788,"artist":"Tricky","album":"Maxinquaye","year":1995},{"id":789,"artist":"Raekwon","album":"Only Built 4 Cuban Linx...","year":1995},{"id":790,"artist":"The Smashing Pumpkins","album":"Mellon Collie and the Infinite Sadness","year":1995},{"id":791,"artist":"Rocket from the Crypt","album":"Scream, Dracula, Scream!","year":1995},{"id":792,"artist":"The Chemical Brothers","album":"Exit Planet Dust","year":1995},{"id":793,"artist":"2Pac","album":"Me Against the World","year":1995},{"id":794,"artist":"Elastica","album":"Elastica","year":1995},{"id":795,"artist":"Supergrass","album":"I Should Coco","year":1995},{"id":796,"artist":"Radiohead","album":"The Bends","year":1995},{"id":797,"artist":"Guided by Voices","album":"Alien Lanes","year":1995},{"id":798,"artist":"Femi Kuti","album":"Femi Kuti","year":1995},{"id":799,"artist":"The Verve","album":"A Northern Soul","year":1995},{"id":800,"artist":"GZA","album":"Liquid Swords","year":1995},{"id":801,"artist":"Pulp","album":"Different Class","year":1995},{"id":802,"artist":"Leftfield","album":"Leftism","year":1995},{"id":803,"artist":"D'Angelo","album":"Brown Sugar","year":1995},{"id":804,"artist":"Oasis","album":"(What's the Story) Morning Glory?","year":1995},{"id":805,"artist":"Goldie","album":"Timeless","year":1995},{"id":806,"artist":"Alanis Morissette","album":"Jagged Little Pill","year":1995},{"id":807,"artist":"Screaming Trees","album":"Dust","year":1996},{"id":808,"artist":"Super Furry Animals","album":"Fuzzy Logic","year":1996},{"id":809,"artist":"Fatboy Slim","album":"Better Living Through Chemistry","year":1996},{"id":810,"artist":"Dr. Octagon","album":"Dr. Octagonecologyst","year":1996},{"id":811,"artist":"Stereolab","album":"Emperor Tomato Ketchup","year":1996},{"id":812,"artist":"Tortoise","album":"Millions Now Living Will Never Die","year":1996},{"id":813,"artist":"Beck","album":"Odelay","year":1996},{"id":814,"artist":"Belle & Sebastian","album":"Tigermilk","year":1996},{"id":815,"artist":"DJ Shadow","album":"Endtroducing.....","year":1996},{"id":816,"artist":"Eels","album":"Beautiful Freak","year":1996},{"id":817,"artist":"The Divine Comedy","album":"Casanova","year":1996},{"id":818,"artist":"Fiona Apple","album":"Tidal","year":1996},{"id":819,"artist":"Wilco","album":"Being There","year":1996},{"id":820,"artist":"Sepultura","album":"Roots","year":1996,"br":true},{"id":821,"artist":"Barry Adamson","album":"Oedipus Schmoedipus","year":1996},{"id":822,"artist":"Fun Lovin' Criminals","album":"Come Find Yourself","year":1996},{"id":823,"artist":"Maxwell","album":"Maxwell's Urban Hang Suite","year":1996},{"id":824,"artist":"The Charlatans","album":"Tellin' Stories","year":1997},{"id":825,"artist":"Manic Street Preachers","album":"Everything Must Go","year":1996},{"id":826,"artist":"Everything but the Girl","album":"Walking Wounded","year":1996},{"id":827,"artist":"Nick Cave & the Bad Seeds","album":"Murder Ballads","year":1996},{"id":828,"artist":"LTJ Bukem","album":"Logical Progression","year":1996},{"id":829,"artist":"Underworld","album":"Second Toughest in the Infants","year":1996},{"id":830,"artist":"The Jon Spencer Blues Explosion","album":"Now I Got Worry","year":1996},{"id":831,"artist":"The Cardigans","album":"First Band on the Moon","year":1996},{"id":832,"artist":"Marilyn Manson","album":"Antichrist Superstar","year":1996},{"id":833,"artist":"Ash","album":"1977","year":1996},{"id":834,"artist":"Fugees","album":"The Score","year":1996},{"id":835,"artist":"Belle & Sebastian","album":"If You're Feeling Sinister","year":1996},{"id":836,"artist":"Blur","album":"Blur","year":1997},{"id":837,"artist":"Radiohead","album":"OK Computer","year":1997},{"id":838,"artist":"Finley Quaye","album":"Maverick a Strike","year":1997},{"id":839,"artist":"Missy Elliott","album":"Supa Dupa Fly","year":1997},{"id":840,"artist":"The Chemical Brothers","album":"Dig Your Own Hole","year":1997},{"id":841,"artist":"Primal Scream","album":"Vanishing Point","year":1997},{"id":842,"artist":"Robert Wyatt","album":"Shleep","year":1997},{"id":843,"artist":"Sleater-Kinney","album":"Dig Me Out","year":1997},{"id":844,"artist":"David Holmes","album":"Let's Get Killed","year":1997},{"id":845,"artist":"The Prodigy","album":"The Fat of the Land","year":1997},{"id":846,"artist":"Buena Vista Social Club","album":"Buena Vista Social Club","year":1997},{"id":847,"artist":"Nick Cave and the Bad Seeds","album":"The Boatman's Call","year":1997},{"id":848,"artist":"The Divine Comedy","album":"A Short Album About Love","year":1997},{"id":849,"artist":"Cornershop","album":"When I Was Born for the 7th Time","year":1997},{"id":850,"artist":"Daft Punk","album":"Homework","year":1997},{"id":851,"artist":"Robbie Williams","album":"Life thru a Lens","year":1997},{"id":852,"artist":"Mariah Carey","album":"Butterfly","year":1997},{"id":853,"artist":"Supergrass","album":"In It for the Money","year":1997},{"id":854,"artist":"Bob Dylan","album":"Time Out of Mind","year":1997},{"id":855,"artist":"Roni Size/Reprazent","album":"New Forms","year":1997},{"id":856,"artist":"Elliott Smith","album":"Either/Or","year":1997},{"id":857,"artist":"The Verve","album":"Urban Hymns","year":1997},{"id":858,"artist":"Spiritualized","album":"Ladies and Gentlemen We Are Floating in Space","year":1997},{"id":859,"artist":"System of a Down","album":"System of a Down","year":1998},{"id":860,"artist":"Bob Dylan","album":"Live 1966: The \"Royal Albert Hall\" Concert","year":1998},{"id":861,"artist":"Manu Chao","album":"Clandestino","year":1998},{"id":862,"artist":"Billy Bragg & Wilco","album":"Mermaid Avenue","year":1998},{"id":863,"artist":"Turbonegro","album":"Apocalypse Dudes","year":1998},{"id":864,"artist":"Fatboy Slim","album":"You've Come a Long Way, Baby","year":1998},{"id":865,"artist":"David Gray","album":"White Ladder","year":1998},{"id":866,"artist":"Pulp","album":"This Is Hardcore","year":1998},{"id":867,"artist":"Lucinda Williams","album":"Car Wheels on a Gravel Road","year":1998},{"id":868,"artist":"Madonna","album":"Ray of Light","year":1998},{"id":869,"artist":"Lauryn Hill","album":"The Miseducation of Lauryn Hill","year":1998},{"id":870,"artist":"Hole","album":"Celebrity Skin","year":1998},{"id":871,"artist":"The Dandy Warhols","album":"Come Down","year":1997},{"id":872,"artist":"Mercury Rev","album":"Deserter's Songs","year":1998},{"id":873,"artist":"Queens of the Stone Age","album":"Queens of the Stone Age","year":1998},{"id":874,"artist":"Air","album":"Moon Safari","year":1998},{"id":875,"artist":"Talvin Singh","album":"OK","year":1998},{"id":876,"artist":"Korn","album":"Follow the Leader","year":1998},{"id":877,"artist":"Kid Rock","album":"Devil Without a Cause","year":1998},{"id":878,"artist":"Boards of Canada","album":"Music Has the Right to Children","year":1998},{"id":879,"artist":"Suba","album":"São Paulo Confessions","year":1999,"br":true},{"id":880,"artist":"Khaled","album":"Kenza","year":1999},{"id":881,"artist":"XTC","album":"Apple Venus Volume 1","year":1999},{"id":882,"artist":"Incubus","album":"Make Yourself","year":1999},{"id":883,"artist":"The Magnetic Fields","album":"69 Love Songs","year":1999},{"id":884,"artist":"Travis","album":"The Man Who","year":1999},{"id":885,"artist":"Slipknot","album":"Slipknot","year":1999},{"id":886,"artist":"Beth Orton","album":"Central Reservation","year":1999},{"id":887,"artist":"Nitin Sawhney","album":"Beyond Skin","year":1999},{"id":888,"artist":"Death in Vegas","album":"The Contino Sessions","year":1999},{"id":889,"artist":"Moby","album":"Play","year":1999},{"id":890,"artist":"The Flaming Lips","album":"The Soft Bulletin","year":1999},{"id":891,"artist":"Les Rythmes Digitales","album":"Darkdancer","year":1999},{"id":892,"artist":"Le Tigre","album":"Le Tigre","year":1999},{"id":893,"artist":"Eminem","album":"The Slim Shady LP","year":1999},{"id":894,"artist":"Metallica","album":"S&M","year":1999},{"id":895,"artist":"Bonnie 'Prince' Billy","album":"I See a Darkness","year":1999},{"id":896,"artist":"Shack","album":"H.M.S. Fable","year":1999},{"id":897,"artist":"Basement Jaxx","album":"Remedy","year":1999},{"id":898,"artist":"Britney Spears","album":"...Baby One More Time","year":1999},{"id":899,"artist":"Red Hot Chili Peppers","album":"Californication","year":1999},{"id":900,"artist":"Sigur Rós","album":"Ágætis byrjun","year":1999},{"id":901,"artist":"Skunk Anansie","album":"Post Orgasmic Chill","year":1999},{"id":902,"artist":"Doves","album":"Lost Souls","year":2000},{"id":903,"artist":"Air","album":"The Virgin Suicides","year":2000},{"id":904,"artist":"Ryan Adams","album":"Heartbreaker","year":2000},{"id":905,"artist":"Bebel Gilberto","album":"Tanto Tempo","year":2000,"br":true},{"id":906,"artist":"MJ Cole","album":"Sincere","year":2000},{"id":907,"artist":"Limp Bizkit","album":"Chocolate Starfish and the Hot Dog Flavored Water","year":2000},{"id":908,"artist":"Emmylou Harris","album":"Red Dirt Girl","year":2000},{"id":909,"artist":"Radiohead","album":"Kid A","year":2000},{"id":910,"artist":"Badly Drawn Boy","album":"The Hour of Bewilderbeast","year":2000},{"id":911,"artist":"U2","album":"All That You Can't Leave Behind","year":2000},{"id":912,"artist":"Coldplay","album":"Parachutes","year":2000},{"id":913,"artist":"Elliott Smith","album":"Figure 8","year":2000},{"id":914,"artist":"Erykah Badu","album":"Mama's Gun","year":2000},{"id":915,"artist":"Madonna","album":"Music","year":2000},{"id":916,"artist":"PJ Harvey","album":"Stories from the City, Stories from the Sea","year":2000},{"id":917,"artist":"Mike Ladd","album":"Welcome to the Afterfuture","year":2000},{"id":918,"artist":"Lambchop","album":"Nixon","year":2000},{"id":919,"artist":"Linkin Park","album":"Hybrid Theory","year":2000},{"id":920,"artist":"Goldfrapp","album":"Felt Mountain","year":2000},{"id":921,"artist":"Eminem","album":"The Marshall Mathers LP","year":2000},{"id":922,"artist":"Red Snapper","album":"Our Aim Is to Satisfy","year":2000},{"id":923,"artist":"Ute Lemper","album":"Punishing Kiss","year":2000},{"id":924,"artist":"The Avalanches","album":"Since I Left You","year":2000},{"id":925,"artist":"Outkast","album":"Stankonia","year":2000},{"id":926,"artist":"Common","album":"Like Water for Chocolate","year":2000},{"id":927,"artist":"Silver Jews","album":"Bright Flight","year":2001},{"id":928,"artist":"Giant Sand","album":"Chore of Enchantment","year":2000},{"id":929,"artist":"Björk","album":"Vespertine","year":2001},{"id":930,"artist":"Radiohead","album":"Amnesiac","year":2001},{"id":931,"artist":"Ryan Adams","album":"Gold","year":2001},{"id":932,"artist":"Gorillaz","album":"Gorillaz","year":2001},{"id":933,"artist":"The Strokes","album":"Is This It","year":2001},{"id":934,"artist":"Destiny's Child","album":"Survivor","year":2001},{"id":935,"artist":"Gillian Welch","album":"Time (The Revelator)","year":2001},{"id":936,"artist":"Gotan Project","album":"La Revancha del Tango","year":2001},{"id":937,"artist":"The White Stripes","album":"White Blood Cells","year":2001},{"id":938,"artist":"The Beta Band","album":"Hot Shots II","year":2001},{"id":939,"artist":"The Hives","album":"Your New Favourite Band","year":2001},{"id":940,"artist":"Jay-Z","album":"The Blueprint","year":2001},{"id":941,"artist":"Röyksopp","album":"Melody A.M.","year":2001},{"id":942,"artist":"Drive-By Truckers","album":"Southern Rock Opera","year":2001},{"id":943,"artist":"Super Furry Animals","album":"Rings Around the World","year":2001},{"id":944,"artist":"The Vines","album":"Highly Evolved","year":2002},{"id":945,"artist":"Jurassic 5","album":"Power in Numbers","year":2002},{"id":946,"artist":"Wilco","album":"Yankee Hotel Foxtrot","year":2002},{"id":947,"artist":"Christina Aguilera","album":"Stripped","year":2002},{"id":948,"artist":"Coldplay","album":"A Rush of Blood to the Head","year":2002},{"id":949,"artist":"Ms. Dynamite","album":"A Little Deeper","year":2002},{"id":950,"artist":"Norah Jones","album":"Come Away with Me","year":2002},{"id":951,"artist":"The Flaming Lips","album":"Yoshimi Battles the Pink Robots","year":2002},{"id":952,"artist":"Johnny Cash","album":"American IV: The Man Comes Around","year":2002},{"id":953,"artist":"Doves","album":"The Last Broadcast","year":2002},{"id":954,"artist":"Justin Timberlake","album":"Justified","year":2002},{"id":955,"artist":"Bruce Springsteen","album":"The Rising","year":2002},{"id":956,"artist":"The Bees","album":"Sunshine Hit Me","year":2002},{"id":957,"artist":"The Roots","album":"Phrenology","year":2002},{"id":958,"artist":"Beck","album":"Sea Change","year":2002},{"id":959,"artist":"The Coral","album":"The Coral","year":2002},{"id":960,"artist":"Missy Elliott","album":"Under Construction","year":2002},{"id":961,"artist":"Outkast","album":"Speakerboxxx/The Love Below","year":2003},{"id":962,"artist":"Calexico","album":"Feast of Wire","year":2003},{"id":963,"artist":"Radiohead","album":"Hail to the Thief","year":2003},{"id":964,"artist":"The Darkness","album":"Permission to Land","year":2003},{"id":965,"artist":"50 Cent","album":"Get Rich or Die Tryin'","year":2003},{"id":966,"artist":"Dizzee Rascal","album":"Boy in da Corner","year":2003},{"id":967,"artist":"The Mars Volta","album":"De-Loused in the Comatorium","year":2003},{"id":968,"artist":"Lightning Bolt","album":"Wonderful Rainbow","year":2003},{"id":969,"artist":"The White Stripes","album":"Elephant","year":2003},{"id":970,"artist":"Kings of Leon","album":"Youth and Young Manhood","year":2003},{"id":971,"artist":"Rufus Wainwright","album":"Want One","year":2003},{"id":972,"artist":"The Thrills","album":"So Much for the City","year":2003},{"id":973,"artist":"Yeah Yeah Yeahs","album":"Fever to Tell","year":2003},{"id":974,"artist":"Amy Winehouse","album":"Frank","year":2003},{"id":975,"artist":"Devendra Banhart","album":"Rejoicing in the Hands","year":2004},{"id":976,"artist":"Nick Cave and the Bad Seeds","album":"Abattoir Blues / The Lyre of Orpheus","year":2004},{"id":977,"artist":"Scissor Sisters","album":"Scissor Sisters","year":2004},{"id":978,"artist":"Franz Ferdinand","album":"Franz Ferdinand","year":2004},{"id":979,"artist":"Björk","album":"Medúlla","year":2004},{"id":980,"artist":"N.E.R.D","album":"Fly or Die","year":2004},{"id":981,"artist":"Kanye West","album":"The College Dropout","year":2004},{"id":982,"artist":"Cee-Lo Green","album":"Cee-Lo Green... Is the Soul Machine","year":2004},{"id":983,"artist":"Kings of Leon","album":"Aha Shake Heartbreak","year":2004},{"id":984,"artist":"Mylo","album":"Destroy Rock & Roll","year":2004},{"id":985,"artist":"Ozomatli","album":"Street Signs","year":2004},{"id":986,"artist":"The Streets","album":"A Grand Don't Come for Free","year":2004},{"id":987,"artist":"Brian Wilson","album":"Smile","year":2004},{"id":988,"artist":"The Beta Band","album":"Heroes to Zeros","year":2004},{"id":989,"artist":"Rufus Wainwright","album":"Want Two","year":2004},{"id":990,"artist":"The Libertines","album":"The Libertines","year":2004},{"id":991,"artist":"TV on the Radio","album":"Desperate Youth, Blood Thirsty Babes","year":2004},{"id":992,"artist":"Liars","album":"They Were Wrong, So We Drowned","year":2004},{"id":993,"artist":"Arcade Fire","album":"Funeral","year":2004},{"id":994,"artist":"The Zutons","album":"Who Killed...... The Zutons?","year":2004},{"id":995,"artist":"The Killers","album":"Hot Fuss","year":2004},{"id":996,"artist":"Green Day","album":"American Idiot","year":2004},{"id":997,"artist":"The Icarus Line","album":"Penance Soiree","year":2004},{"id":998,"artist":"Morrissey","album":"You Are the Quarry","year":2004},{"id":999,"artist":"M.I.A.","album":"Arular","year":2005},{"id":1000,"artist":"Common","album":"Be","year":2005},{"id":1001,"artist":"Antony and the Johnsons","album":"I Am a Bird Now","year":2005},{"id":1002,"artist":"Richard Hawley","album":"Coles Corner","year":2005},{"id":1003,"artist":"Beck","album":"Guero","year":2005},{"id":1004,"artist":"Sufjan Stevens","album":"Illinois","year":2005},{"id":1005,"artist":"The White Stripes","album":"Get Behind Me Satan","year":2005},{"id":1006,"artist":"Amy Winehouse","album":"Back to Black","year":2006},{"id":1007,"artist":"Christina Aguilera","album":"Back to Basics","year":2006},{"id":1008,"artist":"Lupe Fiasco","album":"Lupe Fiasco's Food & Liquor","year":2006},{"id":1009,"artist":"Ghostface Killah","album":"Fishscale","year":2006},{"id":1010,"artist":"Ali Farka Touré","album":"Savane","year":2006},{"id":1011,"artist":"Muse","album":"Black Holes and Revelations","year":2006},{"id":1012,"artist":"Joanna Newsom","album":"Ys","year":2006},{"id":1013,"artist":"Arctic Monkeys","album":"Whatever People Say I Am, That's What I'm Not","year":2006},{"id":1014,"artist":"Klaxons","album":"Myths of the Near Future","year":2007},{"id":1015,"artist":"LCD Soundsystem","album":"Sound of Silver","year":2007},{"id":1016,"artist":"Radiohead","album":"In Rainbows","year":2007},{"id":1017,"artist":"Arcade Fire","album":"Neon Bible","year":2007},{"id":1018,"artist":"M.I.A.","album":"Kala","year":2007},{"id":1019,"artist":"The Good, the Bad & the Queen","album":"The Good, the Bad & the Queen","year":2007},{"id":1020,"artist":"Justice","album":"† (Cross)","year":2007},{"id":1021,"artist":"Q-Tip","album":"The Renaissance","year":2008},{"id":1022,"artist":"Kings of Leon","album":"Only by the Night","year":2008},{"id":1023,"artist":"Fleet Foxes","album":"Fleet Foxes","year":2008},{"id":1024,"artist":"The Last Shadow Puppets","album":"The Age of the Understatement","year":2008},{"id":1025,"artist":"Elbow","album":"The Seldom Seen Kid","year":2008},{"id":1026,"artist":"Portishead","album":"Third","year":2008},{"id":1027,"artist":"MGMT","album":"Oracular Spectacular","year":2008},{"id":1028,"artist":"Goldfrapp","album":"Seventh Tree","year":2008},{"id":1029,"artist":"TV on the Radio","album":"Dear Science","year":2008},{"id":1030,"artist":"Slipknot","album":"All Hope Is Gone","year":2008},{"id":1031,"artist":"Wild Beasts","album":"Two Dancers","year":2009},{"id":1032,"artist":"Bill Callahan","album":"Sometimes I Wish We Were an Eagle","year":2009},{"id":1033,"artist":"Animal Collective","album":"Merriweather Post Pavilion","year":2009},{"id":1034,"artist":"Grizzly Bear","album":"Veckatimest","year":2009},{"id":1035,"artist":"Yeah Yeah Yeahs","album":"It's Blitz!","year":2009},{"id":1036,"artist":"Dirty Projectors","album":"Bitte Orca","year":2009},{"id":1037,"artist":"The xx","album":"xx","year":2009},{"id":1038,"artist":"Fever Ray","album":"Fever Ray","year":2009},{"id":1039,"artist":"Beach House","album":"Teen Dream","year":2010}];
+
+    const STORAGE_LISTENED = "albums1001_full_listened_v1";
+    const STORAGE_COVERS = "albums1001_full_covers_v4";
+    const STORAGE_THEME = "albums1001_theme_v1";
+    const STORAGE_NOTES = "albums1001_notes_v1";
+    const STORAGE_RATINGS = "albums1001_ratings_v1";
+    const STORAGE_LIKES = "albums1001_likes_v1";
+    const STORAGE_GENRES = "albums1001_genres_v1";
+    const PAGE_SIZE = 48;
+
+    let filtered = [];
+    let visibleCount = PAGE_SIZE;
+    let onlyBrazil = false;
+    let coversLoaded = 0;
+    let coversFailed = 0;
+    let activeModalIdx = -1;
+
+    const listenedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_LISTENED) || "[]"));
+    const likesSet = new Set(JSON.parse(localStorage.getItem(STORAGE_LIKES) || "[]"));
+    const coverCache = JSON.parse(localStorage.getItem(STORAGE_COVERS) || "{}");
+    const notesMap = JSON.parse(localStorage.getItem(STORAGE_NOTES) || "{}");
+    const ratingsMap = JSON.parse(localStorage.getItem(STORAGE_RATINGS) || "{}");
+    const genresMap = JSON.parse(localStorage.getItem(STORAGE_GENRES) || "{}");
+    const deezerIdCache = {};
+    const albumDetailCache = {};
+    const appleUrlCache = {};
+
+    // Tema light como padrão
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      const t = theme === "dark" ? "dark" : "light";
+      htmlEl.setAttribute("data-theme", t);
+      if (document.body) document.body.setAttribute("data-theme", t);
+      htmlEl.style.colorScheme = t;
+      try { localStorage.setItem(STORAGE_THEME, t); } catch {}
+      themeToggle.setAttribute("aria-checked", String(t === "dark"));
+      themeToggle.setAttribute("title", t === "dark" ? "Mudar para modo claro" : "Mudar para modo escuro");
+    }
+
+    applyTheme((() => { try { return localStorage.getItem(STORAGE_THEME); } catch { return null; } })() || "light");
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    const brandHome = document.getElementById("brandHome");
+    const homeBtn = document.getElementById("homeBtn");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    const decadePills = document.getElementById("decadePills");
+    const statTotal = document.getElementById("statTotal");
+    const statDone = document.getElementById("statDone");
+    const statLiked = document.getElementById("statLiked");
+    const statRated = document.getElementById("statRated");
+    const statNoted = document.getElementById("statNoted");
+    const grid = document.getElementById("grid");
+    const emptyState = document.getElementById("emptyState");
+    const countText = document.getElementById("countText");
+    const coverStatus = document.getElementById("coverStatus");
+    const retryCoversBtn = document.getElementById("retryCoversBtn");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const searchInput = document.getElementById("searchInput");
+    const decadeSelect = document.getElementById("decadeSelect");
+    const genreSelect = document.getElementById("genreSelect");
+    const statusSelect = document.getElementById("statusSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const brToggle = document.getElementById("brToggle");
+    const randomBtn = document.getElementById("randomBtn");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const loadAllBtn = document.getElementById("loadAllBtn");
+
+    // Modal refs
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalCover = document.getElementById("modalCover");
+    const modalChips = document.getElementById("modalChips");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalArtist = document.getElementById("modalArtist");
+    const modalFacts = document.getElementById("modalFacts");
+    const modalPlayBtn = document.getElementById("modalPlayBtn");
+    const modalDeezerLink = document.getElementById("modalDeezerLink");
+    const modalSpotifyLink = document.getElementById("modalSpotifyLink");
+    const modalAppleLink = document.getElementById("modalAppleLink");
+    const modalYtLink = document.getElementById("modalYtLink");
+    const miniPlayer = document.getElementById("miniPlayer");
+    const mpCover = document.getElementById("mpCover");
+    const mpTitle = document.getElementById("mpTitle");
+    const mpSub = document.getElementById("mpSub");
+    const mpPrevBtn = document.getElementById("mpPrevBtn");
+    const mpPlayBtn = document.getElementById("mpPlayBtn");
+    const mpNextBtn = document.getElementById("mpNextBtn");
+    const mpCurTime = document.getElementById("mpCurTime");
+    const mpDurTime = document.getElementById("mpDurTime");
+    const mpSeek = document.getElementById("mpSeek");
+    const mpDeezerLink = document.getElementById("mpDeezerLink");
+    const mpSpotifyLink = document.getElementById("mpSpotifyLink");
+    const mpAppleLink = document.getElementById("mpAppleLink");
+    const mpYtLink = document.getElementById("mpYtLink");
+    const mpCloseBtn = document.getElementById("mpCloseBtn");
+    const audioEl = document.getElementById("audioEl");
+
+    // Estado do player embutido
+    let playerAlbum = null;
+    let playerTracks = [];
+    let playerTrackIdx = -1;
+
+    function highlightPlayingCard() {
+      grid.querySelectorAll(".card").forEach(c => {
+        const active = playerAlbum && !audioEl.paused && Number(c.dataset.id) === playerAlbum.id;
+        c.classList.toggle("is-playing-card", !!active);
+      });
+    }
+
+    function highlightActiveTrack() {
+      highlightPlayingCard();
+      if (!modalTracklist) return;
+      modalTracklist.querySelectorAll(".track-item").forEach(li => {
+        const sameAlbum = playerAlbum && activeModalIdx >= 0 && filtered[activeModalIdx]?.id === playerAlbum.id;
+        const isCurrent = sameAlbum && Number(li.dataset.tidx) === playerTrackIdx;
+        li.classList.toggle("playing", isCurrent);
+        const icon = li.querySelector(".track-play-icon");
+        if (icon) {
+          if (isCurrent) icon.textContent = audioEl.paused ? "▶" : "❚❚";
+          else icon.textContent = li.classList.contains("no-preview") ? "•" : "▶";
+        }
+      });
+    }
+
+    function playTrackFromQueue(trackIdx) {
+      if (!playerTracks.length || trackIdx < 0 || trackIdx >= playerTracks.length) return;
+      const t = playerTracks[trackIdx];
+      if (!t || !t.preview) return;
+      playerTrackIdx = trackIdx;
+      const cover = getCoverUrl(playerAlbum.id);
+      if (cover) {
+        mpCover.src = cover;
+        mpCover.style.display = "block";
+      } else {
+        mpCover.style.display = "none";
+      }
+      mpTitle.textContent = t.title;
+      mpSub.textContent = `${playerAlbum.artist} • ${playerAlbum.album} (prévia 30s)`;
+      mpDeezerLink.href = deezerUrl(playerAlbum);
+      mpSpotifyLink.href = spotifyUrl(playerAlbum);
+      mpAppleLink.href = appleMusicUrl(playerAlbum);
+      mpYtLink.href = ytMusicUrl(playerAlbum);
+      audioEl.src = t.preview;
+      audioEl.currentTime = 0;
+      miniPlayer.classList.add("open");
+      document.body.classList.add("has-player");
+      audioEl.play().catch(() => {});
+      highlightActiveTrack();
+    }
+
+    function playNextTrack(dir = 1) {
+      if (!playerTracks.length) return;
+      let i = playerTrackIdx + dir;
+      while (i >= 0 && i < playerTracks.length) {
+        if (playerTracks[i].preview) {
+          playTrackFromQueue(i);
+          return;
+        }
+        i += dir;
+      }
+    }
+
+    async function playAlbumPreview(a, startTrackIdx = -1) {
+      mpTitle.textContent = `Carregando ${a.album}...`;
+      mpSub.textContent = a.artist;
+      miniPlayer.classList.add("open");
+      document.body.classList.add("has-player");
+      const [dz, amUrl] = await Promise.all([fetchDeezerDetails(a), fetchAppleAlbumUrl(a)]);
+      if (amUrl) mpAppleLink.href = amUrl;
+      const tracks = dz?.tracks?.data || [];
+      if (!tracks.length || !tracks.some(t => t.preview)) {
+        mpTitle.textContent = `Sem prévia disponível`;
+        mpSub.textContent = `${a.artist} • ${a.album} — abra em um streaming →`;
+        mpDeezerLink.href = deezerUrl(a);
+        mpSpotifyLink.href = spotifyUrl(a);
+        mpAppleLink.href = appleMusicUrl(a);
+        mpYtLink.href = ytMusicUrl(a);
+        return;
+      }
+      playerAlbum = a;
+      playerTracks = tracks;
+      if (startTrackIdx >= 0 && tracks[startTrackIdx]?.preview) {
+        playTrackFromQueue(startTrackIdx);
+      } else {
+        const firstPlayable = tracks.findIndex(t => t.preview);
+        if (firstPlayable >= 0) playTrackFromQueue(firstPlayable);
+      }
+    }
+
+    mpPlayBtn.addEventListener("click", () => {
+      if (!audioEl.src) return;
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    });
+    mpPrevBtn.addEventListener("click", () => playNextTrack(-1));
+    mpNextBtn.addEventListener("click", () => playNextTrack(1));
+    mpCloseBtn.addEventListener("click", () => {
+      audioEl.pause();
+      audioEl.src = "";
+      miniPlayer.classList.remove("open");
+      document.body.classList.remove("has-player");
+      playerTrackIdx = -1;
+      highlightActiveTrack();
+    });
+    mpSeek.addEventListener("input", () => {
+      if (audioEl.duration) audioEl.currentTime = Number(mpSeek.value);
+    });
+    audioEl.addEventListener("play", () => {
+      mpPlayBtn.textContent = "❚❚";
+      highlightActiveTrack();
+    });
+    audioEl.addEventListener("pause", () => {
+      mpPlayBtn.textContent = "▶";
+      highlightActiveTrack();
+    });
+    audioEl.addEventListener("loadedmetadata", () => {
+      const d = audioEl.duration || 30;
+      mpSeek.max = d;
+      mpDurTime.textContent = formatDuration(Math.floor(d));
+    });
+    audioEl.addEventListener("timeupdate", () => {
+      mpSeek.value = audioEl.currentTime || 0;
+      mpCurTime.textContent = formatDuration(Math.floor(audioEl.currentTime || 0));
+    });
+    audioEl.addEventListener("ended", () => playNextTrack(1));
+    const modalLikeBtn = document.getElementById("modalLikeBtn");
+    const modalCheckBtn = document.getElementById("modalCheckBtn");
+    const modalDetailStatus = document.getElementById("modalDetailStatus");
+    const modalFactGrid = document.getElementById("modalFactGrid");
+    const modalTracksSection = document.getElementById("modalTracksSection");
+    const modalTrackCount = document.getElementById("modalTrackCount");
+    const modalTracklist = document.getElementById("modalTracklist");
+    const modalStars = document.getElementById("modalStars");
+    const modalNote = document.getElementById("modalNote");
+    const modalNoteStatus = document.getElementById("modalNoteStatus");
+    const modalSaveNoteBtn = document.getElementById("modalSaveNoteBtn");
+    const modalPrevBtn = document.getElementById("modalPrevBtn");
+    const modalNextBtn = document.getElementById("modalNextBtn");
+
+    function getCoverUrl(id) {
+      const entry = coverCache[String(id)];
+      if (!entry || entry === "NONE") return null;
+      return typeof entry === "string" ? entry : entry.cover || null;
+    }
+
+    function syncCoverToUi(albumId, coverUrl) {
+      if (!coverUrl) return;
+      const card = grid.querySelector(`.card[data-id="${albumId}"]`);
+      if (card) {
+        const img = card.querySelector(".cover-wrap img");
+        const fallback = card.querySelector(".vinyl-fallback");
+        if (img && fallback) {
+          img.src = coverUrl;
+          img.style.display = "block";
+          fallback.style.display = "none";
+        }
+      }
+      if (activeModalIdx >= 0 && filtered[activeModalIdx]?.id === albumId) {
+        modalCover.innerHTML = `<img src="${coverUrl}" alt="Capa de ${escapeHtml(filtered[activeModalIdx].album)}" />`;
+      }
+      if (playerAlbum && playerAlbum.id === albumId && miniPlayer.classList.contains("open")) {
+        mpCover.src = coverUrl;
+        mpCover.style.display = "block";
+      }
+    }
+
+    function getDeezerId(id) {
+      if (deezerIdCache[id]) return deezerIdCache[id];
+      const entry = coverCache[String(id)];
+      if (entry && typeof entry === "object" && entry.deezerId) return entry.deezerId;
+      return null;
+    }
+
+    function updateCoverStatus() {
+      const q = coverQueue.length + activeCoverReqs;
+      if (q > 0) {
+        coverStatus.textContent = `Capas: ${coversLoaded} carregadas • ${q} na fila${coversFailed ? ` • ${coversFailed} sem capa` : ""}`;
+      } else {
+        coverStatus.textContent = `Capas: ${coversLoaded} carregadas${coversFailed ? ` • ${coversFailed} sem capa` : ""}`;
+      }
+    }
+
+    let saveCoversTimer = null;
+    function scheduleSaveCovers() {
+      if (saveCoversTimer) return;
+      saveCoversTimer = setTimeout(() => {
+        try { localStorage.setItem(STORAGE_COVERS, JSON.stringify(coverCache)); } catch {}
+        saveCoversTimer = null;
+      }, 800);
+    }
+
+    function ytMusicUrl(a) {
+      return `https://music.youtube.com/search?q=${encodeURIComponent(a.artist + " " + a.album)}`;
+    }
+
+    function spotifyUrl(a) {
+      return `https://open.spotify.com/search/${encodeURIComponent(a.artist + " " + a.album)}`;
+    }
+
+    const AM_HOST = "https://music." + "apple.com";
+    const IT_HOST = "https://itunes." + "apple.com";
+
+    function appleMusicUrl(a) {
+      if (appleUrlCache[a.id]) return appleUrlCache[a.id];
+      const q = cleanQuery(`${a.artist} ${a.album}`);
+      return `${AM_HOST}/br/search?term=${encodeURIComponent(q)}`;
+    }
+
+    async function fetchAppleAlbumUrl(a) {
+      if (appleUrlCache[a.id]) return appleUrlCache[a.id];
+      const queries = buildCoverQueries(a).slice(0, 2);
+      const storefronts = ["&country=BR", ""];
+      for (const sf of storefronts) {
+        for (const q of queries) {
+          const url = `${IT_HOST}/search?term=${encodeURIComponent(q)}&entity=album${sf}&limit=3&callback=`;
+          const data = await jsonpCall(url);
+          const list = data?.results || [];
+          const hit = list.find(r => r.collectionViewUrl);
+          if (hit?.collectionViewUrl) {
+            const direct = hit.collectionViewUrl.replace("itunes.apple.com", "music.apple.com");
+            appleUrlCache[a.id] = direct;
+            return direct;
+          }
+        }
+      }
+      return null;
+    }
+
+    function deezerUrl(a) {
+      const dzId = getDeezerId(a.id);
+      if (dzId) return `https://www.deezer.com/album/${dzId}`;
+      return `https://www.deezer.com/search/${encodeURIComponent(a.artist + " " + a.album)}`;
+    }
+
+    function formatDuration(sec) {
+      if (!sec && sec !== 0) return "";
+      const s = Number(sec);
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${m}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateProgress() {
+      const total = ALBUMS.length;
+      const done = listenedSet.size;
+      const pct = total ? ((done / total) * 100).toFixed(1) : "0.0";
+      progressText.textContent = `${done} / ${total} ouvidos (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+      if (statTotal) statTotal.textContent = total;
+      if (statDone) statDone.textContent = done;
+      if (statLiked) statLiked.textContent = likesSet.size;
+      if (statRated) statRated.textContent = Object.keys(ratingsMap).length;
+      if (statNoted) statNoted.textContent = Object.values(notesMap).filter(v => v && v.trim()).length;
+    }
+
+    // Fila JSONP com 2 fontes (Deezer + iTunes)
+    const coverQueue = [];
+    let activeCoverReqs = 0;
+    let jsonpSeq = 0;
+    const MAX_CONCURRENT_COVERS = 2;
+
+    function jsonpCall(url) {
+      return new Promise((resolve) => {
+        const cbName = `__cb_${Date.now()}_${++jsonpSeq}`;
+        const script = document.createElement("script");
+        let done = false;
+        const finish = (val) => {
+          if (done) return;
+          done = true;
+          delete window[cbName];
+          script.remove();
+          resolve(val);
+        };
+        const timer = setTimeout(() => finish(null), 8000);
+        window[cbName] = (data) => {
+          clearTimeout(timer);
+          finish(data);
+        };
+        script.onerror = () => {
+          clearTimeout(timer);
+          finish(null);
+        };
+        script.src = url + cbName;
+        document.head.appendChild(script);
+      });
+    }
+
+    function cleanQuery(s) {
+      return String(s || "")
+        .replace(/[&\/()":?!.,']/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function buildCoverQueries(a) {
+      const artist = cleanQuery(a.artist);
+      const album = cleanQuery(a.album);
+      const firstArtist = cleanQuery((a.artist || "").split(/&|,|and|with|e/i)[0]);
+      const qs = [];
+      const add = (q) => { if (q && !qs.includes(q)) qs.push(q); };
+      if (artist && album && firstArtist && album.toLowerCase().includes(firstArtist.toLowerCase().split(" ").pop())) {
+        add(album);
+      }
+      add(`${artist} ${album}`.trim());
+      if (firstArtist && firstArtist !== artist) add(`${firstArtist} ${album}`.trim());
+      add(album);
+      return qs;
+    }
+
+    function pumpCoverQueue() {
+      while (activeCoverReqs < MAX_CONCURRENT_COVERS && coverQueue.length > 0) {
+        const job = coverQueue.shift();
+        activeCoverReqs++;
+        updateCoverStatus();
+        runCoverJob(job).finally(() => {
+          activeCoverReqs--;
+          updateCoverStatus();
+          setTimeout(pumpCoverQueue, 220);
+        });
+      }
+    }
+
+    async function runCoverJob({ a, imgEl, fallbackEl }) {
+      const cacheKey = String(a.id);
+      const queries = buildCoverQueries(a);
+      let foundArt = null;
+      let foundDzId = null;
+
+      for (const q of queries.slice(0, 2)) {
+        const dUrl = `https://api.deezer.com/search/album?q=${encodeURIComponent(q)}&limit=3&output=jsonp&callback=`;
+        const data = await jsonpCall(dUrl);
+        const list = data?.data || [];
+        const hit = list.find(r => r.cover_big || r.cover_medium || r.cover);
+        if (hit) {
+          foundArt = hit.cover_big || hit.cover_medium || hit.cover;
+          foundDzId = hit.id || null;
+          break;
+        }
+      }
+
+      if (!foundArt) {
+        for (const q of queries.slice(0, 2)) {
+          const iUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=album&limit=3&callback=`;
+          const data = await jsonpCall(iUrl);
+          const list = data?.results || [];
+          const item = list.find(r => r.artworkUrl100);
+          if (item?.artworkUrl100) {
+            foundArt = item.artworkUrl100.replace("100x100bb", "400x400bb");
+            if (item.collectionViewUrl) {
+              appleUrlCache[a.id] = item.collectionViewUrl.replace("itunes.apple.com", "music.apple.com");
+            }
+            break;
+          }
+        }
+      }
+
+      if (foundArt) {
+        coverCache[cacheKey] = foundDzId ? { cover: foundArt, deezerId: foundDzId } : foundArt;
+        if (foundDzId) deezerIdCache[a.id] = foundDzId;
+        scheduleSaveCovers();
+        coversLoaded++;
+        if (imgEl.isConnected) {
+          imgEl.src = foundArt;
+          imgEl.style.display = "block";
+          fallbackEl.style.display = "none";
+        }
+        syncCoverToUi(a.id, foundArt);
+      } else {
+        coversFailed++;
+      }
+    }
+
+    function fetchCover(a, imgEl, fallbackEl) {
+      const cached = getCoverUrl(a.id);
+      if (cached) {
+        imgEl.src = cached;
+        imgEl.style.display = "block";
+        fallbackEl.style.display = "none";
+        coversLoaded++;
+        updateCoverStatus();
+        return;
+      }
+      coverQueue.push({ a, imgEl, fallbackEl });
+      pumpCoverQueue();
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        observer.unobserve(el);
+        const idx = Number(el.dataset.idx);
+        const a = filtered[idx];
+        if (!a) return;
+        const img = el.querySelector("img");
+        const fallback = el.querySelector(".vinyl-fallback");
+        if (img && fallback) fetchCover(a, img, fallback);
+      });
+    }, { rootMargin: "260px" });
+
+    function toggleLike(a, cardEl) {
+      if (likesSet.has(a.id)) likesSet.delete(a.id);
+      else likesSet.add(a.id);
+      try { localStorage.setItem(STORAGE_LIKES, JSON.stringify([...likesSet])); } catch {}
+      const now = likesSet.has(a.id);
+      if (cardEl) {
+        cardEl.classList.toggle("liked", now);
+        const btn = cardEl.querySelector(".like-btn");
+        if (btn) {
+          btn.textContent = now ? "♥" : "♡";
+          btn.title = now ? "Remover curtida" : "Curtir disco";
+        }
+      }
+      updateProgress();
+      return now;
+    }
+
+    function toggleListened(a, cardEl) {
+      if (listenedSet.has(a.id)) listenedSet.delete(a.id);
+      else listenedSet.add(a.id);
+      localStorage.setItem(STORAGE_LISTENED, JSON.stringify([...listenedSet]));
+      const now = listenedSet.has(a.id);
+      if (cardEl) {
+        cardEl.classList.toggle("listened", now);
+        const btn = cardEl.querySelector(".check-btn");
+        if (btn) {
+          btn.textContent = now ? "✓" : "○";
+          btn.title = now ? "Desmarcar como ouvido" : "Marcar como ouvido";
+        }
+      }
+      updateProgress();
+      return now;
+    }
+
+    function renderCardMetaLine(a) {
+      const stars = Number(ratingsMap[a.id] || 0);
+      const hasNote = !!(notesMap[a.id] && notesMap[a.id].trim());
+      const parts = [];
+      if (stars > 0) parts.push("★".repeat(stars) + "☆".repeat(5 - stars));
+      if (hasNote) parts.push("Resumo salvo");
+      return parts.join(" • ");
+    }
+
+    function refreshCardVisuals(albumId) {
+      const card = grid.querySelector(`.card[data-id="${albumId}"]`);
+      if (!card) return;
+      const a = ALBUMS.find(x => x.id === albumId);
+      if (!a) return;
+      const meta = card.querySelector(".card-meta-line");
+      if (meta) meta.textContent = renderCardMetaLine(a);
+      const isDone = listenedSet.has(albumId);
+      card.classList.toggle("listened", isDone);
+      const btn = card.querySelector(".check-btn");
+      if (btn) {
+        btn.textContent = isDone ? "✓" : "○";
+        btn.title = isDone ? "Desmarcar como ouvido" : "Marcar como ouvido";
+      }
+    }
+
+    function renderStars(albumId) {
+      const current = Number(ratingsMap[albumId] || 0);
+      modalStars.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `star-btn${i <= current ? " filled" : ""}`;
+        btn.textContent = "★";
+        btn.title = `Avaliar com ${i} estrela${i > 1 ? "s" : ""}`;
+        btn.addEventListener("click", () => {
+          const next = current === i ? 0 : i;
+          if (next === 0) delete ratingsMap[albumId];
+          else ratingsMap[albumId] = next;
+          localStorage.setItem(STORAGE_RATINGS, JSON.stringify(ratingsMap));
+          renderStars(albumId);
+          refreshCardVisuals(albumId);
+          updateProgress();
+        });
+        modalStars.appendChild(btn);
+      }
+    }
+
+    function renderFactBoxes(a, dz) {
+      const dec = a.year ? `${Math.floor(a.year / 10) * 10}s` : "—";
+      const items = [
+        { label: "Posição", value: `#${a.id + 1}` },
+        { label: "Ano original", value: a.year || "—" },
+        { label: "Década", value: dec },
+        { label: "Origem", value: a.br ? "Brasil / BR" : "Internacional" }
+      ];
+      if (dz?.release_date) items.push({ label: "Lançamento", value: dz.release_date });
+      if (dz?.label) items.push({ label: "Gravadora", value: dz.label });
+      const genres = (dz?.genres?.data || []).map(g => g.name).filter(Boolean);
+      if (genres.length) items.push({ label: "Gênero", value: genres.slice(0, 2).join(", ") });
+      if (dz?.duration) items.push({ label: "Duração", value: `${Math.round(dz.duration / 60)} min` });
+
+      modalFactGrid.innerHTML = items.map(it => `
+        <div class="fact-box">
+          <div class="label">${escapeHtml(it.label)}</div>
+          <div class="value">${escapeHtml(String(it.value))}</div>
+        </div>
+      `).join("");
+    }
+
+    function rebuildGenreSelect() {
+      if (!genreSelect) return;
+      const current = genreSelect.value;
+      const counts = {};
+      Object.values(genresMap).forEach(list => {
+        if (!Array.isArray(list)) return;
+        list.forEach(g => {
+          if (!g) return;
+          counts[g] = (counts[g] || 0) + 1;
+        });
+      });
+      const sorted = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+      genreSelect.innerHTML = `<option value="">Todos os gêneros${sorted.length ? ` (${sorted.length})` : ""}</option>` +
+        sorted.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)} (${counts[g]})</option>`).join("");
+      if (current && counts[current]) genreSelect.value = current;
+    }
+
+    function saveAlbumGenres(albumId, dz) {
+      const gs = (dz?.genres?.data || []).map(g => g.name).filter(Boolean);
+      if (!gs.length) return;
+      genresMap[String(albumId)] = gs;
+      try { localStorage.setItem(STORAGE_GENRES, JSON.stringify(genresMap)); } catch {}
+      rebuildGenreSelect();
+    }
+
+    async function fetchDeezerDetails(a) {
+      if (albumDetailCache[a.id]) return albumDetailCache[a.id];
+      let dzId = getDeezerId(a.id);
+      if (!dzId) {
+        const q = cleanQuery(`${a.artist} ${a.album}`);
+        const sData = await jsonpCall(`https://api.deezer.com/search/album?q=${encodeURIComponent(q)}&limit=1&output=jsonp&callback=`);
+        const hit = sData?.data?.[0];
+        if (hit?.id) {
+          dzId = hit.id;
+          deezerIdCache[a.id] = dzId;
+        }
+      }
+      if (!dzId) return null;
+      const dData = await jsonpCall(`https://api.deezer.com/album/${dzId}?output=jsonp&callback=`);
+      if (!dData || dData.error) return null;
+      albumDetailCache[a.id] = dData;
+      saveAlbumGenres(a.id, dData);
+      return dData;
+    }
+
+    async function openModal(idx) {
+      if (idx < 0 || idx >= filtered.length) return;
+      activeModalIdx = idx;
+      const a = filtered[idx];
+      const dec = a.year ? `${Math.floor(a.year / 10) * 10}s` : "";
+
+      const coverUrl = getCoverUrl(a.id);
+      if (coverUrl) {
+        modalCover.innerHTML = `<img src="${coverUrl}" alt="Capa de ${escapeHtml(a.album)}" />`;
+      } else {
+        modalCover.innerHTML = `<div class="vinyl-fallback">${a.year || "LP"}</div>`;
+      }
+
+      modalChips.innerHTML = `
+        <span class="chip chip-accent">#${a.id + 1} na lista</span>
+        ${a.year ? `<span class="chip">${a.year}</span>` : ""}
+        ${dec ? `<span class="chip">Anos ${dec}</span>` : ""}
+        ${a.br ? `<span class="chip chip-br">BR</span>` : ""}
+      `;
+      modalTitle.textContent = a.album;
+      modalArtist.textContent = a.artist;
+      modalArtist.title = `Ver todos os discos de ${a.artist} na lista`;
+      const triggerArtistFilter = () => filterByArtist(a.artist);
+      modalArtist.onclick = triggerArtistFilter;
+      modalArtist.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triggerArtistFilter(); }
+      };
+      modalFacts.innerHTML = `<span>Ano: <strong>${a.year || "—"}</strong></span>`;
+      modalDeezerLink.href = deezerUrl(a);
+      modalSpotifyLink.href = spotifyUrl(a);
+      modalAppleLink.href = appleMusicUrl(a);
+      modalYtLink.href = ytMusicUrl(a);
+      modalPlayBtn.onclick = () => playAlbumPreview(a);
+
+      const syncModalLike = () => {
+        const isLiked = likesSet.has(a.id);
+        modalLikeBtn.textContent = isLiked ? "♥ Curtido" : "♡ Curtir";
+        modalLikeBtn.classList.toggle("liked", isLiked);
+      };
+      syncModalLike();
+      modalLikeBtn.onclick = () => {
+        const card = grid.querySelector(`.card[data-id="${a.id}"]`);
+        toggleLike(a, card);
+        syncModalLike();
+      };
+
+      const syncModalCheck = () => {
+        const done = listenedSet.has(a.id);
+        modalCheckBtn.textContent = done ? "✓ Já ouvido" : "○ Marcar como ouvido";
+        modalCheckBtn.classList.toggle("active", done);
+      };
+      syncModalCheck();
+      modalCheckBtn.onclick = () => {
+        const card = grid.querySelector(`.card[data-id="${a.id}"]`);
+        toggleListened(a, card);
+        syncModalCheck();
+      };
+
+      renderStars(a.id);
+      renderFactBoxes(a, null);
+      modalDetailStatus.textContent = "Buscando faixas e ficha...";
+      modalNote.value = notesMap[a.id] || "";
+      modalNoteStatus.textContent = notesMap[a.id] ? "Resumo salvo neste navegador" : "Salvo automaticamente no navegador";
+
+      modalPrevBtn.disabled = idx <= 0;
+      modalNextBtn.disabled = idx >= filtered.length - 1;
+
+      modalTracksSection.style.display = "none";
+      modalTracklist.innerHTML = "";
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      const [dz, amUrl] = await Promise.all([fetchDeezerDetails(a), fetchAppleAlbumUrl(a)]);
+      if (activeModalIdx !== idx) return;
+      if (amUrl) modalAppleLink.href = amUrl;
+
+      if (dz) {
+        const dzCover = dz.cover_big || dz.cover_medium || dz.cover || null;
+        if (dzCover && !getCoverUrl(a.id)) {
+          coverCache[String(a.id)] = dz.id ? { cover: dzCover, deezerId: dz.id } : dzCover;
+          scheduleSaveCovers();
+          coversLoaded++;
+          updateCoverStatus();
+        }
+        if (dzCover) {
+          syncCoverToUi(a.id, dzCover);
+        }
+        if (dz.id) modalDeezerLink.href = `https://www.deezer.com/album/${dz.id}`;
+        modalDetailStatus.textContent = "Dados via Deezer";
+        renderFactBoxes(a, dz);
+
+        const facts = [`<span>Ano: <strong>${a.year || "—"}</strong></span>`];
+        if (dz.label) facts.push(`<span>Gravadora: <strong>${escapeHtml(dz.label)}</strong></span>`);
+        if (dz.duration) facts.push(`<span>Duração: <strong>${Math.round(dz.duration / 60)} min</strong></span>`);
+        modalFacts.innerHTML = facts.join("");
+
+        const tracks = dz.tracks?.data || [];
+        if (tracks.length) {
+          modalTrackCount.textContent = `${tracks.length} faixas (clique para tocar prévia)`;
+          modalTracklist.innerHTML = tracks.map((t, i) => `
+            <li class="track-item${t.preview ? "" : " no-preview"}" data-tidx="${i}" title="${t.preview ? "Clique para tocar prévia de 30s" : "Sem prévia disponível no Deezer"}">
+              <div class="track-left">
+                <span class="track-play-icon">${t.preview ? "▶" : "•"}</span>
+                <span class="track-num">${i + 1}</span>
+                <span class="track-name" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</span>
+              </div>
+              <div class="track-right">
+                ${t.preview ? "" : `<span class="track-badge">sem prévia</span>`}
+                <span class="track-dur">${formatDuration(t.duration)}</span>
+              </div>
+            </li>
+          `).join("");
+          modalTracklist.querySelectorAll(".track-item").forEach(li => {
+            const tidx = Number(li.dataset.tidx);
+            const t = tracks[tidx];
+            if (!t?.preview) return;
+            li.addEventListener("click", () => {
+              if (playerAlbum && playerAlbum.id === a.id && playerTrackIdx === tidx) {
+                if (audioEl.paused) audioEl.play().catch(() => {});
+                else audioEl.pause();
+                return;
+              }
+              playerAlbum = a;
+              playerTracks = tracks;
+              playTrackFromQueue(tidx);
+            });
+          });
+          modalTracksSection.style.display = "block";
+          highlightActiveTrack();
+        }
+      } else {
+        modalDetailStatus.textContent = "Dados básicos locais";
+      }
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      activeModalIdx = -1;
+    }
+
+    function saveActiveNote() {
+      if (activeModalIdx < 0 || activeModalIdx >= filtered.length) return;
+      const a = filtered[activeModalIdx];
+      const text = modalNote.value.trim();
+      if (text) notesMap[a.id] = text;
+      else delete notesMap[a.id];
+      localStorage.setItem(STORAGE_NOTES, JSON.stringify(notesMap));
+      modalNoteStatus.textContent = text ? "Resumo salvo!" : "Resumo removido";
+      refreshCardVisuals(a.id);
+      updateProgress();
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    modalSaveNoteBtn.addEventListener("click", saveActiveNote);
+    let noteAutoTimer = null;
+    modalNote.addEventListener("input", () => {
+      modalNoteStatus.textContent = "Digitando...";
+      clearTimeout(noteAutoTimer);
+      noteAutoTimer = setTimeout(saveActiveNote, 600);
+    });
+    modalPrevBtn.addEventListener("click", () => openModal(activeModalIdx - 1));
+    modalNextBtn.addEventListener("click", () => openModal(activeModalIdx + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (!modalBackdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.target === modalNote) return;
+      if (e.key === "ArrowLeft" && activeModalIdx > 0) openModal(activeModalIdx - 1);
+      if (e.key === "ArrowRight" && activeModalIdx < filtered.length - 1) openModal(activeModalIdx + 1);
+    });
+
+    function applyFilters(resetPage = true) {
+      if (resetPage) visibleCount = PAGE_SIZE;
+      const q = searchInput.value.trim().toLowerCase();
+      const dec = decadeSelect.value;
+      const gen = genreSelect ? genreSelect.value : "";
+      const status = statusSelect.value;
+      const sort = sortSelect.value;
+
+      filtered = ALBUMS.filter(a => {
+        if (onlyBrazil && !a.br) return false;
+        if (gen && !(genresMap[String(a.id)] || []).includes(gen)) return false;
+        if (dec) {
+          const y = Number(a.year);
+          if (dec === "2010") {
+            if (!(y >= 2010)) return false;
+          } else {
+            const start = Number(dec);
+            if (!(y >= start && y < start + 10)) return false;
+          }
+        }
+        const isDone = listenedSet.has(a.id);
+        if (status === "listened" && !isDone) return false;
+        if (status === "pending" && isDone) return false;
+        if (status === "noted" && !(notesMap[a.id] && notesMap[a.id].trim())) return false;
+        if (status === "liked" && !likesSet.has(a.id)) return false;
+        if (status === "rated" && !ratingsMap[a.id]) return false;
+        if (q) {
+          const noteTxt = notesMap[a.id] || "";
+          const genTxt = (genresMap[String(a.id)] || []).join(" ");
+          const hay = `#${a.id + 1} ${a.album} ${a.artist} ${a.year} ${genTxt} ${noteTxt}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "year_asc") filtered.sort((a, b) => (a.year || 9999) - (b.year || 9999) || a.id - b.id);
+      else if (sort === "year_desc") filtered.sort((a, b) => (b.year || 0) - (a.year || 0) || a.id - b.id);
+      else if (sort === "artist") filtered.sort((a, b) => a.artist.localeCompare(b.artist) || a.album.localeCompare(b.album));
+      else if (sort === "album") filtered.sort((a, b) => a.album.localeCompare(b.album));
+      else if (sort === "rating_desc") filtered.sort((a, b) => (ratingsMap[b.id] || 0) - (ratingsMap[a.id] || 0) || a.id - b.id);
+      else filtered.sort((a, b) => a.id - b.id);
+
+      render();
+    }
+
+    function render() {
+      grid.innerHTML = "";
+      coverQueue.length = 0;
+      coversLoaded = 0;
+      coversFailed = 0;
+      updateCoverStatus();
+      updateProgress();
+
+      const slice = filtered.slice(0, visibleCount);
+      countText.textContent = `Exibindo ${slice.length} de ${filtered.length} discos (total: ${ALBUMS.length})`;
+
+      if (!slice.length) {
+        emptyState.style.display = "block";
+        loadMoreWrap.style.display = "none";
+        return;
+      }
+      emptyState.style.display = "none";
+
+      const frag = document.createDocumentFragment();
+      slice.forEach((a, idx) => {
+        const isDone = listenedSet.has(a.id);
+        const isLiked = likesSet.has(a.id);
+        const card = document.createElement("article");
+        card.className = `card${isDone ? " listened" : ""}${isLiked ? " liked" : ""}`;
+        card.dataset.idx = idx;
+        card.dataset.id = a.id;
+        card.style.animationDelay = `${Math.min(idx % 24, 16) * 28}ms`;
+
+        const metaText = renderCardMetaLine(a);
+
+        card.innerHTML = `
+          <div class="cover-wrap" role="button" tabindex="0" aria-label="Ver detalhes e resumo de ${escapeHtml(a.album)}">
+            <img alt="Capa de ${escapeHtml(a.album)}" loading="lazy" style="display:none;" />
+            <div class="vinyl-fallback">${a.year || "LP"}</div>
+            <span class="badge-id">#${a.id + 1}</span>
+            <span class="badge-year">${a.year || "—"}</span>
+            ${a.br ? `<span class="badge-br">BR</span>` : ""}
+            <div class="eq-badge" aria-label="Tocando agora"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            <div class="cover-hover-overlay">
+              <span class="cover-hover-pill">Ver ficha e resumo</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="album-title" title="${escapeHtml(a.album)}">${escapeHtml(a.album)}</div>
+            <div class="album-artist" title="${escapeHtml(a.artist)}">${escapeHtml(a.artist)}</div>
+            <div class="card-meta-line">${escapeHtml(metaText)}</div>
+            <div class="card-actions">
+              <button class="yt-link play-album-btn" type="button" title="Tocar prévia de 30s direto na página">
+                ▶ Tocar
+              </button>
+              <button class="icon-btn like-btn" type="button" title="${isLiked ? "Remover curtida" : "Curtir disco"}">
+                ${isLiked ? "♥" : "♡"}
+              </button>
+              <button class="icon-btn info-btn" type="button" title="Ficha técnica, faixas e resumo">
+                ℹ
+              </button>
+              <button class="icon-btn check-btn" type="button" title="${isDone ? "Desmarcar como ouvido" : "Marcar como ouvido"}">
+                ${isDone ? "✓" : "○"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".cover-wrap").addEventListener("click", () => openModal(idx));
+        card.querySelector(".cover-wrap").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(idx); }
+        });
+        card.querySelector(".album-title").addEventListener("click", () => openModal(idx));
+        card.querySelector(".play-album-btn").addEventListener("click", () => playAlbumPreview(a));
+        card.querySelector(".info-btn").addEventListener("click", () => openModal(idx));
+        card.querySelector(".like-btn").addEventListener("click", () => toggleLike(a, card));
+        card.querySelector(".check-btn").addEventListener("click", () => toggleListened(a, card));
+
+        frag.appendChild(card);
+      });
+
+      grid.appendChild(frag);
+      grid.querySelectorAll(".card").forEach(c => observer.observe(c));
+      highlightPlayingCard();
+
+      loadMoreWrap.style.display = filtered.length > visibleCount ? "flex" : "none";
+      const remaining = filtered.length - visibleCount;
+      if (remaining > 0) {
+        loadMoreBtn.textContent = `Carregar mais ${Math.min(PAGE_SIZE, remaining)} discos (${remaining} restantes)`;
+      }
+    }
+
+    function syncDecadePills() {
+      if (!decadePills) return;
+      const cur = decadeSelect.value;
+      decadePills.querySelectorAll(".pill-btn").forEach(p => {
+        p.classList.toggle("active", p.dataset.dec === cur);
+      });
+    }
+
+    function filterByArtist(artistName) {
+      if (!artistName) return;
+      if (modalBackdrop.classList.contains("open")) closeModal();
+      searchInput.value = artistName;
+      decadeSelect.value = "";
+      if (genreSelect) genreSelect.value = "";
+      statusSelect.value = "";
+      sortSelect.value = "year_asc";
+      onlyBrazil = false;
+      brToggle.classList.remove("active");
+      syncDecadePills();
+      applyFilters(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      if (modalBackdrop.classList.contains("open")) closeModal();
+      searchInput.value = "";
+      decadeSelect.value = "";
+      if (genreSelect) genreSelect.value = "";
+      statusSelect.value = "";
+      sortSelect.value = "book";
+      onlyBrazil = false;
+      brToggle.classList.remove("active");
+      syncDecadePills();
+      applyFilters(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    if (homeBtn) homeBtn.addEventListener("click", goHome);
+    if (brandHome) {
+      brandHome.addEventListener("click", goHome);
+      brandHome.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); }
+      });
+    }
+    if (decadePills) {
+      decadePills.querySelectorAll(".pill-btn").forEach(p => {
+        p.addEventListener("click", () => {
+          decadeSelect.value = p.dataset.dec;
+          syncDecadePills();
+          applyFilters(true);
+        });
+      });
+    }
+    if (scrollTopBtn) {
+      window.addEventListener("scroll", () => {
+        scrollTopBtn.classList.toggle("show", window.scrollY > 360);
+      }, { passive: true });
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    searchInput.addEventListener("input", () => applyFilters());
+    decadeSelect.addEventListener("change", () => { syncDecadePills(); applyFilters(); });
+    if (genreSelect) genreSelect.addEventListener("change", () => applyFilters());
+    statusSelect.addEventListener("change", () => applyFilters());
+    sortSelect.addEventListener("change", () => applyFilters());
+    brToggle.addEventListener("click", () => {
+      onlyBrazil = !onlyBrazil;
+      brToggle.classList.toggle("active", onlyBrazil);
+      applyFilters();
+    });
+    retryCoversBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_COVERS);
+      Object.keys(coverCache).forEach(k => delete coverCache[k]);
+      render();
+    });
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      render();
+    });
+    loadAllBtn.addEventListener("click", () => {
+      visibleCount = filtered.length;
+      render();
+    });
+    randomBtn.addEventListener("click", () => {
+      const pool = ALBUMS.filter(a => !listenedSet.has(a.id));
+      const target = pool.length ? pool : ALBUMS;
+      const pick = target[Math.floor(Math.random() * target.length)];
+      searchInput.value = pick.album;
+      decadeSelect.value = "";
+      if (genreSelect) genreSelect.value = "";
+      statusSelect.value = "";
+      onlyBrazil = false;
+      brToggle.classList.remove("active");
+      syncDecadePills();
+      applyFilters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (filtered.length) openModal(0);
+    });
+
+    rebuildGenreSelect();
+    applyFilters();
+  </script>
+</body>
+</html>
