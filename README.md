@@ -4,7 +4,7 @@ Uma aplicação web moderna e interativa baseada na famosa lista do livro *"1001
 
 ## 🚀 Demonstração
 
-Visualize o projeto ao vivo aqui: [https://eusouleoandrade.github.io/1001-discos/](https://eusouleoandrade.github.io/1001-discos/)
+Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/1001-discos/" target="_blank">https://eusouleoandrade.github.io/1001-discos/</a>
 
 ## ✨ Funcionalidades
 
