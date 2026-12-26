@@ -1,3 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">🎵</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f0b64a"/>
+  <circle cx="32" cy="32" r="28" fill="#0c0d0e"/>
+  <g fill="none" stroke="#3a4045" stroke-width="1.5"><circle cx="32" cy="32" r="23.500"/><circle cx="32" cy="32" r="18.500"/></g>
+  <path d="M32 32 53 15a27 27 0 0 1 5 10zM32 32 11 49a27 27 0 0 1-5-10z" fill="#fff" opacity=".22"/>
+  <circle cx="32" cy="32" r="12.500" fill="#d02c1c"/>
+  <circle cx="32" cy="32" r="3" fill="#f0b64a"/>
 </svg>
