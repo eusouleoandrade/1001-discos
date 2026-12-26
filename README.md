@@ -1,6 +1,8 @@
 # 🎵 1001 Discos para Ouvir Antes de Morrer — Coleção Interativa
 
-Uma aplicação web moderna e interativa baseada na famosa lista do livro *"1001 Albums You Must Hear Before You Die"*. Este projeto permite explorar a coleção, marcar álbuns como ouvidos e navegar por gêneros e décadas com uma interface elegante e responsiva.
+Uma aplicação web moderna e interativa baseada na famosa lista do livro *"1001 Albums You Must Hear Before You Die"*. Este projeto permite explorar a coleção, ouvir prévias, avaliar e anotar cada álbum, e acompanhar seu progresso — tudo com uma interface elegante e responsiva.
+
+> A lista reúne **1040 álbuns**, somando as edições revisadas do livro.
 
 ## 🚀 Demonstração
 
@@ -8,20 +10,40 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 
 ## ✨ Funcionalidades
 
-- **Exploração Completa**: Navegue pela lista de 1001 discos com capas e detalhes.
-- **Interatividade**: Marque os álbuns que você já ouviu para acompanhar seu progresso.
-- **Filtros Avançados**: Filtre por década, gênero musical ou status (ouvido/não ouvido).
-- **Busca em Tempo Real**: Encontre rapidamente seus álbuns ou artistas favoritos.
-- **Modo Escuro/Claro**: Suporte a temas visuais para melhor conforto.
-- **Persistência Local**: Seus dados de progresso são salvos automaticamente no navegador (LocalStorage).
-- **Design Responsivo**: Experiência otimizada para Desktop e dispositivos móveis.
+### Explorar
+- **Coleção completa**: navegue pelos 1040 discos com capas, ano e posição na lista.
+- **Busca em tempo real**: encontre por álbum, artista, ano, `#número` ou pelo conteúdo das suas anotações.
+- **Filtros**: por década (1950 até 2010+), gênero musical, destaque **Brasil** (12 álbuns) e status.
+- **Status**: todos, não ouvidos, já ouvidos, com resumo/nota, curtidos (♥) ou avaliados (★).
+- **Ordenação**: ordem do livro, mais antigos, mais recentes, artista (A–Z), álbum (A–Z) ou melhor avaliados.
+- **Sortear disco**: escolha um álbum aleatório quando bater a indecisão.
+
+### Ouvir
+- **Player de prévias**: mini-player fixo com trechos de 30s, controles de play/pause, faixa anterior/próxima e barra de progresso.
+- **Lista de faixas**: tracklist completa com duração, clicável para tocar a prévia.
+- **Abrir em streaming**: links diretos para o álbum completo no Deezer, Spotify, Apple Music e YouTube Music.
+
+### Acompanhar
+- **Marcar como ouvido** e acompanhar o progresso na barra do cabeçalho.
+- **Curtir** (♥) e **avaliar de 1 a 5 estrelas** (★).
+- **Resumos e anotações**: escreva suas impressões, contexto histórico ou faixa favorita — salvo automaticamente.
+- **Painel de estatísticas**: totais de ouvidos, curtidos, avaliados e com resumo.
+
+### Interface
+- **Modo escuro/claro** com alternância manual.
+- **Persistência local**: todo o seu progresso fica salvo no navegador (LocalStorage), sem necessidade de login ou backend.
+- **Design responsivo**: otimizado para desktop e dispositivos móveis.
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **HTML5**: Estrutura semântica.
-- **Vanilla CSS**: Estilização personalizada com variáveis CSS para suporte a temas.
-- **JavaScript (ES6+)**: Lógica de filtragem, busca e manipulação do DOM.
-- **LocalStorage API**: Para salvar o progresso do usuário sem necessidade de um backend.
+- **HTML5**: estrutura semântica, em arquivo único.
+- **Vanilla CSS**: estilização personalizada com variáveis CSS para suporte a temas.
+- **JavaScript (ES6+)**: lógica de filtragem, busca, player e manipulação do DOM — sem frameworks nem build step.
+- **LocalStorage API**: salva progresso, curtidas, notas e avaliações sem backend.
+- **API do Deezer** (via JSONP): fornece capas, gêneros, listas de faixas e as prévias de 30s.
+- **Google Fonts**: Fraunces (títulos) e Inter (interface).
+
+> ⚠️ As capas, gêneros e prévias vêm da API pública do Deezer, então o app **precisa de conexão com a internet** para carregá-los. Sem rede, a lista continua navegável e suas anotações seguem acessíveis, mas as capas aparecem como vinis genéricos. O botão **↻ Recarregar capas** força uma nova tentativa.
 
 ## 📦 Como rodar localmente
 
@@ -35,6 +57,13 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
    ```
 3. Abra o arquivo `index.html` em seu navegador.
 
+Para servir via HTTP local (recomendado, evita restrições do protocolo `file://`):
+
+```bash
+python3 -m http.server 8000
+# acesse http://localhost:8000
+```
+
 ## 🌐 Deploy no GitHub Pages
 
 Este projeto está configurado para ser servido via GitHub Pages. Para atualizar o deploy:
@@ -45,7 +74,7 @@ Este projeto está configurado para ser servido via GitHub Pages. Para atualizar
 
 ## ✒️ Créditos
 
-Projeto desenvolvido com foco em design minimalista e usabilidade para entusiastas de música. Inspirado na obra de Robert Dimery.
+Projeto desenvolvido com foco em design minimalista e usabilidade para entusiastas de música. Inspirado na obra de Robert Dimery. Dados de capas, faixas e prévias fornecidos pela [API do Deezer](https://developers.deezer.com/api).
 
 ---
 Desenvolvido por [Leandro Andrade](https://github.com/eusouleoandrade)
