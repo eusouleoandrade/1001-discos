@@ -11,6 +11,9 @@
   <meta property="og:title" content="1001 Discos para Ouvir Antes de Morrer" />
   <meta property="og:description" content="Ouça prévias, avalie e acompanhe seu progresso." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="1001 Discos" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
@@ -27,7 +30,7 @@
       --on-accent: #ffffff;
       --green: #12734a;
       --on-green: #ffffff;
-      --gold: #a86400;
+      --gold: #935700;
       --shadow: 0 12px 30px -10px rgba(21, 24, 27, 0.4);
       --backdrop: rgba(15, 18, 20, 0.55);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -168,19 +171,19 @@
       padding-bottom: 0.08em;
     }
     .hero-artist { font-size: 1.05rem; }
-    .hero-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .hero-actions .round { background: var(--surface); border: 1px solid var(--line); width: 46px; height: 46px; }
     .shuffling .ic { animation: shake 0.5s var(--ease); }
     @keyframes shake { 40% { transform: rotate(180deg) scale(1.2); } 100% { transform: rotate(360deg); } }
 
     /* ---------- Progresso ---------- */
     .shelf { padding-block: 4px 14px; }
-    .progress-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: var(--muted); }
+    .progress-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: var(--muted); }
     .progress-line strong { color: var(--text); font-variant-numeric: tabular-nums; }
     .backup-link { padding: 0 8px; margin: -12px 0; }
     .progress-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 8px 0 10px; }
     .progress-fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: var(--green); transition: transform 0.8s var(--ease); }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.1rem, 1fr)); gap: 6px; }
     .stat { text-align: left; padding: 8px 10px; border-radius: 10px; min-height: 58px; transition: background 0.2s, color 0.2s, transform 0.2s var(--ease); }
     .stat b { display: block; font: 700 1.45rem/1.05 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
     .stat span { font-size: 0.8rem; color: var(--muted); }
@@ -288,7 +291,7 @@
       background: var(--surface); border-top: 1px solid var(--line);
       padding-bottom: var(--safe-b); height: calc(var(--tabbar) + var(--safe-b));
     }
-    .tab { display: grid; justify-items: center; align-content: center; gap: 3px; height: 100%; min-height: 52px; font-size: 0.75rem; font-weight: 600; color: var(--muted); position: relative; transition: color 0.2s; }
+    .tab { display: grid; justify-items: center; align-content: center; gap: 3px; height: 100%; min-height: 52px; font-size: min(0.75rem, 14px); font-weight: 600; color: var(--muted); position: relative; transition: color 0.2s; }
     .tab .ic { transition: transform 0.4s var(--spring); }
     .tab.active { color: var(--accent); }
     .tab.active .ic { transform: translateY(-2px) scale(1.12); }
@@ -1509,12 +1512,15 @@
     // Camadas (detalhes e filtros): o botão "voltar" do celular fecha a camada em vez de sair do site
     let openLayer = null;
     let ignorePop = false;
+    let pushLater = false;
     let returnFocus = null;
 
     function pushLayer(closeFn, focusEl) {
       if (!openLayer) {
         returnFocus = document.activeElement;
-        history.pushState({ layer: true }, "");
+        // Se o "voltar" do fechamento anterior ainda não terminou, espera por ele
+        if (ignorePop) pushLater = true;
+        else history.pushState({ layer: true }, "");
       }
       openLayer = closeFn;
       document.body.style.overflow = "hidden";
@@ -1525,11 +1531,19 @@
       openLayer = null;
       document.body.style.overflow = "";
       returnFocus?.focus?.({ preventScroll: true });
-      if (!fromHistory) { ignorePop = true; history.back(); }
+      if (fromHistory) return;
+      if (pushLater) { pushLater = false; return; }
+      ignorePop = true;
+      history.back();
     }
     history.scrollRestoration = "manual";
     window.addEventListener("popstate", () => {
-      if (ignorePop) { ignorePop = false; return; }
+      if (ignorePop) {
+        ignorePop = false;
+        if (pushLater) history.pushState({ layer: true }, "");
+        pushLater = false;
+        return;
+      }
       if (openLayer) openLayer(true);
     });
 
@@ -1648,6 +1662,7 @@
       renderStars(a.id);
       renderFactBoxes(a, null);
       modalDetailStatus.textContent = "Buscando…";
+      noteAlbum = a;
       modalNote.value = notesMap[a.id] || "";
       modalNoteStatus.textContent = "Salvo automaticamente neste navegador";
       modalPrevBtn.disabled = idx <= 0;
@@ -1715,10 +1730,11 @@
 
     // Anotações: salva ao digitar e também ao trocar de disco ou fechar
     let noteAutoTimer = null;
+    let noteAlbum = null; // dono do texto na caixa, mesmo que a lista mude por baixo
     function saveActiveNote() {
       clearTimeout(noteAutoTimer);
       noteAutoTimer = null;
-      const a = modalList[activeModalIdx];
+      const a = noteAlbum;
       if (!a) return;
       const text = modalNote.value.trim();
       if (text) notesMap[a.id] = text;

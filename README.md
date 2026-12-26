@@ -36,6 +36,7 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 ### Interface
 - **Feita para o celular**: barra de navegação inferior, filtros em folha deslizante, detalhes que fecham arrastando ou com o botão voltar.
 - **Animações**: o vinil sai da capa, a capa gira como disco enquanto toca, e tudo respeita a opção de reduzir movimento do sistema.
+- **Na tela inicial**: use "Adicionar à Tela de Início" para abrir em tela cheia, com ícone próprio.
 - **Modo escuro/claro** com alternância manual.
 - **Persistência local**: todo o seu progresso fica salvo no navegador (LocalStorage), sem necessidade de login ou backend.
 - **Design responsivo**: otimizado para desktop e dispositivos móveis.
