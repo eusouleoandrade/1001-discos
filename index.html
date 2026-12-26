@@ -282,7 +282,7 @@
     .load-more-wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 28px; }
     .empty { text-align: center; padding: 56px 16px; color: var(--muted); }
     .empty strong { display: block; color: var(--text); font: 700 1.4rem var(--display); margin-bottom: 4px; }
-    footer { margin-top: 44px; padding-block: 24px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
+    footer.wrap { margin-top: 44px; padding-block: 24px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
     footer .foot-row { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; }
 
     /* ---------- Barra inferior (celular) ---------- */
@@ -789,6 +789,39 @@
     const coverCache = readStore(STORAGE_COVERS, {});
     const notesMap = readStore(STORAGE_NOTES, {});
     const ratingsMap = readStore(STORAGE_RATINGS, {});
+
+    // O site pode estar aberto em outra aba: antes de mudar algo, relê o que está salvo
+    const progressStores = [
+      { key: STORAGE_LISTENED, empty: [], dump: () => [...listenedSet], load: v => { listenedSet.clear(); v.forEach(id => listenedSet.add(id)); } },
+      { key: STORAGE_LIKES, empty: [], dump: () => [...likesSet], load: v => { likesSet.clear(); v.forEach(id => likesSet.add(id)); } },
+      { key: STORAGE_NOTES, empty: {}, dump: () => notesMap, load: v => replaceMap(notesMap, v) },
+      { key: STORAGE_RATINGS, empty: {}, dump: () => ratingsMap, load: v => replaceMap(ratingsMap, v) }
+    ];
+    function replaceMap(map, next) {
+      Object.keys(map).forEach(k => delete map[k]);
+      Object.assign(map, next);
+    }
+    function pullProgress() {
+      progressStores.forEach(s => {
+        if (s.unsaved) return; // o que está na tela ainda não foi gravado; não descarta
+        try {
+          const raw = localStorage.getItem(s.key);
+          const value = raw === null ? s.empty : JSON.parse(raw);
+          if (value && typeof value === "object" && Array.isArray(value) === Array.isArray(s.empty)) s.load(value);
+        } catch {}
+      });
+    }
+    function saveProgress(...keys) {
+      let ok = true;
+      progressStores.forEach(s => {
+        if (!keys.includes(s.key) && !s.unsaved) return;
+        s.unsaved = !writeStore(s.key, s.dump());
+        if (s.unsaved) ok = false;
+      });
+      if (!ok) showToast("Não deu para salvar. Baixe um backup");
+      return ok;
+    }
+
     const albumDetailCache = {};
     const appleUrlCache = {};
 
@@ -1047,12 +1080,21 @@
       }
     }
 
+    function resetPlayerTime() {
+      mpSeek.value = 0;
+      mpSeek.style.setProperty("--p", "0%");
+      mpSeek.disabled = true;
+      mpCurTime.textContent = mpDurTime.textContent = "–:––";
+    }
+
     async function playAlbumPreview(a, startTrackIdx = -1) {
       const request = ++playRequest;
       unlockAudio();
       audioEl.pause();
       playerTrackIdx = -1;
       mpAlbum = a;
+      mpPlayBtn.disabled = false;
+      resetPlayerTime();
       setPlayerLinks(a);
       mpCover.style.display = "none";
       highlightActiveTrack();
@@ -1060,13 +1102,17 @@
       mpSub.textContent = a.artist;
       miniPlayer.classList.add("open");
       document.body.classList.add("has-player");
-      const [dz, amUrl] = await Promise.all([fetchDeezerDetails(a), fetchAppleAlbumUrl(a)]);
+      // O link direto do Apple Music chega depois, sem atrasar a música
+      fetchAppleAlbumUrl(a).then(url => { if (url && mpAlbum === a) mpAppleLink.href = url; });
+      const dz = await fetchDeezerDetails(a);
       if (request !== playRequest) return;
-      if (amUrl) mpAppleLink.href = amUrl;
       const tracks = dz?.tracks?.data || [];
       if (!tracks.length || !tracks.some(t => t.preview)) {
-        mpTitle.textContent = "Sem prévia deste disco";
-        mpSub.textContent = "Toque para ouvir em um streaming";
+        const noAnswer = dz === undefined;
+        mpTitle.textContent = noAnswer ? "Sem resposta" : "Disco sem prévia";
+        mpSub.textContent = noAnswer ? "Verifique a internet" : "Ouça no streaming";
+        mpPlayBtn.disabled = !noAnswer;
+        clearMedia();
         setPlayerLinks(a);
         return;
       }
@@ -1138,11 +1184,14 @@
       highlightActiveTrack();
     });
     audioEl.addEventListener("loadedmetadata", () => {
+      if (playerTrackIdx < 0) return;
+      mpSeek.disabled = false;
       const d = audioEl.duration || 30;
       mpSeek.max = d;
       mpDurTime.textContent = formatDuration(Math.floor(d));
     });
     audioEl.addEventListener("timeupdate", () => {
+      if (playerTrackIdx < 0) return;
       mpSeek.value = audioEl.currentTime || 0;
       mpSeek.style.setProperty("--p", `${(mpSeek.value / mpSeek.max) * 100}%`);
       mpCurTime.textContent = formatDuration(Math.floor(audioEl.currentTime || 0));
@@ -1167,7 +1216,8 @@
       }
       retriedTrack = "";
       playerTrackIdx = -1;
-      mpSub.textContent = "Não deu para tocar. Verifique a internet e tente de novo";
+      resetPlayerTime();
+      mpSub.textContent = "Verifique a internet";
       highlightActiveTrack();
     });
     audioEl.addEventListener("playing", () => { retriedTrack = ""; });
@@ -1308,7 +1358,7 @@
     const coverQueue = [];
     let activeCoverReqs = 0;
     let jsonpSeq = 0;
-    const MAX_CONCURRENT_COVERS = 2;
+    const MAX_CONCURRENT_COVERS = 3;
 
     function jsonpCall(url) {
       return new Promise((resolve) => {
@@ -1388,9 +1438,12 @@
         .sort((x, y) => score(y) + exact(y) - score(x) - exact(x))[0] || null;
     }
 
+    // null = o Deezer não tem o disco; undefined = não respondeu (sem internet ou excesso de consultas)
+    const DEEZER_NOT_FOUND = 800;
     async function fetchDeezerAlbum(id) {
       const data = await jsonpCall(`https://api.deezer.com/album/${id}?output=jsonp&callback=`);
-      return data && !data.error ? data : null;
+      if (data && !data.error) return data;
+      return data?.error?.code === DEEZER_NOT_FOUND ? null : undefined;
     }
 
     // Usa o álbum já conferido; só busca pelo nome se ele tiver saído do Deezer
@@ -1398,18 +1451,31 @@
       const id = DEEZER_IDS[a.id];
       if (!id) return null;
       const known = await fetchDeezerAlbum(id);
-      if (known) return known;
+      if (known !== null) return known;
       for (const q of buildCoverQueries(a)) {
         const data = await jsonpCall(`https://api.deezer.com/search/album?q=${encodeURIComponent(q)}&limit=10&output=jsonp&callback=`);
-        const hit = bestAlbum(a, data?.data || [], r => r.artist?.name, r => r.title);
+        if (!data || data.error) return undefined;
+        const hit = bestAlbum(a, data.data || [], r => r.artist?.name, r => r.title);
         if (hit) return fetchDeezerAlbum(hit.id);
       }
       return null;
     }
 
+    // A capa mais perto do meio da tela vai primeiro
+    function takeNearestJob() {
+      let best = 0, bestDist = Infinity;
+      coverQueue.forEach(({ card }, i) => {
+        const box = card.getBoundingClientRect();
+        const dist = Math.abs(box.top + box.height / 2 - innerHeight / 2);
+        if (dist < bestDist) { best = i; bestDist = dist; }
+      });
+      return coverQueue.splice(best, 1)[0];
+    }
+
     function pumpCoverQueue() {
       while (activeCoverReqs < MAX_CONCURRENT_COVERS && coverQueue.length > 0) {
-        const job = coverQueue.shift();
+        const job = takeNearestJob();
+        observer.unobserve(job.card);
         activeCoverReqs++;
         updateCoverStatus();
         runCoverJob(job).finally(() => {
@@ -1459,7 +1525,7 @@
       }
     }
 
-    function fetchCover(a, imgEl, fallbackEl) {
+    function fetchCover(a, imgEl, fallbackEl, card) {
       const cached = getCoverUrl(a.id);
       if (cached) {
         imgEl.src = cached;
@@ -1467,24 +1533,28 @@
         fallbackEl.style.display = "none";
         coversLoaded++;
         updateCoverStatus();
+        observer.unobserve(card);
         return;
       }
-      coverQueue.push({ a, imgEl, fallbackEl });
-      pumpCoverQueue();
+      coverQueue.push({ a, imgEl, fallbackEl, card });
     }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
         const el = entry.target;
-        observer.unobserve(el);
+        // Quem saiu de perto da tela sai da fila e volta quando reaparecer
+        const queued = coverQueue.findIndex(j => j.card === el);
+        if (queued >= 0) coverQueue.splice(queued, 1);
+        if (!entry.isIntersecting) return;
         const idx = Number(el.dataset.idx);
         const a = filtered[idx];
         if (!a) return;
         const img = el.querySelector("img");
         const fallback = el.querySelector(".vinyl-fallback");
-        if (img && fallback) fetchCover(a, img, fallback);
+        if (img && fallback) fetchCover(a, img, fallback, el);
       });
+      updateCoverStatus();
+      pumpCoverQueue();
     }, { rootMargin: "260px" });
 
     function setCardState(albumId, cls, btnSel, on, pop) {
@@ -1499,16 +1569,18 @@
 
     function toggleLike(a) {
       const now = !likesSet.has(a.id);
+      pullProgress();
       if (now) likesSet.add(a.id); else likesSet.delete(a.id);
-      try { localStorage.setItem(STORAGE_LIKES, JSON.stringify([...likesSet])); } catch {}
+      saveProgress(STORAGE_LIKES);
       setCardState(a.id, "liked", ".like-btn", now, true);
       updateProgress();
     }
 
     function toggleListened(a) {
       const now = !listenedSet.has(a.id);
+      pullProgress();
       if (now) listenedSet.add(a.id); else listenedSet.delete(a.id);
-      try { localStorage.setItem(STORAGE_LISTENED, JSON.stringify([...listenedSet])); } catch {}
+      saveProgress(STORAGE_LISTENED);
       setCardState(a.id, "listened", ".check-btn", now, true);
       updateProgress();
     }
@@ -1542,9 +1614,10 @@
         btn.ariaLabel = `Avaliar com ${i} estrela${i > 1 ? "s" : ""}`;
         btn.addEventListener("click", () => {
           const next = current === i ? 0 : i;
+          pullProgress();
           if (next === 0) delete ratingsMap[albumId];
           else ratingsMap[albumId] = next;
-          writeStore(STORAGE_RATINGS, ratingsMap);
+          saveProgress(STORAGE_RATINGS);
           renderStars(albumId);
           refreshCardVisuals(albumId);
           updateProgress();
@@ -1581,7 +1654,7 @@
       if (cached && !force && Date.now() - cached.at < DETAILS_MAX_AGE) return cached.data;
       const data = await loadDeezerAlbum(a);
       if (data) albumDetailCache[a.id] = { data, at: Date.now() };
-      return data || cached?.data || null;
+      return data || cached?.data || data;
     }
 
     function showWash(img, url) {
@@ -1607,6 +1680,7 @@
     let ignorePop = false;
     let pushLater = false;
     let returnFocus = null;
+    let syncModalActions = () => {};
 
     function pushLayer(closeFn, focusEl) {
       if (!openLayer) {
@@ -1749,6 +1823,7 @@
         modalCheckBtn.setAttribute("aria-pressed", done);
       };
       syncActions();
+      syncModalActions = syncActions;
       modalLikeBtn.onclick = () => { toggleLike(a); syncActions(); };
       modalCheckBtn.onclick = () => { toggleListened(a); syncActions(); };
 
@@ -1772,11 +1847,11 @@
       }
       highlightActiveTrack();
 
-      const [dz, amUrl] = await Promise.all([fetchDeezerDetails(a), fetchAppleAlbumUrl(a)]);
+      fetchAppleAlbumUrl(a).then(url => { if (url && modalList[activeModalIdx] === a) modalAppleLink.href = url; });
+      const dz = await fetchDeezerDetails(a);
       if (modalList[activeModalIdx] !== a) return;
-      if (amUrl) modalAppleLink.href = amUrl;
       if (!dz) {
-        modalDetailStatus.textContent = "Sem mais dados agora";
+        modalDetailStatus.textContent = dz === undefined ? "Não deu para carregar as faixas. Verifique a internet" : "Sem mais dados deste disco";
         return;
       }
 
@@ -1830,13 +1905,35 @@
       const a = noteAlbum;
       if (!a) return;
       const text = modalNote.value.trim();
+      pullProgress();
       if (text) notesMap[a.id] = text;
       else delete notesMap[a.id];
-      const saved = writeStore(STORAGE_NOTES, notesMap);
+      const saved = saveProgress(STORAGE_NOTES);
       modalNoteStatus.textContent = !saved ? "Não foi possível salvar neste navegador" : text ? "Anotação salva" : "Anotação removida";
       refreshCardVisuals(a.id);
       updateProgress();
     }
+    // Mudou em outra aba, ou a pessoa voltou para esta: atualiza o que está na tela
+    function refreshProgress() {
+      pullProgress();
+      grid.querySelectorAll(".card").forEach(card => {
+        const id = Number(card.dataset.id);
+        setCardState(id, "liked", ".like-btn", likesSet.has(id));
+        setCardState(id, "listened", ".check-btn", listenedSet.has(id));
+        refreshCardVisuals(id);
+      });
+      updateProgress();
+      const open = modalList[activeModalIdx];
+      if (!open) return;
+      syncModalActions();
+      renderStars(open.id);
+      if (!noteAutoTimer && modalNote.value.trim() !== (notesMap[open.id] || "")) modalNote.value = notesMap[open.id] || "";
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === null || progressStores.some(s => s.key === e.key)) refreshProgress();
+    });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshProgress(); });
+
     function flushNote() { if (noteAutoTimer) saveActiveNote(); }
     modalNote.addEventListener("input", () => {
       modalNoteStatus.textContent = "Salvando…";
@@ -2199,6 +2296,7 @@
       if (data?.app !== "1001-discos" || !Array.isArray(data.listened) || !Array.isArray(data.liked)) throw new Error("formato");
       const valid = (id) => Number.isInteger(id) && id >= 0 && id < ALBUMS.length;
       let added = 0;
+      pullProgress();
       [[data.listened, listenedSet], [data.liked, likesSet]].forEach(([ids, set]) => ids.forEach(id => {
         if (valid(id) && !set.has(id)) { set.add(id); added++; }
       }));
@@ -2213,10 +2311,7 @@
           added++;
         }
       });
-      const saved = [
-        writeStore(STORAGE_LISTENED, [...listenedSet]), writeStore(STORAGE_LIKES, [...likesSet]),
-        writeStore(STORAGE_RATINGS, ratingsMap), writeStore(STORAGE_NOTES, notesMap)
-      ].every(Boolean);
+      const saved = saveProgress(STORAGE_LISTENED, STORAGE_LIKES, STORAGE_RATINGS, STORAGE_NOTES);
       return { added, saved };
     }
 
@@ -2249,6 +2344,43 @@
     applyFilters();
     drawAlbum();
     openSharedAlbum();
+
+    // Capa que não carregou (sem internet, por exemplo): mostra o vinil no lugar
+    document.addEventListener("error", (e) => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      const card = img.closest(".card");
+      if (card) {
+        img.style.display = "none";
+        card.querySelector(".vinyl-fallback").style.display = "";
+      } else if (img === mpCover) {
+        img.style.display = "none";
+      } else if (heroCover.contains(img) || modalCover.contains(img)) {
+        const a = heroCover.contains(img) ? featured : modalList[activeModalIdx];
+        img.outerHTML = `<div class="vinyl-fallback">${a?.year || "LP"}</div>`;
+      }
+    }, true);
+
+    // A internet voltou: tenta de novo as capas que faltaram
+    window.addEventListener("online", () => {
+      grid.querySelectorAll(".card").forEach(card => {
+        if (!card.querySelector("img").naturalWidth) { observer.unobserve(card); observer.observe(card); }
+      });
+    });
+
+    // Guarda o site no aparelho para abrir sem internet (só funciona em HTTPS ou localhost)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register("sw.js");
+          if (!firstVisit) return;
+          // Na primeira visita, fontes e capas carregaram antes de o sw.js existir
+          const { active } = await navigator.serviceWorker.ready;
+          active.postMessage({ keep: performance.getEntriesByType("resource").map(r => r.name) });
+        } catch {}
+      });
+    }
   </script>
 </body>
 </html>
