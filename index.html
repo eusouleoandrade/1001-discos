@@ -38,7 +38,7 @@
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --gutter: 16px;
       --tabbar: 0px;
-      --player: 72px;
+      --player: 84px;
       --safe-b: env(safe-area-inset-bottom, 0px);
       --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
     }
@@ -364,7 +364,9 @@
     /* ---------- Player ---------- */
     .mini-player {
       position: fixed; z-index: 80; left: 8px; right: 8px; bottom: calc(var(--tabbar) + var(--safe-b) + 14px);
-      display: flex; align-items: center; gap: 4px; padding: 8px 6px 8px 8px; border-radius: 16px;
+      max-width: 560px; margin-inline: auto; padding: 14px 12px 12px; border-radius: 20px;
+      display: grid; grid-template: "info fold close" "controls controls controls" "links links links" / minmax(0, 1fr) auto auto;
+      align-items: center; row-gap: 10px;
       background: #191d20; color: #f3f5f4; box-shadow: var(--shadow);
       transform: translateY(180%); opacity: 0; visibility: hidden;
       transition: transform 0.5s var(--ease), opacity 0.3s, visibility 0.5s, bottom 0.4s var(--ease);
@@ -372,8 +374,8 @@
     [data-theme="dark"] .mini-player { background: #2a3135; }
     .mini-player.open { transform: none; opacity: 1; visibility: visible; }
     body.modal-open .mini-player { bottom: calc(10px + var(--safe-b)); }
-    .mp-info { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; min-height: 48px; }
-    .mp-cover { width: 46px; height: 46px; border-radius: 50%; flex: none; overflow: hidden; position: relative; background: conic-gradient(#d02c1c 50%, #f0b64a 0); animation: spin 4s linear infinite paused; }
+    .mp-info { grid-area: info; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; min-height: 48px; }
+    .mp-cover { width: 48px; height: 48px; border-radius: 50%; flex: none; overflow: hidden; position: relative; background: conic-gradient(#d02c1c 50%, #f0b64a 0); animation: spin 4s linear infinite paused; }
     .audio-on .mp-cover { animation-play-state: running; }
     .mp-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .mp-cover::after { content: ""; position: absolute; inset: 41%; border-radius: 50%; background: #191d20; }
@@ -381,16 +383,21 @@
     .mp-title, .mp-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mp-title { font-weight: 600; font-size: 0.95rem; }
     .mp-sub { font-size: 0.8rem; color: #b4bdc1; }
-    .mp-play { background: #f3f5f4; color: #191d20; }
-    .mp-time { display: none; font-size: 0.8rem; color: #b4bdc1; font-variant-numeric: tabular-nums; }
+    .mp-controls { grid-area: controls; display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .mp-controls .round { width: 48px; height: 48px; }
+    .mp-controls .mp-play { width: 54px; height: 54px; background: #f3f5f4; color: #191d20; }
+    .mp-controls .ic { width: 24px; height: 24px; }
+    .mp-time { flex: 1; font-size: 0.8rem; color: #b4bdc1; font-variant-numeric: tabular-nums; }
+    .mp-time:first-child { padding-left: 6px; } .mp-time:last-child { padding-right: 6px; text-align: right; }
+    .mp-fold { grid-area: fold; color: #b4bdc1; } .mp-close { grid-area: close; color: #b4bdc1; }
+    .mp-fold .ic { transition: transform 0.35s var(--ease); }
     .mp-seek {
       -webkit-appearance: none; appearance: none; position: absolute; left: 16px; right: 16px; top: -10px; width: calc(100% - 32px); height: 20px;
       background: linear-gradient(#ff6049, #ff6049) left center / var(--p, 0%) 3px no-repeat, linear-gradient(#59636a, #59636a) center / 100% 3px no-repeat; cursor: pointer;
     }
     .mp-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #ff6049; }
     .mp-seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #ff6049; }
-    .mp-prev { display: none; }
-    .mp-links { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #b4bdc1; }
+    .mp-links { grid-area: links; display: flex; align-items: center; gap: 6px; padding: 0 2px 0 6px; font-size: 0.85rem; color: #b4bdc1; }
     .mp-links > span { margin-right: auto; }
     .mp-links .stream-pill { background: none; border-color: #59636a; }
     .mp-links .deezer { color: #bd74ff; } .mp-links .spotify { color: #1ed760; } .mp-links .apple { color: #ff5c70; } .mp-links .ytmusic { color: #ff5252; } .mp-links .qobuz { color: #5aa9ff; }
@@ -419,12 +426,14 @@
       .filters-btn { width: 46px; padding: 0; position: relative; }
       .filters-btn .badge { position: absolute; top: -5px; right: -3px; }
     }
-    /* Celular em pé: os serviços de streaming ficam em uma segunda linha do player */
+    /* Celular em pé: player em três linhas, ou uma só quando recolhido */
     @media (max-width: 899px) and (min-height: 481px) {
-      :root { --player: 118px; }
-      .mini-player { flex-wrap: wrap; }
-      .mp-info { flex: 1 1 0; }
-      .mp-links { order: 1; flex: 0 0 100%; gap: 4px; padding: 0 6px 0 8px; }
+      :root { --player: 192px; }
+      body.player-folded { --player: 72px; }
+      .player-folded .mini-player { grid-template: "info controls fold" / minmax(0, 1fr) auto auto; padding: 10px; }
+      .player-folded :is(.mp-time, .mp-prev, .mp-links, .mp-close, #mpNextBtn) { display: none; }
+      .player-folded .mp-controls .mp-play { width: 46px; height: 46px; }
+      .player-folded .mp-fold .ic { transform: rotate(180deg); }
     }
     @media (max-width: 350px) { .mp-links { justify-content: space-between; } .mp-links > span { display: none; } .hero-actions { gap: 6px; } .hero-actions .btn { padding: 0 11px; gap: 6px; font-size: 0.9rem; } .stat { padding: 8px 4px; } }
     @media (min-width: 560px) {
@@ -440,8 +449,9 @@
     @media (max-height: 480px) {
       .toolbar { position: static; }
       .hero .set { --size: 170px; }
-      .mini-player { left: auto; width: min(580px, calc(100% - 16px)); }
-      .mp-links { gap: 4px; } .mp-links > span { display: none; }
+      .mini-player { left: auto; max-width: none; width: min(720px, calc(100% - 16px)); margin: 0; padding: 8px 10px; column-gap: 8px; grid-template: "info controls links close" / minmax(0, 1fr) auto auto auto; }
+      .mp-controls { gap: 2px; } .mp-controls .round, .mp-controls .mp-play { width: 44px; height: 44px; }
+      .mp-links { gap: 2px; padding: 0; } .mp-links > span, .mp-time, .mp-fold { display: none; }
     }
     @media (min-width: 900px) {
       .topbar { padding-block: 18px; }
@@ -460,10 +470,10 @@
       .modal-body { grid-template-columns: 1.15fr 1fr; gap: 34px 44px; grid-template-rows: auto 1fr; }
       .modal-body .tracks { grid-row: span 2; }
       .modal-body.no-tracks { grid-template-columns: 1fr 1fr; }
-      .mini-player { left: 50%; right: auto; width: min(820px, calc(100% - 48px)); margin-left: calc(min(820px, 100vw - 48px) / -2); padding: 12px; gap: 8px; }
+      .mini-player { max-width: none; width: min(940px, calc(100% - 48px)); padding: 14px 16px; column-gap: 24px; grid-template: "info controls links close" / minmax(0, 1fr) auto auto auto; }
+      .mp-controls { gap: 8px; } .mp-time { flex: none; min-width: 36px; } .mp-links { gap: 8px; padding: 0; } .mp-fold { display: none; }
       .mp-links > span { display: none; }
       .mp-links .stream-pill { width: 38px; height: 38px; }
-      .mp-prev { display: inline-grid; } .mp-time { display: block; margin: 0 8px; }
     }
     @media (hover: hover) {
       .btn:hover, .hero-actions .round:hover, .modal-bar .round:hover { border-color: var(--text); }
@@ -496,6 +506,7 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M7 11H5.500v9.500h13V11H17"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
@@ -690,7 +701,13 @@
       <span class="mp-cover"><img id="mpCover" alt="" style="display:none" /></span>
       <span class="mp-meta"><span class="mp-title" id="mpTitle" style="display:block"></span><span class="mp-sub" id="mpSub" style="display:block"></span></span>
     </button>
-    <span class="mp-time"><span id="mpCurTime">0:00</span> / <span id="mpDurTime">0:30</span></span>
+    <div class="mp-controls">
+      <span class="mp-time" id="mpCurTime">0:00</span>
+      <button class="round mp-prev" id="mpPrevBtn" type="button" aria-label="Faixa anterior"><svg class="ic solid"><use href="#i-prev"/></svg></button>
+      <button class="round mp-play" id="mpPlayBtn" type="button" aria-label="Tocar ou pausar"><svg class="ic solid"><use href="#i-play"/></svg></button>
+      <button class="round" id="mpNextBtn" type="button" aria-label="Próxima faixa"><svg class="ic solid"><use href="#i-next"/></svg></button>
+      <span class="mp-time" id="mpDurTime">0:30</span>
+    </div>
     <div class="mp-links"><span>Abrir em</span>
       <a class="stream-pill deezer" id="mpDeezerLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Deezer"><svg><use href="#s-deezer"/></svg></a>
       <a class="stream-pill spotify" id="mpSpotifyLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Spotify"><svg><use href="#s-spotify"/></svg></a>
@@ -698,10 +715,8 @@
       <a class="stream-pill ytmusic" id="mpYtLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no YouTube Music"><svg><use href="#s-ytmusic"/></svg></a>
       <a class="stream-pill qobuz" id="mpQobuzLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Qobuz"><svg><use href="#s-qobuz"/></svg></a>
     </div>
-    <button class="round mp-prev" id="mpPrevBtn" type="button" aria-label="Faixa anterior"><svg class="ic solid"><use href="#i-prev"/></svg></button>
-    <button class="round mp-play" id="mpPlayBtn" type="button" aria-label="Tocar ou pausar"><svg class="ic solid"><use href="#i-play"/></svg></button>
-    <button class="round" id="mpNextBtn" type="button" aria-label="Próxima faixa"><svg class="ic solid"><use href="#i-next"/></svg></button>
-    <button class="round" id="mpCloseBtn" type="button" aria-label="Fechar player"><svg class="ic"><use href="#i-x"/></svg></button>
+    <button class="round mp-fold" id="mpFoldBtn" type="button" aria-expanded="true" aria-label="Recolher player"><svg class="ic"><use href="#i-down"/></svg></button>
+    <button class="round mp-close" id="mpCloseBtn" type="button" aria-label="Fechar player"><svg class="ic"><use href="#i-x"/></svg></button>
   </div>
   <dialog class="backup" id="backupDialog" aria-labelledby="backupTitle">
     <h2 id="backupTitle">Backup</h2>
@@ -878,6 +893,7 @@
     const mpAppleLink = document.getElementById("mpAppleLink");
     const mpYtLink = document.getElementById("mpYtLink");
     const mpQobuzLink = document.getElementById("mpQobuzLink");
+    const mpFoldBtn = document.getElementById("mpFoldBtn");
     const mpCloseBtn = document.getElementById("mpCloseBtn");
     const audioEl = document.getElementById("audioEl");
 
@@ -910,6 +926,8 @@
       setIcon(modalPlayBtn, modalOn ? "pause" : "play");
       modalPlayBtn.lastChild.textContent = modalOn ? "Pausar" : "Tocar prévias";
       setIcon(mpPlayBtn, on ? "pause" : "play");
+      mpPrevBtn.disabled = playerTrackIdx < 0;
+      mpNextBtn.disabled = playerTrackIdx < 0 || !hasTrack(1);
     }
 
     function highlightActiveTrack() {
@@ -918,6 +936,14 @@
       modalTracklist.querySelectorAll(".track-item").forEach(li => {
         li.classList.toggle("playing", !!sameAlbum && Number(li.dataset.tidx) === playerTrackIdx);
       });
+    }
+
+    // Como nos outros players: depois de 3s, "anterior" volta ao começo da faixa
+    const hasTrack = (dir) => playerTracks.some((t, i) => t.preview && (i - playerTrackIdx) * dir > 0);
+    function previousTrack() {
+      if (playerTrackIdx < 0) return;
+      if (audioEl.currentTime > 3 || !hasTrack(-1)) audioEl.currentTime = 0;
+      else playNextTrack(-1);
     }
 
     function togglePause() {
@@ -1064,7 +1090,7 @@
     });
     setMediaAction("play", () => { if (playerTrackIdx >= 0) audioEl.play().catch(() => {}); });
     setMediaAction("pause", () => audioEl.pause());
-    setMediaAction("previoustrack", () => playNextTrack(-1));
+    setMediaAction("previoustrack", previousTrack);
     setMediaAction("nexttrack", () => playNextTrack(1));
     setMediaAction("seekto", (e) => {
       if (Number.isFinite(audioEl.duration) && Number.isFinite(e.seekTime)) audioEl.currentTime = e.seekTime;
@@ -1075,7 +1101,23 @@
     audioEl.addEventListener("play", () => { if (media && playerTrackIdx >= 0) media.playbackState = "playing"; });
     audioEl.addEventListener("pause", () => { if (media && playerTrackIdx >= 0) media.playbackState = "paused"; });
 
-    mpPrevBtn.addEventListener("click", () => playNextTrack(-1));
+    mpPrevBtn.addEventListener("click", previousTrack);
+
+    // Em telas baixas o player começa recolhido; depois vale a escolha da pessoa
+    const STORAGE_FOLDED = "albums1001_player_folded_v1";
+    function foldPlayer(folded) {
+      document.body.classList.toggle("player-folded", folded);
+      mpFoldBtn.setAttribute("aria-expanded", !folded);
+      mpFoldBtn.setAttribute("aria-label", folded ? "Expandir player" : "Recolher player");
+    }
+    let foldChoice = null;
+    try { foldChoice = localStorage.getItem(STORAGE_FOLDED); } catch {}
+    foldPlayer(foldChoice === null ? innerHeight < 600 : foldChoice === "1");
+    mpFoldBtn.addEventListener("click", () => {
+      const folded = !document.body.classList.contains("player-folded");
+      foldPlayer(folded);
+      try { localStorage.setItem(STORAGE_FOLDED, folded ? "1" : "0"); } catch {}
+    });
     mpNextBtn.addEventListener("click", () => playNextTrack(1));
     mpCloseBtn.addEventListener("click", () => {
       playRequest++;
