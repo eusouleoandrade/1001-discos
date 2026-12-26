@@ -282,6 +282,7 @@
     .load-more-wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 28px; }
     .empty { text-align: center; padding: 56px 16px; color: var(--muted); }
     .empty strong { display: block; color: var(--text); font: 700 1.4rem var(--display); margin-bottom: 4px; }
+    #dropSearchBtn { margin: 18px auto 0; } #dropSearchBtn:not([hidden]) { display: flex; }
     footer.wrap { margin-top: 44px; padding-block: 24px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); }
     footer .foot-row { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; }
 
@@ -624,7 +625,7 @@
   <main class="wrap">
     <div class="count-row"><span id="countText" aria-live="polite"></span><button class="link" id="clearBtn" type="button" hidden>Limpar filtros</button></div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="emptyState" hidden><strong>Nenhum disco por aqui</strong>Tente outra busca ou limpe os filtros.</div>
+    <div class="empty" id="emptyState" hidden><strong>Nenhum disco por aqui</strong>Tente outra busca ou limpe os filtros.<button class="btn" id="dropSearchBtn" type="button" hidden></button></div>
     <div class="load-more-wrap" id="loadMoreWrap" hidden>
       <button class="btn btn-primary" id="loadMoreBtn" type="button"></button>
       <button class="btn" id="loadAllBtn" type="button">Mostrar todos</button>
@@ -861,6 +862,7 @@
     const statNoted = document.getElementById("statNoted");
     const grid = document.getElementById("grid");
     const emptyState = document.getElementById("emptyState");
+    const dropSearchBtn = document.getElementById("dropSearchBtn");
     const countText = document.getElementById("countText");
     const coverStatus = document.getElementById("coverStatus");
     const retryCoversBtn = document.getElementById("retryCoversBtn");
@@ -2162,6 +2164,10 @@
         ? `${total} ${total === 1 ? "disco" : "discos"}`
         : `${shown} de ${total} discos`;
       emptyState.hidden = total > 0;
+      // Sem resultado por causa da busca somada a outro filtro: oferece tirar só a busca
+      const typed = searchInput.value.trim();
+      dropSearchBtn.hidden = !typed || !(genreSelect.value || statusSelect.value || decade || onlyBrazil);
+      dropSearchBtn.textContent = `Tirar “${typed.length > 20 ? typed.slice(0, 20) + "…" : typed}” da busca`;
       const remaining = total - shown;
       loadMoreWrap.hidden = remaining <= 0;
       loadMoreBtn.textContent = `Carregar mais ${Math.min(PAGE_SIZE, remaining)}`;
@@ -2186,7 +2192,16 @@
       scrollToList();
     }
 
+    // O artista veio de um toque no disco, não da pessoa digitando: sai ao escolher outro filtro
+    function leaveArtist() {
+      if (!onlyArtist) return;
+      onlyArtist = "";
+      searchInput.value = "";
+      if (sortSelect.value === "year_asc") sortSelect.value = "book";
+    }
+
     function setStatus(status) {
+      if (status) leaveArtist();
       statusSelect.value = status;
       applyFilters();
       scrollToList();
@@ -2204,6 +2219,7 @@
     decadePills.addEventListener("click", (e) => {
       const p = e.target.closest("button");
       if (!p) return;
+      if (p === brToggle || p.dataset.dec) leaveArtist();
       if (p === brToggle) onlyBrazil = !onlyBrazil;
       else decade = p.dataset.dec;
       applyFilters();
@@ -2222,7 +2238,17 @@
       if (scrollY > top) window.scrollTo({ top });
     });
     searchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { searchInput.blur(); scrollToList(); } });
-    [genreSelect, statusSelect, sortSelect].forEach(s => s.addEventListener("change", applyFilters));
+    [genreSelect, statusSelect].forEach(s => s.addEventListener("change", () => {
+      if (s.value) leaveArtist();
+      applyFilters();
+    }));
+    sortSelect.addEventListener("change", applyFilters);
+    dropSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      onlyArtist = "";
+      applyFilters();
+      scrollToList();
+    });
     retryCoversBtn.addEventListener("click", () => {
       localStorage.removeItem(STORAGE_COVERS);
       Object.keys(coverCache).forEach(k => delete coverCache[k]);
