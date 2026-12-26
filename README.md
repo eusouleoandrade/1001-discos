@@ -12,7 +12,7 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 
 ### Explorar
 - **Coleção completa**: navegue pelos 1040 discos com capas, ano e posição na lista.
-- **Busca em tempo real**: encontre por álbum, artista, ano, `#número` ou pelo conteúdo das suas anotações.
+- **Busca em tempo real**: sem se preocupar com acentos ou ordem das palavras, encontre por álbum, artista, ano, `#número` ou pelo conteúdo das suas anotações.
 - **Filtros**: por década (1950 até 2010+), 17 gêneros musicais, destaque **Brasil** (12 álbuns) e status.
 - **Status**: todos, não ouvidos, já ouvidos, curtidos, avaliados ou com anotação.
 - **Ordenação**: ordem do livro, mais antigos, mais recentes, artista (A–Z), álbum (A–Z) ou melhor avaliados.
@@ -27,6 +27,7 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 - **Marcar como ouvido** e acompanhar o progresso na barra do topo.
 - **Curtir** (♥) e **avaliar de 1 a 5 estrelas** (★).
 - **Resumos e anotações**: escreva suas impressões, contexto histórico ou faixa favorita — salvo automaticamente.
+- **Backup**: baixe seu progresso em um arquivo e restaure em outro aparelho; restaurar soma ao que já existe, sem apagar nada.
 - **Painel de estatísticas**: totais de ouvidos, curtidos, avaliados e com resumo.
 
 ### Compartilhar

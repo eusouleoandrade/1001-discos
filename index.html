@@ -177,6 +177,7 @@
     .shelf { padding-block: 4px 14px; }
     .progress-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9rem; color: var(--muted); }
     .progress-line strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .backup-link { padding: 0 8px; margin: -12px 0; }
     .progress-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin: 8px 0 10px; }
     .progress-fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: var(--green); transition: transform 0.8s var(--ease); }
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -390,6 +391,13 @@
     .mp-links .stream-pill { background: none; border-color: #59636a; }
     .mp-links .deezer { color: #bd74ff; } .mp-links .spotify { color: #1ed760; } .mp-links .apple { color: #ff5c70; } .mp-links .ytmusic { color: #ff5252; } .mp-links .qobuz { color: #5aa9ff; }
 
+    .backup {
+      margin: auto; width: min(420px, calc(100% - 32px)); border: 0; border-radius: 22px; padding: 22px; background: var(--bg); color: var(--text);
+    }
+    .backup[open] { display: grid; gap: 12px; animation: rise 0.4s var(--ease); }
+    .backup::backdrop { background: var(--backdrop); }
+    .backup h2 { font: 700 1.3rem/1.1 var(--display); font-stretch: 85%; }
+    .backup-hint { font-size: 0.88rem; color: var(--muted); }
     .toast {
       position: fixed; z-index: 100; left: 50%; top: calc(16px + env(safe-area-inset-top, 0px)); max-width: calc(100% - 32px);
       padding: 12px 18px; border-radius: 22px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 0.95rem; box-shadow: var(--shadow);
@@ -532,7 +540,7 @@
 
   <section class="wrap shelf" aria-label="Seu progresso">
     <div>
-      <div class="progress-line"><span>Seu progresso</span><strong id="progressText"></strong></div>
+      <div class="progress-line"><span>Seu progresso <button class="link backup-link" id="backupBtn" type="button">Backup</button></span><strong id="progressText"></strong></div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
     <div class="stats" id="stats">
@@ -609,7 +617,7 @@
   </main>
 
   <footer class="wrap">
-    <p>Seu progresso fica salvo só neste navegador.</p>
+    <p>Seu progresso fica salvo só neste navegador. Faça um backup para não perder.</p>
     <div class="foot-row"><span id="coverStatus"></span><button class="link" id="retryCoversBtn" type="button">Recarregar capas</button></div>
   </footer>
 
@@ -691,6 +699,15 @@
     <button class="round" id="mpNextBtn" type="button" aria-label="Próxima faixa"><svg class="ic solid"><use href="#i-next"/></svg></button>
     <button class="round" id="mpCloseBtn" type="button" aria-label="Fechar player"><svg class="ic"><use href="#i-x"/></svg></button>
   </div>
+  <dialog class="backup" id="backupDialog" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">Backup</h2>
+    <p>Ouvidos, curtidas, avaliações e anotações ficam só neste navegador. Baixe um arquivo para guardar ou levar para outro aparelho.</p>
+    <button class="btn btn-primary" id="backupSave" type="button">Baixar backup</button>
+    <button class="btn" id="backupLoad" type="button">Restaurar de um arquivo</button>
+    <p class="backup-hint">Restaurar soma ao que já está aqui. Nada é apagado.</p>
+    <button class="link" id="backupClose" type="button">Fechar</button>
+    <input type="file" id="backupFile" accept="application/json,.json,text/plain" hidden />
+  </dialog>
   <div class="toast" id="toast" role="status"></div>
   <audio id="audioEl" preload="none"></audio>
   <button class="round scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Voltar ao topo"><svg class="ic"><use href="#i-up"/></svg></button>
@@ -728,15 +745,31 @@
     let activeModalIdx = -1;
     let modalList = [];
     let decade = "";
+    let onlyArtist = "";
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const icon = (name, solid) => `<svg class="ic${solid ? " solid" : ""}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
     const setIcon = (btn, name) => btn.querySelector("use").setAttribute("href", `#i-${name}`);
 
-    const listenedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_LISTENED) || "[]"));
-    const likesSet = new Set(JSON.parse(localStorage.getItem(STORAGE_LIKES) || "[]"));
-    const coverCache = JSON.parse(localStorage.getItem(STORAGE_COVERS) || "{}");
-    const notesMap = JSON.parse(localStorage.getItem(STORAGE_NOTES) || "{}");
-    const ratingsMap = JSON.parse(localStorage.getItem(STORAGE_RATINGS) || "{}");
+    // Dado salvo ilegível não pode impedir o site de abrir; guarda uma cópia e segue
+    function readStore(key, empty) {
+      let raw = null;
+      try {
+        raw = localStorage.getItem(key);
+        const value = raw === null ? empty : JSON.parse(raw);
+        if (value && typeof value === "object" && Array.isArray(value) === Array.isArray(empty)) return value;
+      } catch {}
+      try { if (raw !== null) localStorage.setItem(`${key}_ilegivel`, raw); } catch {}
+      return empty;
+    }
+    function writeStore(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+    }
+
+    const listenedSet = new Set(readStore(STORAGE_LISTENED, []));
+    const likesSet = new Set(readStore(STORAGE_LIKES, []));
+    const coverCache = readStore(STORAGE_COVERS, {});
+    const notesMap = readStore(STORAGE_NOTES, {});
+    const ratingsMap = readStore(STORAGE_RATINGS, {});
     const albumDetailCache = {};
     const appleUrlCache = {};
 
@@ -982,7 +1015,10 @@
       }
     }
 
-    mpPlayBtn.addEventListener("click", () => { if (playerTrackIdx >= 0) togglePause(); });
+    mpPlayBtn.addEventListener("click", () => {
+      if (playerTrackIdx >= 0) togglePause();
+      else if (mpAlbum) playAlbumPreview(mpAlbum);
+    });
     mpInfo.addEventListener("click", () => {
       if (mpAlbum && modalList[activeModalIdx] !== mpAlbum) openAlbum(mpAlbum);
     });
@@ -1015,6 +1051,30 @@
       mpSeek.style.setProperty("--p", `${(mpSeek.value / mpSeek.max) * 100}%`);
       mpCurTime.textContent = formatDuration(Math.floor(audioEl.currentTime || 0));
     });
+    // Prévia que falhou (em geral, link vencido): busca links novos e tenta uma vez
+    let retriedTrack = "";
+    audioEl.addEventListener("error", async () => {
+      if (!playerAlbum || playerTrackIdx < 0) return;
+      const album = playerAlbum, idx = playerTrackIdx, request = playRequest;
+      const track = `${album.id}:${idx}`;
+      const stillWanted = () => request === playRequest && playerAlbum === album && playerTrackIdx === idx;
+      if (retriedTrack !== track) {
+        retriedTrack = track;
+        mpSub.textContent = "Carregando a prévia de novo…";
+        const fresh = (await fetchDeezerDetails(album, true))?.tracks?.data;
+        if (!stillWanted()) return;
+        if (fresh?.[idx]?.preview) {
+          playerTracks = fresh;
+          playTrackFromQueue(idx);
+          return;
+        }
+      }
+      retriedTrack = "";
+      playerTrackIdx = -1;
+      mpSub.textContent = "Não deu para tocar. Verifique a internet e tente de novo";
+      highlightActiveTrack();
+    });
+    audioEl.addEventListener("playing", () => { retriedTrack = ""; });
     audioEl.addEventListener("ended", () => { if (playerTrackIdx >= 0) playNextTrack(1); });
     const modalShareBtn = document.getElementById("modalShareBtn");
     const toast = document.getElementById("toast");
@@ -1203,8 +1263,10 @@
     }
 
     // Só aceita resultados do mesmo artista e com título parecido
-    const normName = (s) => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-      .replace(/['’.]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim().replace(/^the /, "");
+    const foldText = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/æ/g, "ae").replace(/ø/g, "o").replace(/ß/g, "ss").replace(/ð/g, "d").replace(/þ/g, "th")
+      .replace(/['’.]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+    const normName = (s) => foldText(s).replace(/^the /, "");
 
     function sameArtist(a, name) {
       const want = normName(a.artist), got = normName(name);
@@ -1386,7 +1448,7 @@
           const next = current === i ? 0 : i;
           if (next === 0) delete ratingsMap[albumId];
           else ratingsMap[albumId] = next;
-          localStorage.setItem(STORAGE_RATINGS, JSON.stringify(ratingsMap));
+          writeStore(STORAGE_RATINGS, ratingsMap);
           renderStars(albumId);
           refreshCardVisuals(albumId);
           updateProgress();
@@ -1416,12 +1478,14 @@
       });
     }
 
-    async function fetchDeezerDetails(a) {
-      if (!albumDetailCache[a.id]) {
-        const data = await loadDeezerAlbum(a);
-        if (data) albumDetailCache[a.id] = data;
-      }
-      return albumDetailCache[a.id] || null;
+    // Os links das prévias vencem em uns 15 minutos: depois de 10, pede de novo
+    const DETAILS_MAX_AGE = 10 * 60 * 1000;
+    async function fetchDeezerDetails(a, force = false) {
+      const cached = albumDetailCache[a.id];
+      if (cached && !force && Date.now() - cached.at < DETAILS_MAX_AGE) return cached.data;
+      const data = await loadDeezerAlbum(a);
+      if (data) albumDetailCache[a.id] = { data, at: Date.now() };
+      return data || cached?.data || null;
     }
 
     function showWash(img, url) {
@@ -1659,8 +1723,8 @@
       const text = modalNote.value.trim();
       if (text) notesMap[a.id] = text;
       else delete notesMap[a.id];
-      localStorage.setItem(STORAGE_NOTES, JSON.stringify(notesMap));
-      modalNoteStatus.textContent = text ? "Anotação salva" : "Anotação removida";
+      const saved = writeStore(STORAGE_NOTES, notesMap);
+      modalNoteStatus.textContent = !saved ? "Não foi possível salvar neste navegador" : text ? "Anotação salva" : "Anotação removida";
       refreshCardVisuals(a.id);
       updateProgress();
     }
@@ -1741,6 +1805,7 @@
 
     function resetFilters() {
       searchInput.value = "";
+      onlyArtist = "";
       decade = "";
       genreSelect.value = "";
       statusSelect.value = "";
@@ -1748,9 +1813,30 @@
       onlyBrazil = false;
     }
 
+    // Busca sem acento nem pontuação, com as palavras em qualquer ordem; "#60" é só o disco 60
+    const searchIndex = ALBUMS.map(a => {
+      const text = foldText(`${a.album} ${a.artist} ${a.year} ${genresOf(a).join(" ")}`);
+      return `${text} ${foldText(a.artist).replace(/ /g, "")} ${foldText(a.album).replace(/ /g, "")}`;
+    });
+    function buildSearch(typed) {
+      const number = typed.match(/^#\s*(\d*)$/);
+      if (number) return number[1] ? (a) => a.id + 1 === Number(number[1]) : null;
+      const words = foldText(typed).split(" ").filter(Boolean);
+      if (!words.length) return typed ? (a) => `${a.album} ${a.artist}`.toLowerCase().includes(typed.toLowerCase()) : null;
+      return (a) => {
+        const note = notesMap[a.id] ? foldText(notesMap[a.id]) : "";
+        return words.every(w => searchIndex[a.id].includes(w) || note.includes(w));
+      };
+    }
+    // "Ver discos do artista": o nome exato, ou ele com banda (Neil Young & Crazy Horse)
+    const byArtist = (name) => {
+      const want = foldText(name);
+      return (a) => `${foldText(a.artist)} `.startsWith(`${want} `);
+    };
+
     function applyFilters() {
       visibleCount = PAGE_SIZE;
-      const q = searchInput.value.trim().toLowerCase();
+      const matches = onlyArtist ? byArtist(onlyArtist) : buildSearch(searchInput.value.trim());
       const gen = genreSelect.value;
       const status = statusSelect.value;
       const sort = sortSelect.value;
@@ -1769,12 +1855,7 @@
         if (status === "noted" && !(notesMap[a.id] && notesMap[a.id].trim())) return false;
         if (status === "liked" && !likesSet.has(a.id)) return false;
         if (status === "rated" && !ratingsMap[a.id]) return false;
-        if (q) {
-          const noteTxt = notesMap[a.id] || "";
-          const genTxt = genresOf(a).join(" ");
-          const hay = `#${a.id + 1} ${a.album} ${a.artist} ${a.year} ${genTxt} ${noteTxt}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (matches && !matches(a)) return false;
         return true;
       });
 
@@ -1893,6 +1974,7 @@
       if (modalBackdrop.classList.contains("open")) closeModal();
       resetFilters();
       searchInput.value = artistName;
+      onlyArtist = artistName;
       sortSelect.value = "year_asc";
       applyFilters();
       scrollToList();
@@ -1928,6 +2010,7 @@
     scrollTopBtn.addEventListener("click", scrollToTop);
 
     searchInput.addEventListener("input", () => {
+      onlyArtist = "";
       applyFilters();
       const top = document.querySelector(".shelf").getBoundingClientRect().bottom + scrollY;
       if (scrollY > top) window.scrollTo({ top });
@@ -1978,6 +2061,80 @@
     heroPlay.addEventListener("click", () => togglePlayAlbum(featured));
     heroInfo.addEventListener("click", () => openAlbum(featured));
     heroSet.addEventListener("click", () => openAlbum(featured));
+
+    // Backup: baixa um arquivo e, ao restaurar, soma ao que já existe
+    const backupDialog = document.getElementById("backupDialog");
+    const backupFile = document.getElementById("backupFile");
+
+    function backupData() {
+      return {
+        app: "1001-discos", version: 1, date: new Date().toISOString(),
+        listened: [...listenedSet], liked: [...likesSet], ratings: ratingsMap, notes: notesMap
+      };
+    }
+
+    function saveBackup() {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(backupData(), null, 2)], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `1001-discos-backup-${new Date().toLocaleDateString("sv-SE")}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      backupDialog.close();
+      showToast("Backup baixado");
+    }
+
+    function mergeBackup(data) {
+      if (data?.app !== "1001-discos" || !Array.isArray(data.listened) || !Array.isArray(data.liked)) throw new Error("formato");
+      const valid = (id) => Number.isInteger(id) && id >= 0 && id < ALBUMS.length;
+      let added = 0;
+      [[data.listened, listenedSet], [data.liked, likesSet]].forEach(([ids, set]) => ids.forEach(id => {
+        if (valid(id) && !set.has(id)) { set.add(id); added++; }
+      }));
+      ALBUMS.forEach(({ id }) => {
+        const stars = data.ratings?.[id];
+        if (Number.isInteger(stars) && stars >= 1 && stars <= 5 && !ratingsMap[id]) { ratingsMap[id] = stars; added++; }
+        const note = typeof data.notes?.[id] === "string" ? data.notes[id].trim() : "";
+        const mine = (notesMap[id] || "").trim();
+        if (note && !mine.includes(note)) {
+          // Anotações diferentes: fica com as duas; se a do arquivo já contém a daqui, basta ela
+          notesMap[id] = !mine || note.includes(mine) ? note : `${mine}\n\n${note}`;
+          added++;
+        }
+      });
+      const saved = [
+        writeStore(STORAGE_LISTENED, [...listenedSet]), writeStore(STORAGE_LIKES, [...likesSet]),
+        writeStore(STORAGE_RATINGS, ratingsMap), writeStore(STORAGE_NOTES, notesMap)
+      ].every(Boolean);
+      return { added, saved };
+    }
+
+    async function loadBackup(file) {
+      let message;
+      try {
+        const { added, saved } = mergeBackup(JSON.parse(await file.text()));
+        applyFilters();
+        message = !saved ? "O navegador não deixou salvar o backup"
+          : added ? `Backup restaurado: ${added} ${added === 1 ? "item novo" : "itens novos"}`
+          : "Tudo do backup já estava aqui";
+      } catch {
+        message = "Esse arquivo não é um backup do site";
+      }
+      backupDialog.close();
+      showToast(message);
+    }
+
+    document.getElementById("backupBtn").addEventListener("click", () => backupDialog.showModal());
+    document.getElementById("backupClose").addEventListener("click", () => backupDialog.close());
+    backupDialog.addEventListener("click", (e) => { if (e.target === backupDialog) backupDialog.close(); });
+    document.getElementById("backupSave").addEventListener("click", saveBackup);
+    document.getElementById("backupLoad").addEventListener("click", () => backupFile.click());
+    backupFile.addEventListener("change", () => {
+      if (backupFile.files[0]) loadBackup(backupFile.files[0]);
+      backupFile.value = "";
+    });
 
     fillGenreSelect();
     applyFilters();
