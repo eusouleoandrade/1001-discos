@@ -955,14 +955,19 @@
     function setMediaAction(name, fn) {
       try { media?.setActionHandler(name, fn); } catch {}
     }
+    function lockScreenCovers(id) {
+      const cover = getCoverUrl(id);
+      if (!cover) return [];
+      const size = cover.match(/\/(\d+)x\1/)?.[1] || "500";
+      return [...new Set(["256", "512", size])].map(s => ({ src: cover.replace(`/${size}x${size}`, `/${s}x${s}`), sizes: `${s}x${s}` }));
+    }
     function showOnLockScreen(track) {
-      if (!media) return;
-      const cover = getCoverUrl(playerAlbum.id);
+      if (!media || !track || !playerAlbum) return;
       media.metadata = new MediaMetadata({
         title: track.title,
         artist: playerAlbum.artist,
         album: playerAlbum.album,
-        artwork: cover ? [{ src: cover, sizes: "500x500", type: "image/jpeg" }] : []
+        artwork: lockScreenCovers(playerAlbum.id)
       });
     }
     function syncMediaPosition() {
@@ -1064,6 +1069,8 @@
     setMediaAction("seekto", (e) => {
       if (Number.isFinite(audioEl.duration) && Number.isFinite(e.seekTime)) audioEl.currentTime = e.seekTime;
     });
+    // O iPhone descarta a capa enviada antes de o som começar: manda de novo quando toca
+    audioEl.addEventListener("playing", () => { if (playerTrackIdx >= 0) showOnLockScreen(playerTracks[playerTrackIdx]); });
     ["loadedmetadata", "seeked", "play", "pause"].forEach(type => audioEl.addEventListener(type, syncMediaPosition));
     audioEl.addEventListener("play", () => { if (media && playerTrackIdx >= 0) media.playbackState = "playing"; });
     audioEl.addEventListener("pause", () => { if (media && playerTrackIdx >= 0) media.playbackState = "paused"; });
