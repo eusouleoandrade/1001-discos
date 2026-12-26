@@ -43,6 +43,7 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 - **JavaScript (ES6+)**: lógica de filtragem, busca, player e manipulação do DOM — sem frameworks nem build step.
 - **LocalStorage API**: salva progresso, curtidas, notas e avaliações sem backend.
 - **API do Deezer** (via JSONP): fornece capas, gêneros, listas de faixas e as prévias de 30s.
+- **API de busca do iTunes** (via JSONP): reserva para capas que o Deezer não encontra e fonte dos links diretos do Apple Music.
 - **Google Fonts**: Bricolage Grotesque (títulos) e Figtree (interface).
 
 > ⚠️ As capas, gêneros e prévias vêm da API pública do Deezer, então o app **precisa de conexão com a internet** para carregá-los. Sem rede, a lista continua navegável e suas anotações seguem acessíveis, mas as capas aparecem como vinis genéricos. O botão **Recarregar capas**, no rodapé, força uma nova tentativa.
@@ -76,7 +77,7 @@ Este projeto está configurado para ser servido via GitHub Pages. Para atualizar
 
 ## ✒️ Créditos
 
-Projeto desenvolvido com foco em design minimalista e usabilidade para entusiastas de música. Inspirado na obra de Robert Dimery. Dados de capas, faixas e prévias fornecidos pela [API do Deezer](https://developers.deezer.com/api).
+Projeto feito para entusiastas de música, com foco em usabilidade no celular. Inspirado no livro *1001 Albums You Must Hear Before You Die*, editado por Robert Dimery. Capas, faixas e prévias fornecidas pela [API do Deezer](https://developers.deezer.com/api), com a API de busca do iTunes como reserva para capas e fonte dos links do Apple Music.
 
 ---
 Desenvolvido por [Leandro Andrade](https://github.com/eusouleoandrade)
