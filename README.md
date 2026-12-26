@@ -13,7 +13,7 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 ### Explorar
 - **Coleção completa**: navegue pelos 1040 discos com capas, ano e posição na lista.
 - **Busca em tempo real**: encontre por álbum, artista, ano, `#número` ou pelo conteúdo das suas anotações.
-- **Filtros**: por década (1950 até 2010+), gênero musical, destaque **Brasil** (12 álbuns) e status.
+- **Filtros**: por década (1950 até 2010+), 17 gêneros musicais, destaque **Brasil** (12 álbuns) e status.
 - **Status**: todos, não ouvidos, já ouvidos, curtidos, avaliados ou com anotação.
 - **Ordenação**: ordem do livro, mais antigos, mais recentes, artista (A–Z), álbum (A–Z) ou melhor avaliados.
 - **Disco sorteado**: a página abre com uma sugestão ainda não ouvida; toque em **Sortear** para trocar.
@@ -42,11 +42,11 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 - **Vanilla CSS**: estilização personalizada com variáveis CSS para suporte a temas.
 - **JavaScript (ES6+)**: lógica de filtragem, busca, player e manipulação do DOM — sem frameworks nem build step.
 - **LocalStorage API**: salva progresso, curtidas, notas e avaliações sem backend.
-- **API do Deezer** (via JSONP): fornece capas, gêneros, listas de faixas e as prévias de 30s.
+- **API do Deezer** (via JSONP): fornece capas, listas de faixas e as prévias de 30s.
 - **API de busca do iTunes** (via JSONP): reserva para capas que o Deezer não encontra e fonte dos links diretos do Apple Music.
 - **Google Fonts**: Bricolage Grotesque (títulos) e Figtree (interface).
 
-> ⚠️ As capas, gêneros e prévias vêm da API pública do Deezer, então o app **precisa de conexão com a internet** para carregá-los. Sem rede, a lista continua navegável e suas anotações seguem acessíveis, mas as capas aparecem como vinis genéricos. O botão **Recarregar capas**, no rodapé, força uma nova tentativa.
+> ⚠️ As capas e prévias vêm da API pública do Deezer, então o app **precisa de conexão com a internet** para carregá-los. Sem rede, a lista continua navegável e suas anotações seguem acessíveis, mas as capas aparecem como vinis genéricos. O botão **Recarregar capas**, no rodapé, força uma nova tentativa.
 
 ## 📦 Como rodar localmente
 
