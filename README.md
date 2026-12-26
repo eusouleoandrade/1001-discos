@@ -14,9 +14,9 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 - **Coleção completa**: navegue pelos 1040 discos com capas, ano e posição na lista.
 - **Busca em tempo real**: encontre por álbum, artista, ano, `#número` ou pelo conteúdo das suas anotações.
 - **Filtros**: por década (1950 até 2010+), gênero musical, destaque **Brasil** (12 álbuns) e status.
-- **Status**: todos, não ouvidos, já ouvidos, com resumo/nota, curtidos (♥) ou avaliados (★).
+- **Status**: todos, não ouvidos, já ouvidos, curtidos, avaliados ou com anotação.
 - **Ordenação**: ordem do livro, mais antigos, mais recentes, artista (A–Z), álbum (A–Z) ou melhor avaliados.
-- **Sortear disco**: escolha um álbum aleatório quando bater a indecisão.
+- **Disco sorteado**: a página abre com uma sugestão ainda não ouvida; toque em **Sortear** para trocar.
 
 ### Ouvir
 - **Player de prévias**: mini-player fixo com trechos de 30s, controles de play/pause, faixa anterior/próxima e barra de progresso.
@@ -24,12 +24,14 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 - **Abrir em streaming**: links diretos para o álbum completo no Deezer, Spotify, Apple Music e YouTube Music.
 
 ### Acompanhar
-- **Marcar como ouvido** e acompanhar o progresso na barra do cabeçalho.
+- **Marcar como ouvido** e acompanhar o progresso na barra do topo.
 - **Curtir** (♥) e **avaliar de 1 a 5 estrelas** (★).
 - **Resumos e anotações**: escreva suas impressões, contexto histórico ou faixa favorita — salvo automaticamente.
 - **Painel de estatísticas**: totais de ouvidos, curtidos, avaliados e com resumo.
 
 ### Interface
+- **Feita para o celular**: barra de navegação inferior, filtros em folha deslizante, detalhes que fecham arrastando ou com o botão voltar.
+- **Animações**: o vinil sai da capa, a capa gira como disco enquanto toca, e tudo respeita a opção de reduzir movimento do sistema.
 - **Modo escuro/claro** com alternância manual.
 - **Persistência local**: todo o seu progresso fica salvo no navegador (LocalStorage), sem necessidade de login ou backend.
 - **Design responsivo**: otimizado para desktop e dispositivos móveis.
@@ -41,9 +43,9 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 - **JavaScript (ES6+)**: lógica de filtragem, busca, player e manipulação do DOM — sem frameworks nem build step.
 - **LocalStorage API**: salva progresso, curtidas, notas e avaliações sem backend.
 - **API do Deezer** (via JSONP): fornece capas, gêneros, listas de faixas e as prévias de 30s.
-- **Google Fonts**: Fraunces (títulos) e Inter (interface).
+- **Google Fonts**: Bricolage Grotesque (títulos) e Figtree (interface).
 
-> ⚠️ As capas, gêneros e prévias vêm da API pública do Deezer, então o app **precisa de conexão com a internet** para carregá-los. Sem rede, a lista continua navegável e suas anotações seguem acessíveis, mas as capas aparecem como vinis genéricos. O botão **↻ Recarregar capas** força uma nova tentativa.
+> ⚠️ As capas, gêneros e prévias vêm da API pública do Deezer, então o app **precisa de conexão com a internet** para carregá-los. Sem rede, a lista continua navegável e suas anotações seguem acessíveis, mas as capas aparecem como vinis genéricos. O botão **Recarregar capas**, no rodapé, força uma nova tentativa.
 
 ## 📦 Como rodar localmente
 
