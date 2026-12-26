@@ -20,6 +20,7 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 
 ### Ouvir
 - **Player de prévias**: mini-player fixo com trechos de 30s, controles de play/pause, faixa anterior/próxima e barra de progresso.
+- **Tela bloqueada**: mostra faixa, artista e capa, com os comandos de tocar, pausar e trocar de faixa.
 - **Lista de faixas**: tracklist completa com duração, clicável para tocar a prévia.
 - **Abrir em streaming**: links diretos para o álbum completo no Deezer, Spotify, Apple Music, YouTube Music e Qobuz (no Qobuz, o link abre a busca pelo álbum).
 
