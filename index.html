@@ -317,9 +317,10 @@
     .modal-actions .btn { padding: 0 10px; }
     .stream-row { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 0.9rem; color: var(--muted); }
     .stream-row > span { margin-right: auto; }
+    @media (max-width: 400px) { .stream-row { flex-wrap: wrap; } .stream-row > span { flex-basis: 100%; } }
     .stream-pill { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); flex: none; transition: transform 0.25s var(--spring); }
     .stream-pill svg { width: 20px; height: 20px; }
-    .deezer { color: #a238ff; } .spotify { color: #17a34a; } .apple { color: #fa243c; } .ytmusic { color: #f00; }
+    .deezer { color: #a238ff; } .spotify { color: #17a34a; } .apple { color: #fa243c; } .ytmusic { color: #f00; } .qobuz { color: #1f7ae0; }
     .modal-body { display: grid; gap: 30px; padding: 0 var(--gutter); }
     .modal-body section { min-width: 0; }
     .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 8px; }
@@ -470,6 +471,7 @@
     <symbol id="s-spotify" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="M7.500 9.800c3.200-1 6.700-.8 9.400.8M8.300 13c2.600-.7 5.400-.5 7.600.7M9.100 16c2-.5 4-.3 5.700.6"/></g></symbol>
     <symbol id="s-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M18.500 4.200a.8.8 0 0 0-.9-.7l-8.200 1.700a.8.8 0 0 0-.6.8v9.400a2.900 2.900 0 1 0 1.800 2.700V10.100l6.200-1.300v5a2.900 2.900 0 1 0 1.700 2.600V4.200z"/></symbol>
     <symbol id="s-ytmusic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="5.500"/></g><path fill="currentColor" d="M10.500 9.400 15.200 12l-4.700 2.600z"/></symbol>
+    <symbol id="s-qobuz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><circle cx="11.500" cy="11.500" r="8"/><path d="m14.500 14.500 6 6"/></g></symbol>
   </svg>
 
   <div class="stage">
@@ -619,6 +621,7 @@
             <a class="stream-pill spotify" id="modalSpotifyLink" target="_blank" rel="noopener noreferrer" aria-label="Ouvir no Spotify"><svg><use href="#s-spotify"/></svg></a>
             <a class="stream-pill apple" id="modalAppleLink" target="_blank" rel="noopener noreferrer" aria-label="Ouvir no Apple Music"><svg><use href="#s-apple"/></svg></a>
             <a class="stream-pill ytmusic" id="modalYtLink" target="_blank" rel="noopener noreferrer" aria-label="Ouvir no YouTube Music"><svg><use href="#s-ytmusic"/></svg></a>
+            <a class="stream-pill qobuz" id="modalQobuzLink" target="_blank" rel="noopener noreferrer" aria-label="Ouvir no Qobuz"><svg><use href="#s-qobuz"/></svg></a>
           </div>
         </div>
       </div>
@@ -652,6 +655,7 @@
     <a class="stream-pill spotify" id="mpSpotifyLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Spotify"><svg><use href="#s-spotify"/></svg></a>
     <a class="stream-pill apple" id="mpAppleLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Apple Music"><svg><use href="#s-apple"/></svg></a>
     <a class="stream-pill ytmusic" id="mpYtLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no YouTube Music"><svg><use href="#s-ytmusic"/></svg></a>
+    <a class="stream-pill qobuz" id="mpQobuzLink" target="_blank" rel="noopener noreferrer" aria-label="Abrir no Qobuz"><svg><use href="#s-qobuz"/></svg></a>
     <button class="round mp-prev" id="mpPrevBtn" type="button" aria-label="Faixa anterior"><svg class="ic solid"><use href="#i-prev"/></svg></button>
     <button class="round mp-play" id="mpPlayBtn" type="button" aria-label="Tocar ou pausar"><svg class="ic solid"><use href="#i-play"/></svg></button>
     <button class="round" id="mpNextBtn" type="button" aria-label="Próxima faixa"><svg class="ic solid"><use href="#i-next"/></svg></button>
@@ -782,6 +786,7 @@
     const modalSpotifyLink = document.getElementById("modalSpotifyLink");
     const modalAppleLink = document.getElementById("modalAppleLink");
     const modalYtLink = document.getElementById("modalYtLink");
+    const modalQobuzLink = document.getElementById("modalQobuzLink");
     const miniPlayer = document.getElementById("miniPlayer");
     const mpCover = document.getElementById("mpCover");
     const mpTitle = document.getElementById("mpTitle");
@@ -796,6 +801,7 @@
     const mpSpotifyLink = document.getElementById("mpSpotifyLink");
     const mpAppleLink = document.getElementById("mpAppleLink");
     const mpYtLink = document.getElementById("mpYtLink");
+    const mpQobuzLink = document.getElementById("mpQobuzLink");
     const mpCloseBtn = document.getElementById("mpCloseBtn");
     const audioEl = document.getElementById("audioEl");
 
@@ -877,6 +883,7 @@
       mpSpotifyLink.href = spotifyUrl(playerAlbum);
       mpAppleLink.href = appleMusicUrl(playerAlbum);
       mpYtLink.href = ytMusicUrl(playerAlbum);
+      mpQobuzLink.href = qobuzUrl(playerAlbum);
       audioUnlocked = true;
       audioEl.src = t.preview;
       audioEl.currentTime = 0;
@@ -921,6 +928,7 @@
         mpSpotifyLink.href = spotifyUrl(a);
         mpAppleLink.href = appleMusicUrl(a);
         mpYtLink.href = ytMusicUrl(a);
+        mpQobuzLink.href = qobuzUrl(a);
         return;
       }
       playerAlbum = a;
@@ -1031,6 +1039,13 @@
 
     function ytMusicUrl(a) {
       return `https://music.youtube.com/search?q=${encodeURIComponent(a.artist + " " + a.album)}`;
+    }
+
+    // A busca das lojas br-pt e pt-pt do Qobuz não retorna resultados; a us-en, sim.
+    // cleanQuery evita o 404 que uma barra no nome (ex.: AC/DC) causa nesse endereço.
+    function qobuzUrl(a) {
+      const q = cleanQuery(`${a.artist} ${a.album}`);
+      return `https://www.qobuz.com/us-en/search/albums/${encodeURIComponent(q)}`;
     }
 
     function spotifyUrl(a) {
@@ -1478,6 +1493,7 @@
       modalSpotifyLink.href = spotifyUrl(a);
       modalAppleLink.href = appleMusicUrl(a);
       modalYtLink.href = ytMusicUrl(a);
+      modalQobuzLink.href = qobuzUrl(a);
       modalPlayBtn.onclick = () => togglePlayAlbum(a);
 
       const syncActions = () => {
