@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f1f2f0" />
   <title>1001 Discos para Ouvir Antes de Morrer — Coleção Interativa</title>
+  <meta name="description" content="Explore os 1001 discos para ouvir antes de morrer: ouça prévias, avalie e acompanhe seu progresso." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="1001 Discos" />
+  <meta property="og:title" content="1001 Discos para Ouvir Antes de Morrer" />
+  <meta property="og:description" content="Ouça prévias, avalie e acompanhe seu progresso." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -307,7 +312,7 @@
     .modal-bar.solid { background: var(--bg); border-bottom: 1px solid var(--line); }
     .modal-bar::before { content: ""; position: absolute; top: 7px; left: calc(50% - 20px); width: 40px; height: 4px; border-radius: 2px; background: var(--text); opacity: 0.35; }
     .modal-bar .round { background: var(--surface); border: 1px solid var(--line); }
-    .modal-close { margin-left: auto; }
+    .modal-share { margin-left: auto; }
     .modal-hero { display: grid; gap: 22px; padding: 6px var(--gutter) 24px; }
     .modal .set { --size: min(58vw, 270px); }
     .modal-title { font: 800 clamp(1.8rem, 8vw, 3.2rem)/1 var(--display); font-stretch: 78%; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
@@ -384,6 +389,13 @@
     .mp-links > span { margin-right: auto; }
     .mp-links .stream-pill { background: none; border-color: #59636a; }
     .mp-links .deezer { color: #bd74ff; } .mp-links .spotify { color: #1ed760; } .mp-links .apple { color: #ff5c70; } .mp-links .ytmusic { color: #ff5252; } .mp-links .qobuz { color: #5aa9ff; }
+
+    .toast {
+      position: fixed; z-index: 100; left: 50%; top: calc(16px + env(safe-area-inset-top, 0px)); max-width: calc(100% - 32px);
+      padding: 12px 18px; border-radius: 22px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 0.95rem; box-shadow: var(--shadow);
+      transform: translate(-50%, -160%); opacity: 0; visibility: hidden; transition: transform 0.45s var(--ease), opacity 0.3s, visibility 0.45s;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 
     .scroll-top-btn { position: fixed; z-index: 45; right: 14px; bottom: calc(var(--tabbar) + var(--safe-b) + 16px); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(14px); transition: all 0.3s var(--ease); }
     .scroll-top-btn.show { opacity: 1; visibility: visible; transform: none; }
@@ -473,6 +485,7 @@
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500 12 3l4.500 4.500M7 11H5.500v9.500h13V11H17"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
     <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.700"/><circle cx="8" cy="17" r="2.700"/></symbol>
     <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 5.500 10 11 10H21M3 17h3.500c1.800 0 3-1.200 4-2.900M13.500 9.900C14.500 8.200 15.700 7 17.500 7H21M18.500 4 21.500 7l-3 3M18.500 14l3 3-3 3"/></symbol>
@@ -614,6 +627,7 @@
       <div class="modal-bar" id="modalBar">
         <button class="round" id="modalPrevBtn" type="button" aria-label="Disco anterior"><svg class="ic"><use href="#i-left"/></svg></button>
         <button class="round" id="modalNextBtn" type="button" aria-label="Próximo disco"><svg class="ic"><use href="#i-right"/></svg></button>
+        <button class="round modal-share" id="modalShareBtn" type="button" aria-label="Compartilhar este disco" title="Compartilhar"><svg class="ic"><use href="#i-share"/></svg></button>
         <button class="round modal-close" id="modalClose" type="button" aria-label="Fechar detalhes"><svg class="ic"><use href="#i-x"/></svg></button>
       </div>
       <div class="modal-hero">
@@ -677,6 +691,7 @@
     <button class="round" id="mpNextBtn" type="button" aria-label="Próxima faixa"><svg class="ic solid"><use href="#i-next"/></svg></button>
     <button class="round" id="mpCloseBtn" type="button" aria-label="Fechar player"><svg class="ic"><use href="#i-x"/></svg></button>
   </div>
+  <div class="toast" id="toast" role="status"></div>
   <audio id="audioEl" preload="none"></audio>
   <button class="round scroll-top-btn" id="scrollTopBtn" type="button" aria-label="Voltar ao topo"><svg class="ic"><use href="#i-up"/></svg></button>
 
@@ -1001,6 +1016,8 @@
       mpCurTime.textContent = formatDuration(Math.floor(audioEl.currentTime || 0));
     });
     audioEl.addEventListener("ended", () => { if (playerTrackIdx >= 0) playNextTrack(1); });
+    const modalShareBtn = document.getElementById("modalShareBtn");
+    const toast = document.getElementById("toast");
     const modalLikeBtn = document.getElementById("modalLikeBtn");
     const modalCheckBtn = document.getElementById("modalCheckBtn");
     const modalDetailStatus = document.getElementById("modalDetailStatus");
@@ -1470,6 +1487,63 @@
       }
     }
 
+    // Link direto: ?disco=60-revolver (só o número conta; o nome é para quem lê)
+    function albumLink(a) {
+      const slug = normName(a.album).replace(/ /g, "-");
+      return `${location.origin}${location.pathname}?disco=${a.id + 1}${slug ? `-${slug}` : ""}`;
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Sem HTTPS o navegador não oferece a área de transferência
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.style.cssText = "position:fixed;opacity:0;font-size:16px";
+        modalCard.appendChild(field);
+        field.select();
+        const ok = document.execCommand("copy");
+        field.remove();
+        modalShareBtn.focus({ preventScroll: true });
+        return ok;
+      }
+    }
+
+    async function shareAlbum(a) {
+      const url = albumLink(a);
+      // No celular abre o menu do aparelho (WhatsApp, Mensagens…); no computador copia o link
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        try {
+          await navigator.share({ title: a.album, text: `Ouve esse disco: ${a.album}, de ${a.artist}${a.year ? ` (${a.year})` : ""}`, url });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+        }
+      }
+      if (await copyText(url)) showToast("Link do disco copiado");
+      else prompt("Copie o link do disco:", url);
+    }
+
+    // Quem chega pelo link vê o disco aberto; o "voltar" fecha e mostra a lista
+    function openSharedAlbum() {
+      const wanted = new URLSearchParams(location.search).get("disco");
+      if (wanted === null) return;
+      history.replaceState(null, "", location.pathname);
+      const a = ALBUMS[parseInt(wanted, 10) - 1];
+      if (a) openAlbum(a);
+      else showToast("Esse link não leva a nenhum disco");
+    }
+
     async function openModal(idx) {
       if (idx < 0 || idx >= modalList.length) return;
       flushNote();
@@ -1491,6 +1565,7 @@
       modalYtLink.href = ytMusicUrl(a);
       modalQobuzLink.href = qobuzUrl(a);
       modalPlayBtn.onclick = () => togglePlayAlbum(a);
+      modalShareBtn.onclick = () => shareAlbum(a);
 
       const syncActions = () => {
         const liked = likesSet.has(a.id);
@@ -1907,6 +1982,7 @@
     fillGenreSelect();
     applyFilters();
     drawAlbum();
+    openSharedAlbum();
   </script>
 </body>
 </html>

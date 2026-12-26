@@ -29,6 +29,9 @@ Visualize o projeto ao vivo aqui: <a href="https://eusouleoandrade.github.io/100
 - **Resumos e anotações**: escreva suas impressões, contexto histórico ou faixa favorita — salvo automaticamente.
 - **Painel de estatísticas**: totais de ouvidos, curtidos, avaliados e com resumo.
 
+### Compartilhar
+- **Link direto para cada disco**: o botão de compartilhar, nos detalhes, abre o menu do celular ou copia o link no computador. Quem recebe já cai no disco.
+
 ### Interface
 - **Feita para o celular**: barra de navegação inferior, filtros em folha deslizante, detalhes que fecham arrastando ou com o botão voltar.
 - **Animações**: o vinil sai da capa, a capa gira como disco enquanto toca, e tudo respeita a opção de reduzir movimento do sistema.
